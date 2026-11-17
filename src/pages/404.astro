@@ -1,0 +1,60 @@
+---
+// 404 (05-spec §2.11, §5.5): header, H1, body, link home, footer. noindex.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import Sigil from '../components/Sigil.astro';
+import { useT } from '../lib/i18n.ts';
+
+const t = useT('en');
+---
+
+<BaseLayout title={t('404.title')} noindex ogType="website">
+  <section class="nf s-page" aria-labelledby="nf-heading">
+    <div class="container nf-inner">
+      <p class="t-label nf-code" aria-hidden="true">
+        404
+      </p>
+      <h1 id="nf-heading" class="t-name nf-title">
+        {t('404.title')}
+      </h1>
+      <p class="nf-body">{t('404.body')}</p>
+      <a class="btn btn--primary" href="/">
+        {t('404.cta')}
+        <Icon name="arrow-right" size="btn" />
+      </a>
+      <Sigil name="crest" class="nf-crest" />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf {
+    padding-block: var(--sp-10);
+  }
+
+  .nf-inner {
+    display: grid;
+    gap: var(--sp-5);
+    justify-items: start;
+  }
+
+  .nf-code {
+    padding: var(--sp-1) var(--sp-3);
+    border: var(--bw) solid var(--fg);
+  }
+
+  .nf-title {
+    max-width: 14ch;
+  }
+
+  .nf-body {
+    max-width: var(--measure-sub);
+    color: var(--fg-muted);
+  }
+
+  .nf-inner :global(.nf-crest) {
+    width: var(--sigil-crest-w);
+    height: var(--sigil-crest-h);
+    margin-top: var(--sp-7);
+  }
+</style>

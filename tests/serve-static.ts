@@ -27,7 +27,12 @@ http
     if (fs.existsSync(file) && fs.statSync(file).isDirectory())
       file = path.join(file, 'index.html');
     if (!fs.existsSync(file)) {
-      res.writeHead(404).end('not found');
+      // like GitHub Pages: unknown paths get /404.html with status 404
+      const page = path.join(root, '404.html');
+      if (fs.existsSync(page)) {
+        res.writeHead(404, { 'Content-Type': TYPES['.html'] });
+        fs.createReadStream(page).pipe(res);
+      } else res.writeHead(404).end('not found');
       return;
     }
     res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] ?? 'application/octet-stream' });

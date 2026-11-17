@@ -1,0 +1,192 @@
+---
+// Optional contact form (05-spec §2.10, §5.1, 06-design §5.8), rendered only when the flag is on.
+// Without JS: a native POST with `required` checks; Web3Forms redirects back to the site.
+// With JS (src/scripts/contact-form.ts): fetch, inline errors linked by aria-describedby, and the
+// sending / success / error states. State is never shown by colour alone (icon + text).
+import Icon from './Icon.astro';
+import { getSite } from '../lib/content.ts';
+import { FORM_ENDPOINT, SITE_URL } from '../lib/env.ts';
+import { useT } from '../lib/i18n.ts';
+
+const { locale = 'en' } = Astro.props as { locale?: string };
+const t = useT(locale);
+const { form } = getSite(locale);
+const fields = [
+  { id: 'cf-name', name: 'name', type: 'text', label: t('form.name.label'), auto: 'name' },
+  { id: 'cf-email', name: 'email', type: 'email', label: t('form.email.label'), auto: 'email' },
+] as const;
+---
+
+<form
+  class="cform"
+  method="post"
+  action={FORM_ENDPOINT}
+  data-contact-form
+  data-msg-required={t('form.error.required')}
+  data-msg-email={t('form.error.email')}
+  data-msg-network={t('form.error.network')}
+  data-msg-limit={t('form.error.limit')}
+  data-msg-sending={t('form.sending')}
+  data-msg-success={t('form.success')}
+  aria-labelledby="cf-heading"
+>
+  <h3 id="cf-heading" class="cform-heading">
+    {t('form.heading')}
+  </h3>
+  <input type="hidden" name="access_key" value={form.accessKey ?? ''} />
+  <input type="hidden" name="redirect" value={`${SITE_URL}/#contact`} />
+
+  {fields.map((f) => (
+    <div class="field">
+      <label for={f.id}>{f.label}</label>
+      <input
+        id={f.id}
+        name={f.name}
+        type={f.type}
+        autocomplete={f.auto}
+        required
+        aria-describedby={f.name === 'email' ? `${f.id}-hint ${f.id}-error` : `${f.id}-error`}
+      />
+      {f.name === 'email' && (
+        <p id={`${f.id}-hint`} class="hint">
+          {t('form.email.hint')}
+        </p>
+      )}
+      <p id={`${f.id}-error`} class="field-error" hidden>
+        <Icon name="alert-triangle" size="inline" />
+        <span data-msg />
+      </p>
+    </div>
+  ))}
+
+  <div class="field">
+    <label for="cf-message">{t('form.message.label')}</label>
+    <textarea
+      id="cf-message"
+      name="message"
+      required
+      placeholder={t('form.message.placeholder')}
+      aria-describedby="cf-message-error"
+    ></textarea>
+    <p id="cf-message-error" class="field-error" hidden>
+      <Icon name="alert-triangle" size="inline" />
+      <span data-msg></span>
+    </p>
+  </div>
+
+  <div class="honeypot" aria-hidden="true">
+    <label for="cf-botcheck">{t('form.honeypot.label')}</label>
+    <input id="cf-botcheck" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <button class="btn btn--secondary cform-submit" type="submit">
+    <span data-submit-label>{t('form.submit')}</span>
+    <Icon name="arrow-right" size="btn" />
+  </button>
+
+  <p class="form-status form-status--ok" role="status" hidden data-status-ok>
+    <Icon name="check" size="inline" />
+    <span data-msg></span>
+  </p>
+  <p class="form-status form-status--error" role="alert" hidden data-status-error>
+    <Icon name="alert-triangle" size="inline" />
+    <span data-msg></span>
+  </p>
+
+  <p class="privacy">{t('form.privacy')}</p>
+</form>
+
+<script>
+  import '../scripts/contact-form.ts';
+</script>
+
+<style>
+  .cform {
+    display: grid;
+    gap: var(--sp-4);
+  }
+
+  .cform-heading {
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-h3);
+    line-height: var(--lh-h3);
+  }
+
+  .field {
+    display: grid;
+    gap: var(--sp-2);
+  }
+
+  label {
+    font-weight: var(--fw-semi);
+    font-size: var(--fs-sm);
+  }
+
+  input,
+  textarea {
+    min-height: var(--input-h);
+    padding: 0 var(--input-px);
+    border: var(--bw) solid var(--fg);
+    border-radius: var(--r-0);
+    background: transparent;
+    font-size: var(--fs-input);
+  }
+
+  textarea {
+    min-height: var(--textarea-min);
+    padding-block: var(--sp-3);
+    resize: vertical;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--fg-muted);
+    opacity: 1;
+  }
+
+  /* --c-danger / --c-ok fail contrast on both band colours, so state is a doubled border plus
+     icon and text (DEVIATIONS DV-36) */
+  [aria-invalid='true'] {
+    box-shadow: inset 0 0 0 var(--bw) var(--fg);
+  }
+
+  .hint,
+  .privacy {
+    font-size: var(--fs-sm);
+    color: var(--fg-muted);
+  }
+
+  .field-error,
+  .form-status {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-weight: var(--fw-semi);
+    font-size: var(--fs-sm);
+  }
+
+  .field-error[hidden],
+  .form-status[hidden] {
+    display: none;
+  }
+
+  .cform-submit {
+    justify-self: start;
+    box-shadow: none;
+  }
+
+  .cform-submit:hover {
+    transform: none;
+    box-shadow: none;
+    background: var(--fg);
+    color: var(--bgc);
+  }
+
+  .honeypot {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+</style>

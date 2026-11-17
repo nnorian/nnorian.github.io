@@ -1,0 +1,167 @@
+---
+// Contact block (05-spec §2.10, 06-design §5.8). Left: body + the email as selectable text.
+// Right: Email · LinkedIn · GitHub · CV in a 2 × 2 grid, 64 px tall, no hard shadow on the band.
+// While the PDF is missing the CV cell is a dashed note with cv.missing, not a dead link (DV-6).
+import ContactForm from './ContactForm.astro';
+import Icon from './Icon.astro';
+import { getContact, getSite } from '../lib/content.ts';
+import { getCv } from '../lib/cv.ts';
+import { contactFormEnabled } from '../lib/flags.ts';
+import { useT } from '../lib/i18n.ts';
+
+const { locale = 'en' } = Astro.props as { locale?: string };
+const t = useT(locale);
+const contact = getContact(locale);
+const { links } = getSite(locale);
+const cv = getCv(locale);
+const ext = t('link.external.aria.suffix');
+
+const TARGET = {
+  email: { href: `mailto:${links.email}`, icon: 'mail', external: false },
+  linkedin: { href: links.linkedin, icon: 'brand-linkedin', external: true },
+  github: { href: links.github, icon: 'brand-github', external: true },
+  cv: { href: cv.href, icon: 'download', external: false },
+} as const;
+---
+
+<div class="contact">
+  <div class="contact-copy">
+    <p class="contact-body">{contact.body}</p>
+    <p class="contact-email">{links.email}</p>
+  </div>
+
+  <div class="contact-side">
+    <ul class="ctas" role="list">
+      {contact.ctas.map((c) => {
+        const target = TARGET[c.key];
+        if (c.key === 'cv' && !cv.available) {
+          return (
+            <li>
+              <p class="cta-note">{t('cv.missing')}</p>
+            </li>
+          );
+        }
+        return (
+          <li>
+            <a
+              class:list={['btn', 'cta', c.key === 'email' ? 'cta--email' : 'btn--secondary']}
+              href={target.href}
+              {...(target.external
+                ? {
+                    target: '_blank',
+                    rel: 'noopener noreferrer',
+                    'aria-label': `${c.label} ${ext}`,
+                  }
+                : {})}
+              {...(c.key === 'cv' ? { download: '' } : {})}
+            >
+              {c.label}
+              <Icon name={target.icon} size="btn" />
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+    {contactFormEnabled(locale) && <ContactForm locale={locale} />}
+  </div>
+</div>
+
+<style>
+  .contact {
+    display: grid;
+    gap: var(--sp-7);
+  }
+
+  .contact-copy {
+    display: grid;
+    gap: var(--sp-5);
+    align-content: start;
+  }
+
+  .contact-body {
+    max-width: var(--measure-sub);
+  }
+
+  .contact-email {
+    font-weight: var(--fw-semi);
+    font-size: var(--fs-lead);
+    overflow-wrap: anywhere;
+    user-select: all;
+  }
+
+  .contact-side {
+    display: grid;
+    gap: var(--sp-6);
+    align-content: start;
+  }
+
+  .ctas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--cta-min), 100%), 1fr));
+    gap: var(--sp-3);
+    margin: 0;
+    padding: 0;
+  }
+
+  .cta {
+    width: 100%;
+    min-height: var(--cta-h);
+    justify-content: space-between;
+    box-shadow: none;
+  }
+
+  /* On the band, hover swaps fill and text instead of pressing (06 §5.8). */
+  .cta:hover,
+  .cta:active {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .btn--secondary.cta:hover {
+    background: var(--fg);
+    color: var(--bgc);
+  }
+
+  /* Email: accent on the black light-mode band, primary (ink) on the orange dark-mode band */
+  .cta--email {
+    background: var(--c-accent);
+    border-color: var(--c-accent);
+    color: var(--c-on-accent);
+  }
+
+  .cta--email:hover {
+    background: transparent;
+    color: var(--c-accent);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .cta--email {
+      background: var(--fg);
+      border-color: var(--fg);
+      color: var(--bgc);
+    }
+
+    .cta--email:hover {
+      background: transparent;
+      color: var(--fg);
+    }
+  }
+
+  .cta-note {
+    display: flex;
+    align-items: center;
+    min-height: var(--cta-h);
+    height: 100%;
+    padding: var(--sp-3) var(--sp-4);
+    border: var(--bw) dashed var(--fg);
+    font-size: var(--fs-sm);
+    line-height: var(--lh-snug);
+  }
+
+  @media (min-width: 768px) {
+    .contact {
+      grid-template-columns: 7fr 5fr;
+      gap: var(--sp-8);
+    }
+  }
+</style>

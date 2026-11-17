@@ -1,7 +1,7 @@
 ---
 // Home page, "plain view" (05-spec §1, §2). Section order from 03-research §3 + 04 #about.
-// Contact arrives in M7.
 import About from '../components/About.astro';
+import Contact from '../components/Contact.astro';
 import EducationCard from '../components/EducationCard.astro';
 import ExperienceTimeline from '../components/ExperienceTimeline.astro';
 import ProjectList from '../components/ProjectList.astro';
@@ -95,10 +95,18 @@ const hasProjects = (await getProjects()).length > 0;
     tab={t('nav.contact')}
     headline={contact.headline}
     headingSize="display"
-  />
+    class="contact-section"
+  >
+    <Contact locale={locale} />
+  </Section>
 </BaseLayout>
 
 <style>
+  /* Contact band: section padding on top, --sp-6 at the foot before the footer (06 §5.8). */
+  :global(.section.contact-section) {
+    padding-bottom: var(--sp-6);
+  }
+
   /* Spine sigil straddles the top edge of the contact band (06 §5.8). */
   .spine-joint {
     position: relative;

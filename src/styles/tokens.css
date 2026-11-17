@@ -186,6 +186,11 @@
   --dl-label: 120px;
   --sigil-corner: 24px;
   --tooth: 8px; /* slip tear (06 §4.4) */
+  --cta-min: 240px; /* contact CTAs (06 §5.8: 190px; DV-35) */
+  --cta-h: 64px;
+  --input-h: 48px;
+  --input-px: 14px;
+  --textarea-min: 140px;
   --mask-on: #000; /* mask alpha only, never painted */
   --mask-off: #0000;
 
