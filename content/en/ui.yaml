@@ -1,0 +1,173 @@
+# Flat map of UI strings (05-spec §4.1). Keys are the exact keys from docs/04-content.md.
+# Interpolation uses {name}. Uppercase is applied in CSS, never typed here.
+
+# --- 0. Sticky header ---
+header.skip: Skip to content
+header.brand: ecaterina kushnirenko
+header.brand.handle: ~/nnorian
+nav.achievements: Log
+nav.about: About
+nav.experience: Experience
+nav.writeups: Write-ups
+nav.projects: Projects
+nav.skills: Skills
+nav.contact: Contact
+nav.aria: Sections
+header.email: Email
+header.email.aria: Email Ecaterina at kushnirenkoecaterina@gmail.com
+header.linkedin: LinkedIn
+header.linkedin.aria: Ecaterina Kushnirenko on LinkedIn (opens in a new tab)
+header.github: GitHub
+header.github.aria: nnorian on GitHub (opens in a new tab)
+header.cv: Download CV (PDF, {size} KB)
+header.cv.aria: Download Ecaterina Kushnirenko's CV as a PDF
+header.terminal.open: Terminal
+header.terminal.open.aria: Open the interactive terminal
+header.terminal.close: Close terminal
+header.menu.open: Menu
+header.menu.close: Close menu
+
+# --- 2. Achievement log ---
+log.headline: Achievement log
+log.sub: Certifications, training and shipped work, newest first. Updated every time something lands.
+log.filter.all: All
+log.filter.cert: Certs
+log.filter.training: Training
+log.filter.writeup: Write-ups
+log.filter.project: Projects
+log.filter.aria: Filter achievements by type
+log.empty: Nothing logged here yet. Give it time.
+log.type.cert: Certification
+log.type.training: Training
+log.type.writeup: Write-up
+log.type.project: Code
+log.type.ctf: CTF
+log.type.cve: CVE
+log.type.rank: Rank
+log.type.talk: Talk
+log.link.verify: Verify credential
+log.link.certificate: View certificate
+log.link.writeup: Read the report
+log.link.projects: See projects
+log.link.advisory: Read the advisory
+log.link.profile: View profile
+log.link.slides: Slides
+log.github.title: github.com/nnorian
+log.github.body: Detection, monitoring and automation tooling. Selected repos below.
+log.ctf.body: Placed {rank} of {teams}. {line}
+log.cve.body: '{vulnClass} in {product}. {impact}'
+log.talk.body: '{event}. {line}'
+
+# --- 3. Experience ---
+experience.headline: Experience
+experience.sub: Three roles in about a year. Each one moved me closer to offence.
+ui.date.present: Present
+ui.date.present.aria: present
+ui.date.range.aria: '{start} to {end}'
+
+# --- 4. Write-ups ---
+writeups.headline: Write-ups
+writeups.sub: 'HTB machines, web and API vulnerabilities, AI red-teaming notes. Written as reports: impact first, remediation always.'
+writeups.filter.all: All
+writeups.filter.htb: HTB machines
+writeups.filter.vuln: Vulnerability research
+writeups.filter.ai: AI red teaming
+writeups.card.meta: '{date} · {n} min read'
+writeups.card.cta: Read the report
+writeups.all: All write-ups
+writeups.rss: RSS feed
+writeups.rss.aria: Subscribe to write-ups via RSS
+writeups.empty: First report is in progress. Recon takes as long as it takes.
+writeups.empty.filter: No write-ups in this category yet.
+post.h.summary: Summary
+post.h.scope: Scope
+post.h.recon: Recon
+post.h.exploitation: Exploitation
+post.h.impact: Impact (CVSS)
+post.h.remediation: Remediation
+post.h.lessons: Lessons
+post.tldr: TL;DR
+post.published: Published
+post.updated: Updated
+post.readingTime: Reading time
+post.tags: Tags
+post.back: Back to all write-ups
+post.prev: Previous
+post.next: Next
+post.disclosure.with-permission: Disclosed to the vendor on {date}. Published with permission.
+post.disclosure.after-fix: Disclosed to the vendor on {date}. Published after the fix.
+post.htb.notice: Published after the machine retired, per Hack The Box rules.
+
+# --- 5. Projects ---
+projects.headline: Projects
+projects.sub: Things I built to understand how attacks look from the other side.
+project.problem: Problem
+project.did: What I did
+project.result: Result
+project.stack: Stack
+project.repo: View repo
+project.repo.aria: View {name} on GitHub (opens in a new tab)
+projects.more: All repositories on GitHub
+
+# --- 8. Interactive terminal (panel copy) ---
+term.title: 'nnorian@github.io: ~'
+term.intro: Same content as the page, for people who'd rather type. Type `help`, or tap a command.
+term.prompt: visitor@nnorian:~$
+term.input.label: Terminal command
+term.input.placeholder: type help
+term.chips.aria: Quick commands
+term.close: Close terminal (Esc)
+term.reduced: Animations are off because your system asks for reduced motion.
+term.unknown: "{cmd}: command not found. Try 'help'."
+term.empty: Nothing typed. Even nmap needs a target.
+term.writeups.empty: total 0. First report in progress.
+
+# --- 9. Contact form ---
+form.heading: Or leave a message here
+form.name.label: Name
+form.email.label: Your email
+form.email.hint: So I can reply. Never shared.
+form.message.label: Message
+form.message.placeholder: Role, team, or the bug you found
+form.submit: Send message
+form.sending: Sending...
+form.success: Received. I'll reply by email.
+form.error.required: This field is required.
+form.error.email: Enter an email address like name@example.com.
+form.error.network: That didn't send. Try again, or email me directly at kushnirenkoecaterina@gmail.com.
+form.error.limit: The form is over its monthly limit. Please email me directly.
+form.honeypot.label: Leave this field empty
+form.privacy: 'Sent through [TBC: Formspree / Web3Forms]. No tracking.'
+
+# --- 9. Footer ---
+footer.line: Static HTML. No cookies, no trackers.
+footer.bug: Found a bug on this site? Good. Email me the report.
+footer.copyright: © {year} Ecaterina Kushnirenko
+footer.links: Email · LinkedIn · GitHub · CV (PDF) · RSS
+footer.top: Back to top
+
+# --- 10. System states ---
+404.title: '404: path not found'
+404.body: Directory brute-forcing won't find this one either.
+404.cta: Back to the homepage
+noscript: JavaScript is off. Everything is still here; only the terminal needs it.
+cv.missing: The CV is being updated. Email me and I'll send it directly.
+link.external.aria.suffix: (opens in a new tab)
+reduced.motion.toggle: Pause animations
+reduced.motion.toggle.on: Resume animations
+ui.lang.switch: Language
+
+# --- 06-design §10: pass card and stamps (drafts; Ecaterina approves the wording) ---
+card.title: Pass card
+card.holder: Holder
+card.handle: Handle
+card.role: Role
+card.scope: Scope
+card.scope.value: Web apps · APIs · LLMs
+card.issued: Issued
+card.issuer: Hack The Box
+card.photo: Photo withheld
+card.note.a: a. credential
+card.note.b: b. the report comes with it
+stamp.verified: Verified
+stamp.current: Current

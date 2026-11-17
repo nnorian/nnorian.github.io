@@ -1,0 +1,124 @@
+---
+// Section shell (05-spec §2 layout primitives, 06-design §5.4):
+// index tab (decorative) · H2 + crest sigil · sub-headline · slot.
+import Sigil from './Sigil.astro';
+
+interface Props {
+  id: string;
+  headline: string;
+  sub?: string | undefined;
+  tab: string;
+  surface?: 's-page' | 's-raised' | 's-band';
+  subStyle?: 'sub' | 'lede';
+  headingSize?: 'h2' | 'display';
+  class?: string;
+}
+
+const {
+  id,
+  headline,
+  sub,
+  tab,
+  surface = 's-page',
+  subStyle = 'sub',
+  headingSize = 'h2',
+  class: className,
+} = Astro.props;
+const headingId = `${id}-heading`;
+---
+
+<section id={id} class:list={['section', surface, className]} aria-labelledby={headingId}>
+  <div class="container section-inner">
+    <div class="index-tab t-label" aria-hidden="true">
+      {tab}
+    </div>
+    <header class="section-head">
+      <div class="head-row">
+        <h2 id={headingId} class:list={[headingSize === 'display' ? 't-display' : 't-h2']}>
+          {headline}
+        </h2>
+        {headingSize === 'h2' && <Sigil name="crest" class="section-crest" />}
+      </div>
+      {sub && <p class:list={[subStyle === 'lede' ? 'lede t-lede' : 'sub']}>{sub}</p>}
+    </header>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .section {
+    position: relative;
+    border-top: var(--bw) solid var(--fg);
+    padding-block: var(--sp-section);
+    scroll-margin-top: calc(var(--header-h) + var(--sp-4));
+  }
+
+  /* A colour band already marks its own edge; a 2 px line on top of it reads as a seam. */
+  .section.s-band {
+    border-top: 0;
+  }
+
+  .section-inner {
+    position: relative;
+  }
+
+  /* Folder-style tab on the band's top edge, overlapping it by 2 px (06 §5.4). */
+  .index-tab {
+    position: absolute;
+    /* s-band has no top border, so the tab sits flush with the band edge */
+    top: calc(-1 * var(--sp-section) - var(--bw));
+    left: var(--gutter);
+    transform: translateY(calc(-100% + var(--bw)));
+    padding: var(--sp-1) var(--sp-3);
+    border: var(--bw) solid var(--fg);
+    border-bottom: 0;
+    border-radius: var(--r-tab) var(--r-tab) 0 0;
+    background: var(--bgc);
+    color: var(--fg);
+    z-index: var(--z-object);
+  }
+
+  .section-head {
+    margin-bottom: var(--sp-6);
+  }
+
+  .head-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--sp-5);
+  }
+
+  .t-display {
+    font-family: var(--ff-display);
+    font-weight: var(--fw-heavy);
+    font-size: var(--fs-display);
+    line-height: var(--lh-display);
+    letter-spacing: var(--ls-display-xl);
+    text-transform: uppercase;
+  }
+
+  .sub {
+    max-width: var(--measure-sub);
+    margin-top: var(--sp-3);
+    color: var(--fg-muted);
+  }
+
+  .lede {
+    max-width: var(--measure-sub);
+    margin-top: var(--sp-3);
+  }
+
+  .section-head :global(.section-crest) {
+    display: none;
+    width: var(--sigil-crest-w);
+    height: var(--sigil-crest-h);
+    margin-bottom: var(--sp-1);
+  }
+
+  @media (min-width: 768px) {
+    .section-head :global(.section-crest) {
+      display: block;
+    }
+  }
+</style>

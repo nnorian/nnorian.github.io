@@ -1,0 +1,392 @@
+/* Global base styles. Values come from tokens.css only (06-design §1). */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + var(--sp-4));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion='off']) {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--ff-mono);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+svg {
+  flex-shrink: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+  padding: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--ff-display);
+  text-wrap: balance;
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+strong,
+b {
+  font-weight: var(--fw-semi);
+}
+
+em,
+i,
+cite {
+  font-style: normal; /* no italic file is loaded (06 §2.2) */
+}
+
+time,
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* ---------- focus ring (06 §5) ---------- */
+
+:focus-visible {
+  outline: var(--focus-w) solid var(--focus);
+  outline-offset: var(--focus-off);
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ---------- layout ---------- */
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.visually-hidden:not(:focus):not(:active) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* ---------- type roles (06 §2.1) ---------- */
+
+.t-name {
+  font-family: var(--ff-display);
+  font-weight: var(--fw-heavy);
+  font-size: var(--fs-name);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.t-h2 {
+  font-family: var(--ff-display);
+  font-weight: var(--fw-heavy);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-head);
+  text-transform: uppercase;
+}
+
+.t-h3 {
+  font-family: var(--ff-display);
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+}
+
+.t-lede {
+  font-family: var(--ff-display);
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-lede);
+  line-height: var(--lh-lede);
+}
+
+.t-lead {
+  font-family: var(--ff-mono);
+  font-weight: var(--fw-semi);
+  font-size: var(--fs-lead);
+  line-height: var(--lh-snug);
+}
+
+.t-meta {
+  font-family: var(--ff-mono);
+  font-weight: var(--fw-semi);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-ui);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-caps);
+}
+
+.t-label {
+  font-family: var(--ff-mono);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-label);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-caps);
+}
+
+/* ---------- links (06 §5.2) ---------- */
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--bw);
+  text-underline-offset: var(--sp-1);
+}
+
+a:hover {
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+  text-decoration-line: none;
+}
+
+/* ---------- buttons (06 §5.1) ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: var(--ctl-h);
+  padding: 0 var(--sp-5);
+  border: var(--bw) solid var(--fg);
+  border-radius: var(--r-0);
+  background: transparent;
+  color: var(--fg);
+  font-family: var(--ff-mono);
+  font-weight: var(--fw-semi);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-ui);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: var(--sh-2);
+  transition:
+    transform var(--dur-press) var(--ease-std),
+    box-shadow var(--dur-press) var(--ease-std);
+}
+
+.btn svg {
+  width: var(--icon-btn);
+  height: var(--icon-btn);
+}
+
+.btn--sm {
+  min-height: var(--ctl-h-sm);
+  padding: 0 var(--sp-4);
+}
+
+.btn--primary {
+  background: var(--fg);
+  color: var(--bgc);
+}
+
+.btn--secondary {
+  background: transparent;
+  color: var(--fg);
+}
+
+.btn--accent {
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+  border-color: var(--c-accent);
+}
+
+.btn:hover {
+  transform: translate(var(--press-1), var(--press-1));
+  box-shadow: var(--sh-1);
+}
+
+.btn--primary:hover {
+  background: var(--fg);
+  color: var(--bgc);
+}
+
+.btn--secondary:hover {
+  background: transparent;
+  color: var(--fg);
+}
+
+.btn--accent:hover {
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+}
+
+.btn:active {
+  transform: translate(var(--press-2), var(--press-2));
+  box-shadow: none;
+}
+
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  box-shadow: none;
+  border-style: dashed;
+  color: var(--fg-muted);
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ---------- skip link ---------- */
+
+.skip-link {
+  position: absolute;
+  top: var(--sp-2);
+  left: var(--sp-2);
+  z-index: var(--z-toast);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: none;
+}
+
+/* ---------- chips (06 §5.7) ---------- */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--chip-h);
+  padding: 0 var(--chip-px);
+  border: var(--bw) solid var(--fg);
+  font-family: var(--ff-mono);
+  font-weight: var(--fw-semi);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-label);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+}
+
+.chip--solid {
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+}
+
+/* ---------- notice (noscript) ---------- */
+
+.notice {
+  margin: 0;
+  padding: var(--sp-3) var(--gutter);
+  border-bottom: var(--bw) solid var(--fg);
+  font-size: var(--fs-sm);
+}
+
+/* ---------- sigils (06 §3) ---------- */
+
+.sigil {
+  pointer-events: none;
+  color: var(--c-rule);
+  z-index: var(--z-sigil);
+}
+
+.s-hero .sigil,
+.s-card .sigil,
+.s-band .sigil,
+.s-head .sigil {
+  color: var(--fg);
+}
+
+@media (max-width: 479px) {
+  .sigil:not(.sigil--seal) {
+    display: none;
+  }
+}
+
+/* ---------- reduced motion (06 §7) ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .btn:hover,
+  .btn:active {
+    transform: none;
+  }
+}
+
+html[data-motion='off'] *,
+html[data-motion='off'] *::before,
+html[data-motion='off'] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+html[data-motion='off'] .btn:hover,
+html[data-motion='off'] .btn:active {
+  transform: none;
+}

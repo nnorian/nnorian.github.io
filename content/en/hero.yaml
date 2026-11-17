@@ -1,0 +1,25 @@
+# Hero (04-content §1, 05-spec §2.1). Headline options ranked as in 04; O1 picks the index.
+name: Ecaterina Kushnirenko
+role: Web & API Security Engineer
+selectedHeadline: 0
+headlines:
+  - headline: Web apps, APIs and LLMs, broken before attackers get there.
+    subline: HTB CWES-certified. I break it, then write the report that gets it fixed.
+  - headline: Find the IDOR before your customers do.
+    subline: HTB CWES-certified. Classic web flaws and prompt injection, tested to OWASP standards.
+  - headline: Pentest reports your developers can actually act on.
+    subline: HTB CWES-certified. Web, API and LLM attack surfaces, tested end to end.
+badge:
+  code: HTB CWES
+  name: Certified Web Exploitation Specialist
+  date: '2026-07'
+  achievementId: cwes
+  verify: Verify credential # shown only when achievements[cwes].link.href is set (L1)
+  alt: Hack The Box Certified Web Exploitation Specialist (CWES) badge
+typing:
+  command: $ whoami
+  output: ecaterina — breaks web apps, APIs and LLMs, then writes the report
+cta:
+  primary: Email me
+  secondary: Download CV (PDF)
+terminalHint: Prefer a shell? Open the terminal

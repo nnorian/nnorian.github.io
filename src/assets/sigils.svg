@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+  <!--
+    Sigil sprite (06-design §3). Stroke-only, mirror-symmetric, decorative.
+    Crest is the reference drawing from 06 §3.2; halo, spine, corner and seal are first drafts
+    in the same grammar, to be refined by eye at M2/M3.
+  -->
+  <symbol id="sigil-crest" viewBox="0 0 128 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12">
+    <g id="sigil-crest-half">
+      <path vector-effect="non-scaling-stroke" d="M64 3C61 13 51 16 38 16C25 16 13 13 1 16C13 17 24 20 35 20C46 20 56 22 64 30"/>
+      <path vector-effect="non-scaling-stroke" d="M46 16L41 7L49 15M30 16L24 10L33 16"/>
+    </g>
+    <use href="#sigil-crest-half" transform="translate(128 0) scale(-1 1)"/>
+    <path vector-effect="non-scaling-stroke" d="M64 12l3 4-3 4-3-4z"/>
+  </symbol>
+
+  <symbol id="sigil-spine" viewBox="0 0 32 160" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12">
+    <g id="sigil-spine-half">
+      <path vector-effect="non-scaling-stroke" d="M16 1C15 34 9 54 2 80C9 106 15 126 16 159"/>
+      <path vector-effect="non-scaling-stroke" d="M10 52L3 44L12 56M10 108L3 116L12 104"/>
+      <path vector-effect="non-scaling-stroke" d="M16 28C13 46 11 64 9 80C11 96 13 114 16 132"/>
+    </g>
+    <use href="#sigil-spine-half" transform="translate(32 0) scale(-1 1)"/>
+    <path vector-effect="non-scaling-stroke" d="M16 74l4 6-4 6-4-6z"/>
+  </symbol>
+
+  <symbol id="sigil-corner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12">
+    <path vector-effect="non-scaling-stroke" d="M2 23C2 11 11 2 23 2"/>
+    <path vector-effect="non-scaling-stroke" d="M6 13L1 9L8 10M13 6L9 1L10 8"/>
+    <path vector-effect="non-scaling-stroke" d="M8 5l3 3-3 3-3-3z"/>
+  </symbol>
+
+  <symbol id="sigil-seal" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12">
+    <g id="sigil-seal-half">
+      <path vector-effect="non-scaling-stroke" d="M16 1C14 9 9 12 2 16C9 18 13 22 16 31"/>
+      <path vector-effect="non-scaling-stroke" d="M9 12L5 6L11 11"/>
+    </g>
+    <use href="#sigil-seal-half" transform="translate(32 0) scale(-1 1)"/>
+    <path vector-effect="non-scaling-stroke" d="M16 11l4 5-4 5-4-5z"/>
+  </symbol>
+
+  <symbol id="sigil-halo" viewBox="0 0 520 520" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12">
+    <g id="sigil-halo-half">
+      <path vector-effect="non-scaling-stroke" d="M260 2C252 62 236 98 212 122C186 148 176 190 180 230"/>
+      <path vector-effect="non-scaling-stroke" d="M260 518C252 458 236 422 212 398C186 372 176 330 180 290"/>
+      <path vector-effect="non-scaling-stroke" d="M4 260C84 236 140 224 180 230M4 260C84 284 140 296 180 290"/>
+      <path vector-effect="non-scaling-stroke" d="M168 150L58 56L186 136M168 370L58 464L186 384"/>
+      <path vector-effect="non-scaling-stroke" d="M120 238L72 200L132 232M120 282L72 320L132 288"/>
+      <path vector-effect="non-scaling-stroke" d="M230 70L206 26L240 62M230 450L206 494L240 458"/>
+    </g>
+    <use href="#sigil-halo-half" transform="translate(520 0) scale(-1 1)"/>
+    <path vector-effect="non-scaling-stroke" d="M260 40l7 10-7 10-7-10zM260 460l7 10-7 10-7-10z"/>
+  </symbol>
+</svg>

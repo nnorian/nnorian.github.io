@@ -1,0 +1,65 @@
+# Terminal (04-content §8, 05-spec §2.9). Panel copy lives in ui.yaml (term.*).
+# Outputs of ls certs, ls training, cat experience, cat skills, ls projects, ls writeups and
+# contact are derived at build from the other content files; they are not stored here.
+
+chips: [whoami, ls certs, cat experience, cat skills, contact, help]
+
+help: |2
+    whoami           who I am, in four lines
+    ls certs         certifications
+    ls training      courses and training paths
+    cat experience   roles, newest first
+    cat skills       tools, methods, testing areas
+    ls projects      selected GitHub work
+    ls writeups      latest reports
+    contact          email, LinkedIn, GitHub
+    cv               download the PDF CV
+    clear            clear the screen
+    exit             close the terminal, back to the page
+  Not every command is listed. That's the point.
+
+whoami:
+  - ecaterina kushnirenko (nnorian)
+  - Web & API Security Engineer @ Orange Systems
+  - HTB CWES · AI Red Teamer (HTB × Google)
+  - I break web apps, APIs and LLMs, then write the report that gets them fixed.
+
+cvLine: Downloading Ecaterina-Kushnirenko-CV.pdf ...
+exitLine: Session closed. Back to plain view.
+
+eggs:
+  sudo hire-me:
+    action: mailto
+    lines:
+      - '[sudo] password for recruiter: ********'
+      - Access granted. Opening your mail client...
+      - (No password was checked. Don't ship auth like this.)
+  nmap ecaterina:
+    lines:
+      - Nmap scan report for ecaterina (nnorian.github.io)
+      - PORT      STATE  SERVICE        VERSION
+      - 80/tcp    open   web-pentest    Burp Suite, ffuf, SQLMap
+      - 443/tcp   open   api-security   Postman, OWASP API Top 10
+      - 8080/tcp  open   llm-redteam    prompt injection, OWASP LLM Top 10
+      - 1514/tcp  open   soc            Wazuh, Splunk, ELK
+      - 5432/tcp  open   code           Python, Go, Bash, PostgreSQL
+      - 'Service Info: OS: report-driven; CPE: cpe:/a:htb:cwes'
+      - 'Nmap done: 1 IP address (1 host up). Recommended action: contact'
+  rm -rf /:
+    lines:
+      - 'rm: permission denied.'
+      - 'Logged as a finding. Severity: you tried.'
+  ls -a:
+    lines:
+      - '.  ..  .flag  certs/  training/  projects/  writeups/'
+  cat .flag:
+    lines:
+      - HTB{r3c0n_4lw4ys_p4ys_0ff}
+      - Nice. Email me how you found it.
+
+konamiToast: Konami code accepted. +30 lives. Still no shell on this box.
+
+consoleMessage:
+  - Reading the source? Good instinct.
+  - No secrets here, but the terminal has a flag. Try ls -a.
+  - Hiring? kushnirenkoecaterina@gmail.com

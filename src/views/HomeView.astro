@@ -1,0 +1,109 @@
+---
+// Home page, "plain view" (05-spec §1, §2). Section order from 03-research §3 + 04 #about.
+// Sections are placeholders until their milestones: M3 hero, M4 log, M5 about/experience/
+// projects/skills/education, M6 write-ups, M7 contact.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import Sigil from '../components/Sigil.astro';
+import { getAbout, getContact, getEducation, getHero, getSkills } from '../lib/content.ts';
+import { useT } from '../lib/i18n.ts';
+
+const { locale = 'en' } = Astro.props as { locale?: string };
+const t = useT(locale);
+const hero = getHero(locale);
+const about = getAbout(locale);
+const skills = getSkills(locale);
+const education = getEducation(locale);
+const contact = getContact(locale);
+---
+
+<BaseLayout locale={locale}>
+  <section id="hero" class="hero s-hero" aria-labelledby="hero-heading">
+    <div class="container hero-inner">
+      <h1 id="hero-heading" class="t-name">
+        {hero.name}
+      </h1>
+      <p class="chip hero-role">{hero.role}</p>
+    </div>
+  </section>
+
+  <Section
+    id="achievements"
+    tab={t('nav.achievements')}
+    headline={t('log.headline')}
+    sub={t('log.sub')}
+  />
+
+  <Section
+    id="about"
+    tab={t('nav.about')}
+    headline={about.headline}
+    sub={about.sub}
+    subStyle="lede"
+  />
+
+  <Section
+    id="experience"
+    surface="s-raised"
+    tab={t('nav.experience')}
+    headline={t('experience.headline')}
+    sub={t('experience.sub')}
+  />
+
+  <Section
+    id="writeups"
+    tab={t('nav.writeups')}
+    headline={t('writeups.headline')}
+    sub={t('writeups.sub')}
+  />
+
+  <Section
+    id="projects"
+    tab={t('nav.projects')}
+    headline={t('projects.headline')}
+    sub={t('projects.sub')}
+  />
+
+  <Section id="skills" tab={t('nav.skills')} headline={skills.headline} sub={skills.sub} />
+
+  <Section id="education" tab={education.headline} headline={education.headline} />
+
+  <div class="spine-joint" aria-hidden="true">
+    <Sigil name="spine" class="spine" />
+  </div>
+  <Section
+    id="contact"
+    surface="s-band"
+    tab={t('nav.contact')}
+    headline={contact.headline}
+    headingSize="display"
+  />
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: var(--sp-section);
+  }
+
+  .hero-inner {
+    display: grid;
+    gap: var(--sp-4);
+    justify-items: start;
+  }
+
+  /* Spine sigil straddles the top edge of the contact band (06 §5.8). */
+  .spine-joint {
+    position: relative;
+    height: 0;
+    z-index: var(--z-object);
+  }
+
+  .spine-joint :global(.spine) {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: var(--sigil-spine-w);
+    height: var(--sigil-spine-h);
+    transform: translate(-50%, -50%);
+  }
+</style>

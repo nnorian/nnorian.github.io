@@ -1,0 +1,31 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# generated at build (05-spec §5.2, §5.6)
+public/cv/*.pdf
+public/og.png
+public/favicon.ico
+public/apple-touch-icon.png
+public/.well-known/security.txt
+
+# test output
+test-results/
+playwright-report/
+.lighthouseci/
+
+# env / OS / editor
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+.vscode/*
+!.vscode/extensions.json
+__pycache__/
+
+# private values for check-content (never commit)
+.blocklist

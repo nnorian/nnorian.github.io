@@ -1,0 +1,12 @@
+---
+// Decorative sigil from the sprite (06-design §3). Never carries meaning.
+interface Props {
+  name: 'halo' | 'crest' | 'spine' | 'corner' | 'seal';
+  class?: string;
+}
+const { name, class: className } = Astro.props;
+---
+
+<svg class:list={['sigil', `sigil--${name}`, className]} aria-hidden="true" focusable="false">
+  <use href={`#sigil-${name}`}></use>
+</svg>

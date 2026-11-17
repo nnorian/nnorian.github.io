@@ -1,0 +1,200 @@
+---
+// Footer (05-spec §2.10, 06-design §5.9).
+import Icon from './Icon.astro';
+import Sigil from './Sigil.astro';
+import { getSite } from '../lib/content.ts';
+import { getCv } from '../lib/cv.ts';
+import { useT } from '../lib/i18n.ts';
+
+const { locale = 'en' } = Astro.props as { locale?: string };
+const t = useT(locale);
+const { links } = getSite(locale);
+const cv = getCv(locale);
+const ext = t('link.external.aria.suffix');
+
+// footer.links is one string in 04 ("Email · LinkedIn · GitHub · CV (PDF) · RSS"); its parts
+// map to these targets in order. RSS is skipped until the feed exists (M6).
+const RSS_READY = false;
+const labels = t('footer.links').split(' · ');
+const targets = [
+  { href: `mailto:${links.email}`, external: false },
+  { href: links.linkedin, external: true },
+  { href: links.github, external: true },
+  { href: cv.href, external: false, download: cv.available },
+  { href: '/rss.xml', external: false, skip: !RSS_READY },
+];
+if (labels.length !== targets.length) {
+  throw new Error(`footer.links must have ${targets.length} parts separated by " · "`);
+}
+const footerLinks = labels
+  .map((label, i) => ({
+    label: i === 3 && !cv.available ? t('cv.missing') : label,
+    ...targets[i]!,
+  }))
+  .filter((l) => !('skip' in l && l.skip));
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer s-band">
+  <div class="container footer-grid">
+    <div class="footer-main">
+      <ul class="footer-links" role="list">
+        {footerLinks.map((l) => (
+          <li>
+            <a
+              href={l.href}
+              {...(l.external
+                ? {
+                    target: '_blank',
+                    rel: 'noopener noreferrer',
+                    'aria-label': `${l.label} ${ext}`,
+                  }
+                : {})}
+              {...('download' in l && l.download ? { download: '' } : {})}
+            >
+              {l.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="footer-meta">
+        <p>{t('footer.line')}</p>
+        <p>{t('footer.bug')}</p>
+        <p>{t('footer.copyright', { year })}</p>
+      </div>
+
+      <div class="footer-actions">
+        <button
+          class="btn btn--secondary btn--sm motion-toggle"
+          type="button"
+          hidden
+          data-motion-toggle
+          data-label-off={t('reduced.motion.toggle')}
+          data-label-on={t('reduced.motion.toggle.on')}
+        >
+          <span data-motion-label>{t('reduced.motion.toggle')}</span>
+          <Icon name="player-pause" size="btn" class="when-running" />
+          <Icon name="player-play" size="btn" class="when-paused" />
+        </button>
+        <a class="arrow-link" href="#top">
+          {t('footer.top')}
+          <Icon name="arrow-up" size="btn" />
+        </a>
+      </div>
+    </div>
+
+    <Sigil name="seal" class="footer-seal" />
+  </div>
+</footer>
+
+<script>
+  import '../scripts/motion.ts';
+</script>
+
+<style>
+  .site-footer {
+    border-top: var(--bw-hair) solid var(--fg-muted);
+    padding-block: var(--sp-6);
+  }
+
+  .footer-grid {
+    display: flex;
+    gap: var(--sp-5);
+    align-items: flex-start;
+  }
+
+  .footer-main {
+    display: grid;
+    gap: var(--sp-4);
+    flex: 1;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2) var(--sp-5);
+    margin: 0;
+  }
+
+  .footer-meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+    font-size: var(--fs-sm);
+    color: var(--fg-muted);
+  }
+
+  .footer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-4) var(--sp-5);
+  }
+
+  /* No hard shadow on the band (06 §5.8); hover swaps fill and text. */
+  .motion-toggle {
+    box-shadow: none;
+  }
+  .motion-toggle:hover {
+    transform: none;
+    box-shadow: none;
+    background: var(--fg);
+    color: var(--bgc);
+  }
+
+  .motion-toggle :global(.when-paused) {
+    display: none;
+  }
+  :global(html[data-motion='off']) .motion-toggle :global(.when-paused) {
+    display: block;
+  }
+  :global(html[data-motion='off']) .motion-toggle :global(.when-running) {
+    display: none;
+  }
+
+  .arrow-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    min-height: var(--tap);
+    font-weight: var(--fw-semi);
+    font-size: var(--fs-sm);
+    letter-spacing: var(--ls-caps);
+    text-transform: uppercase;
+  }
+
+  .arrow-link :global(svg) {
+    transition: transform var(--dur-press) var(--ease-std);
+  }
+
+  .arrow-link:hover :global(svg) {
+    transform: translateY(calc(-1 * var(--nudge)));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .arrow-link:hover :global(svg) {
+      transform: none;
+    }
+  }
+  :global(html[data-motion='off']) .arrow-link:hover :global(svg) {
+    transform: none;
+  }
+
+  .footer-grid :global(.footer-seal) {
+    display: none;
+    width: var(--sigil-seal);
+    height: var(--sigil-seal);
+  }
+
+  @media (min-width: 768px) {
+    .footer-meta {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: var(--sp-1) var(--sp-5);
+    }
+    .footer-grid :global(.footer-seal) {
+      display: block;
+    }
+  }
+</style>

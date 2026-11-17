@@ -1,0 +1,12 @@
+# About (04-content §2b). Body is Markdown, ≤ 160 words.
+headline: About
+sub: Offence, with a defender's eye.
+body: |
+  I test web applications and APIs for a living: scoping, recon, exploitation, reporting, retesting. I work to the OWASP Web Security Testing Guide, the OWASP Top 10, the API Security Top 10 and ASVS, and I rate findings with CVSS.
+
+  In July 2026 I earned the HTB Certified Web Exploitation Specialist (CWES). That exam doesn't end at the shell. It ends with a professional pentest report. I also trained as an AI Red Teamer with Hack The Box and Google, so prompt injection and LLM attacks sit on my list next to SQLi and IDOR.
+
+  I started on the defensive side: SOC operations, SIEM, detection rules, and a 7-machine lab I deployed and ran. It taught me what developers and defenders actually need from a finding. I write for them. I'm studying Software Engineering at the Technical University of Moldova.
+cta:
+  label: See what I've worked on
+  href: '#experience'

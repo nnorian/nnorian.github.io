@@ -1,0 +1,46 @@
+# Skills (04-content §6). Plain lists only: no levels, bars or numbers.
+headline: Skills
+sub: Grouped the way I use them. No progress bars; the write-ups and the log above are the evidence.
+groups:
+  - title: Web & API Pentesting
+    items: [Burp Suite, Postman, ffuf, SQLMap, Nmap, Metasploit]
+    terminal:
+      label: web/api
+      items: [burp suite, postman, ffuf, sqlmap, nmap, metasploit]
+  - title: Methodologies & Standards
+    items:
+      - OWASP WSTG
+      - OWASP Top 10
+      - OWASP API Security Top 10
+      - OWASP ASVS
+      - OWASP Top 10 for LLM Applications
+      - CVSS
+      - MITRE ATT&CK
+      - Google SAIF
+    terminal:
+      label: methods
+      items: [owasp wstg, top 10, api top 10, asvs, llm top 10, cvss, att&ck, saif]
+  - title: Testing Areas
+    items:
+      - SQL injection
+      - XSS
+      - Command injection
+      - SSRF
+      - IDOR
+      - BOLA/BFLA
+      - Authentication & session flaws
+      - Prompt injection & LLM attacks
+    terminal:
+      label: attacks
+      items: [sqli, xss, cmdi, ssrf, idor, bola/bfla, auth/session, prompt injection]
+  - title: Defensive & SOC
+    items: [Splunk, ELK Stack, Wazuh, Suricata, Zeek, Wireshark]
+    terminal:
+      label: defence
+      items: [splunk, elk, wazuh, suricata, zeek, wireshark]
+  - title: Programming & Scripting
+    items: [Python, Django, Bash, Go, 'C#', .NET Core, SQL (PostgreSQL), REST APIs, Docker, Git]
+    terminal:
+      label: code
+      items: [python, django, bash, go, 'c#', .net core, postgresql, docker, git]
+footer: 'Plus the part that ships the fix: technical report writing and clear communication with developers.'

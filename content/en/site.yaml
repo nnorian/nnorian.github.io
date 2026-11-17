@@ -1,0 +1,43 @@
+# Site-wide facts, links, SEO and feature flags (05-spec §4.2).
+person:
+  name: Ecaterina Kushnirenko
+  alternateName: nnorian
+  jobTitle: Web & API Security Engineer
+  worksFor: Orange Systems # set to null to drop it from JSON-LD (O13)
+  knowsAbout:
+    - Web application security
+    - API security
+    - Penetration testing
+    - LLM security
+    - OWASP
+  knowsLanguage: [en, fr, ro, ru]
+
+links:
+  email: kushnirenkoecaterina@gmail.com
+  linkedin: https://www.linkedin.com/in/kushnirenko-ecaterina/
+  github: https://github.com/nnorian
+  githubRepos: https://github.com/nnorian?tab=repositories
+
+cv:
+  fileName: Ecaterina-Kushnirenko-CV.pdf
+  mode: generated # generated (Typst, M8) | manual (content/cv/manual.pdf, O5)
+
+seo:
+  title: Ecaterina Kushnirenko — Web & API Security Engineer
+  description: Web & API Security Engineer, HTB CWES. I test web apps, APIs and LLM features to OWASP standards, then write the report that gets them fixed.
+  ogTitle: Ecaterina Kushnirenko — Web & API Security Engineer
+  ogDescription: HTB CWES-certified. Pentests of web apps, APIs and LLM features, with reports developers can act on.
+  # Rewritten for the 06-design OG image (V5). Draft: Ecaterina approves the wording.
+  ogImageAlt: '"Ecaterina Kushnirenko, Web & API Security Engineer" in black type beside an HTB CWES pass card on an orange background'
+  writeupTitleSuffix: — Ecaterina Kushnirenko
+  writeupsIndexTitle: Write-ups — Ecaterina Kushnirenko
+  rssTitle: Ecaterina Kushnirenko — Write-ups
+  rssDescription: Web, API and LLM security write-ups, written as reports.
+
+features:
+  contactForm: false # O6: off at launch
+  terminal: true
+
+form:
+  provider: web3forms
+  accessKey: null

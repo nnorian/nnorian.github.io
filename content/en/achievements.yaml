@@ -1,0 +1,45 @@
+# Achievement log (04-content §2, 05-spec §4.3).
+# Add new items at the TOP, directly below the pinned CWES entry. Order on the page = file order.
+# Unknown dates and links are null; the page hides them until set.
+
+- id: cwes
+  type: cert
+  date: '2026-07'
+  pinned: true
+  size: lg
+  title: HTB Certified Web Exploitation Specialist (CWES)
+  body: 'A hands-on exam: find and exploit real vulnerabilities in a lab, then deliver a professional penetration test report. Covers SQLi, XSS, command injection, file upload and inclusion, SSRF and other server-side attacks, auth and session flaws, IDOR, XXE, and API/GraphQL attacks.'
+  link: { labelKey: log.link.verify, href: null } # L1: set the URL → verify link + ".verified" appear
+  terminal: { name: CWES }
+
+- id: ai-red-teamer
+  type: training
+  date: null # D1
+  title: AI Red Teamer, Hack The Box Academy × Google
+  body: 'Offensive and defensive AI security, aligned with Google SAIF and the OWASP Top 10 for LLM Applications 2025. Prompt injection, LLM output attacks, data poisoning, evasion, model privacy attacks.'
+  link: { labelKey: log.link.certificate, href: null } # L2
+  terminal: { name: AI_Red_Teamer }
+
+- id: taltech-summer-school
+  type: training
+  date: '2025-07'
+  title: TalTech Cyber Security Summer School
+  body: Three weeks of intensive training at Tallinn University of Technology, with hands-on work at the CR14 cyber range and the Maritime Cyber Security Center.
+  link: null
+  terminal: { name: TalTech_Summer_School }
+
+- id: soc-analyst
+  type: training
+  date: null # D2
+  title: '[TBC: "Security Operations Center Analyst path" or "HTB CDSA"], Hack The Box'
+  body: '15 modules, 165+ sections: incident handling, SIEM (Elastic, Splunk), network traffic analysis, IDS/IPS, malware analysis, forensics, YARA/Sigma, Active Directory attack detection.'
+  link: { labelKey: log.link.certificate, href: null } # L3
+  terminal: { name: SOC_Analyst }
+
+- id: google-cybersecurity
+  type: training
+  date: null # D3
+  title: Google Cybersecurity Professional Certificate, Coursera
+  body: Security risk management, network security, OSINT, threat detection and response, Python automation.
+  link: { labelKey: log.link.certificate, href: null } # L4
+  terminal: { name: Google_Cybersecurity }

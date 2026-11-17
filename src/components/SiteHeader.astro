@@ -1,0 +1,365 @@
+---
+// Sticky header (05-spec §2.0, 06-design §5.3).
+// sm: brand · 3 icon links · Menu.  md: + CV text link.  lg: one row, anchors + text links + CV.
+import Icon from './Icon.astro';
+import { getSite } from '../lib/content.ts';
+import { getCv } from '../lib/cv.ts';
+import { useT } from '../lib/i18n.ts';
+import { NAV_SECTIONS } from '../lib/nav.ts';
+
+const { locale = 'en' } = Astro.props as { locale?: string };
+const t = useT(locale);
+const { links } = getSite(locale);
+const cv = getCv(locale);
+const cvLabel = cv.available ? t('header.cv', { size: cv.sizeKb ?? 0 }) : t('cv.missing');
+
+const contactLinks = [
+  {
+    href: `mailto:${links.email}`,
+    label: t('header.email'),
+    aria: t('header.email.aria'),
+    icon: 'mail',
+    external: false,
+  },
+  {
+    href: links.linkedin,
+    label: t('header.linkedin'),
+    aria: t('header.linkedin.aria'),
+    icon: 'brand-linkedin',
+    external: true,
+  },
+  {
+    href: links.github,
+    label: t('header.github'),
+    aria: t('header.github.aria'),
+    icon: 'brand-github',
+    external: true,
+  },
+];
+const navItems = NAV_SECTIONS.map((s) => ({ href: `#${s.id}`, label: t(s.key) }));
+---
+
+<header class="site-header s-head" id="site-header">
+  <div class="container bar">
+    <a class="brand" href="#top">
+      {t('header.brand.handle')}
+    </a>
+
+    <nav class="nav-row" aria-label={t('nav.aria')}>
+      <ul role="list">
+        {navItems.map((n) => (
+          <li>
+            <a class="nav-link" href={n.href} data-nav-link>
+              {n.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <ul class="contact-links" role="list">
+      {contactLinks.map((l) => (
+        <li>
+          <a
+            class="contact-link"
+            href={l.href}
+            aria-label={l.aria}
+            {...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          >
+            <Icon name={l.icon} class="contact-icon" />
+            <span class="contact-text">{l.label}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    {
+      /* While the PDF is missing, the bar shows no CV item (the sentence in cv.missing does not
+         fit a header row); the menu and footer carry it. See docs/DEVIATIONS.md DV-6. */
+      cv.available && (
+        <Fragment>
+          <a class="cv-text nav-link" href={cv.href} download aria-label={t('header.cv.aria')}>
+            {cvLabel}
+          </a>
+          <a
+            class="cv-btn btn btn--accent btn--sm"
+            href={cv.href}
+            download
+            aria-label={t('header.cv.aria')}
+          >
+            {cvLabel}
+            <Icon name="download" size="btn" />
+          </a>
+        </Fragment>
+      )
+    }
+
+    <button class="menu-btn" type="button" popovertarget="site-menu" aria-controls="site-menu">
+      <Icon name="menu-2" class="when-closed" />
+      <Icon name="x" class="when-open" />
+      <span class="visually-hidden when-closed">{t('header.menu.open')}</span>
+      <span class="visually-hidden when-open">{t('header.menu.close')}</span>
+    </button>
+  </div>
+
+  <div id="site-menu" class="menu s-head" popover>
+    <nav aria-label={t('nav.aria')}>
+      <ul role="list" class="container">
+        {navItems.map((n) => (
+          <li>
+            <a class="menu-link" href={n.href} data-menu-link data-nav-link>
+              {n.label}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a
+            class="menu-link"
+            href={cv.href}
+            data-menu-link
+            {...(cv.available ? { download: '', 'aria-label': t('header.cv.aria') } : {})}
+          >
+            {cvLabel}
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  import '../scripts/header.ts';
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+    border-bottom: var(--bw) solid var(--c-ink);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    min-height: var(--header-h);
+  }
+
+  .brand {
+    margin-right: auto;
+    font-family: var(--ff-display);
+    font-weight: var(--fw-heavy);
+    font-size: var(--fs-brand);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .nav-row,
+  .cv-text,
+  .cv-btn {
+    display: none;
+  }
+
+  .nav-row ul {
+    display: flex;
+    gap: var(--sp-5);
+    margin: 0;
+  }
+
+  .nav-link,
+  .contact-text {
+    white-space: nowrap;
+    font-family: var(--ff-mono);
+    font-weight: var(--fw-semi);
+    font-size: var(--fs-sm);
+    line-height: var(--lh-ui);
+    letter-spacing: var(--ls-caps);
+    text-transform: uppercase;
+  }
+
+  .nav-link {
+    color: var(--fg-muted);
+    text-decoration: none;
+    text-underline-offset: var(--sp-2);
+  }
+
+  .nav-link:hover {
+    background: none;
+    color: var(--fg);
+    text-decoration-line: underline;
+  }
+
+  .nav-link[aria-current='true'] {
+    color: var(--fg);
+    text-decoration-line: underline;
+    text-decoration-color: var(--c-accent);
+  }
+
+  .contact-links {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--tap);
+    min-height: var(--tap);
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  .contact-link:hover {
+    background: var(--c-accent);
+    color: var(--c-on-accent);
+  }
+
+  .contact-text {
+    display: none;
+  }
+
+  .menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--tap);
+    height: var(--tap);
+    padding: 0;
+    border: var(--bw) solid var(--fg);
+    background: transparent;
+    color: var(--fg);
+  }
+
+  .menu-btn :global(.when-open) {
+    display: none;
+  }
+
+  .site-header:has(#site-menu:popover-open) .menu-btn :global(.when-open) {
+    display: block;
+  }
+
+  .site-header:has(#site-menu:popover-open) .menu-btn :global(.when-closed) {
+    display: none;
+  }
+
+  /* the label spans are siblings of the icons; keep them visually hidden either way */
+  .site-header:has(#site-menu:popover-open) .menu-btn span.when-open {
+    display: inline;
+  }
+
+  /* menu panel (native popover) */
+  .menu {
+    position: fixed;
+    inset: var(--header-h) 0 auto 0;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-bottom: var(--bw) solid var(--c-ink);
+    z-index: var(--z-menu);
+  }
+
+  .menu:popover-open {
+    transform: translateY(0);
+    transition: transform var(--dur-sheet) var(--ease-out);
+  }
+
+  @starting-style {
+    .menu:popover-open {
+      transform: translateY(var(--sheet-shift));
+    }
+  }
+
+  .menu ul {
+    margin-block: 0;
+  }
+
+  .menu li + li {
+    border-top: var(--bw-hair) solid var(--c-head-muted);
+  }
+
+  .menu-link {
+    display: flex;
+    align-items: center;
+    min-height: var(--row-h);
+    font-weight: var(--fw-semi);
+    font-size: var(--fs-sm);
+    letter-spacing: var(--ls-caps);
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  /* No popover support: show the anchors as a wrapped row under the bar (05-spec §2.0). */
+  @supports not selector(:popover-open) {
+    .menu-btn {
+      display: none;
+    }
+    .menu {
+      position: static;
+      display: block;
+    }
+    .menu ul {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: var(--sp-5);
+    }
+    .menu li + li {
+      border-top: 0;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .cv-text {
+      display: inline;
+      margin-inline: var(--sp-2);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .bar {
+      gap: var(--sp-5);
+    }
+    .brand {
+      margin-right: 0;
+    }
+    .nav-row {
+      display: block;
+      margin-right: auto;
+    }
+    .contact-links {
+      gap: var(--sp-5);
+    }
+    .contact-link {
+      min-width: 0;
+      min-height: var(--tap);
+    }
+    .contact-link:hover {
+      background: none;
+      color: var(--fg);
+      text-decoration-line: underline;
+    }
+    .contact-link :global(.contact-icon) {
+      display: none;
+    }
+    .contact-text {
+      display: inline;
+      color: var(--fg-muted);
+    }
+    .contact-link:hover .contact-text {
+      color: var(--fg);
+    }
+    .cv-text,
+    .menu-btn,
+    .menu {
+      display: none;
+    }
+    .cv-btn {
+      display: inline-flex;
+    }
+  }
+</style>

@@ -1,0 +1,232 @@
+/*
+ * Design tokens — copied from docs/06-design.md §1.3.
+ * No colour, size, radius, shadow or duration literal may appear outside this file.
+ * scripts/check-contrast.ts parses this file; keep the hex values literal.
+ *
+ * Two mechanical fixes vs 06 §1.3, logged in docs/DEVIATIONS.md (DV-3, DV-4):
+ *  - `[class*="s-"]` replaced by an explicit surface list (the substring selector also
+ *    matched unrelated classes such as "links-row").
+ *  - --sh-1 / --sh-2 are re-declared on each surface: a custom property that uses var(--fg)
+ *    resolves where it is declared, and --fg does not exist on :root.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* colour */
+  --c-bg: #e8e8e4;
+  --c-surface: #f6f6f3;
+  --c-ink: #131312;
+  --c-muted: #56564f;
+  --c-rule: #76766e;
+  --c-accent: #ff4f1a;
+  --c-on-accent: #131312;
+  --c-danger: #a8201a;
+  --c-ok: #1b6b3a;
+  --c-head: #131312;
+  --c-head-fg: #f6f6f3;
+  --c-head-muted: #a9a79e;
+  --c-hero: var(--c-accent);
+  --c-hero-fg: #131312;
+  --c-hero-muted: #131312;
+  --c-card: var(--c-surface);
+  --c-card-fg: #131312;
+  --c-card-muted: #56564f;
+  --c-band: #131312;
+  --c-band-fg: #f6f6f3;
+  --c-band-muted: #a9a79e;
+  --c-band-focus: var(--c-accent);
+  --c-backdrop: rgb(19 19 18 / 0.7);
+  --sh-card-color: rgb(19 19 18 / 0.28);
+  --c-print-paper: #ffffff;
+  --c-print-ink: #000000;
+
+  /* type families */
+  --ff-display: 'Unbounded', 'Unbounded Fallback', 'Arial Black', Arial, sans-serif;
+  --ff-mono: 'IBM Plex Mono', 'Plex Mono Fallback', ui-monospace, Menlo, Consolas, monospace;
+
+  /* fluid type: min at 360 px, max at 1280 px viewport */
+  --fs-display: clamp(2.5rem, 1.228rem + 5.652vw, 5.75rem); /* 40 → 92  contact headline */
+  --fs-name: clamp(1.875rem, 1.19rem + 3.043vw, 3.625rem); /* 30 → 58  H1 */
+  --fs-h2: clamp(1.625rem, 1.283rem + 1.522vw, 2.5rem); /* 26 → 40 */
+  --fs-lede: clamp(1.375rem, 1.179rem + 0.87vw, 1.875rem); /* 22 → 30 */
+  --fs-h3: clamp(1.25rem, 1.103rem + 0.652vw, 1.625rem); /* 20 → 26 */
+  --fs-lead: clamp(1.125rem, 1.003rem + 0.543vw, 1.4375rem); /* 18 → 23  hero headline */
+  --fs-body: 0.9375rem; /* 15 */
+  --fs-input: 1rem; /* 16: stops iOS zoom on focus */
+  --fs-sm: 0.8125rem; /* 13: buttons, nav, meta */
+  --fs-xs: 0.6875rem; /* 11: uppercase object labels only */
+  --fs-brand: 0.875rem; /* 14: header brand (06 §5.3) */
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semi: 600;
+  --fw-heavy: 800;
+
+  --lh-display: 0.95;
+  --lh-head: 1.1;
+  --lh-h3: 1.15;
+  --lh-lede: 1.2;
+  --lh-ui: 1.2;
+  --lh-label: 1.3;
+  --lh-snug: 1.4;
+  --lh-body: 1.7;
+  --ls-caps: 0.06em;
+  --ls-display: -0.015em;
+  --ls-display-xl: -0.02em;
+
+  /* spacing, 4 px base */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 80px;
+  --sp-10: 120px;
+  --sp-section: clamp(56px, 8vw, 96px);
+  --gutter: clamp(16px, 4vw, 32px);
+  --container: 1120px;
+  --measure: 68ch;
+  --measure-sub: 56ch;
+  --header-h: 56px;
+
+  /* control sizes (06 §5.1, §5.3, §5.7) */
+  --ctl-h: 52px;
+  --ctl-h-sm: 44px;
+  --tap: 44px;
+  --row-h: 48px;
+  --icon: 24px;
+  --icon-btn: 20px;
+  --icon-inline: 14px;
+  --chip-h: 28px;
+  --chip-px: 10px;
+  --press-1: 2px;
+  --press-2: 4px;
+
+  /* borders, radii */
+  --bw: 2px;
+  --bw-hair: 1px;
+  --r-0: 0;
+  --r-slot: 8px;
+  --r-tab: 12px;
+  --r-card: 14px;
+
+  /* shadows: hard offset, zero blur (re-declared per surface, see header note) */
+  --sh-card: 10px 12px 0 var(--sh-card-color);
+
+  /* motion */
+  --dur-press: 120ms;
+  --dur-sheet: 180ms;
+  --dur-hover: 240ms;
+  --dur-drop: 620ms;
+  --dur-sigil: 900ms;
+  --ease-out: cubic-bezier(0.2, 0.9, 0.2, 1);
+  --ease-std: cubic-bezier(0.4, 0, 0.2, 1);
+  --nudge: 4px;
+  --sheet-shift: -8px;
+
+  /* layers */
+  --z-sigil: 0;
+  --z-object: 1;
+  --z-header: 20;
+  --z-menu: 30;
+  --z-dialog: 40;
+  --z-toast: 50;
+
+  /* focus */
+  --focus-w: 3px;
+  --focus-off: 3px;
+
+  /* sigil sizes (06 §3.2) */
+  --sigil-crest-w: 128px;
+  --sigil-crest-h: 32px;
+  --sigil-spine-w: 32px;
+  --sigil-spine-h: 160px;
+  --sigil-seal: 32px;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-h: 64px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --c-bg: #131312;
+    --c-surface: #1e1e1c;
+    --c-ink: #f1f0ea;
+    --c-muted: #a9a79e;
+    --c-rule: #6e6d66;
+    --c-accent: #ff6a3d;
+    --c-on-accent: #131312;
+    --c-danger: #ff8a7a;
+    --c-ok: #7bd88f;
+    --c-head: #131312;
+    --c-head-fg: #f1f0ea;
+    --c-head-muted: #a9a79e;
+    --c-hero: var(--c-bg);
+    --c-hero-fg: var(--c-ink);
+    --c-hero-muted: var(--c-muted);
+    --c-card: var(--c-accent);
+    --c-card-fg: #131312;
+    --c-card-muted: #131312;
+    --c-band: var(--c-accent);
+    --c-band-fg: #131312;
+    --c-band-muted: #131312;
+    --c-band-focus: #131312;
+    --sh-card-color: rgb(0 0 0 / 0.6);
+  }
+}
+
+.s-page {
+  --bgc: var(--c-bg);
+  --fg: var(--c-ink);
+  --fg-muted: var(--c-muted);
+  --focus: var(--c-ink);
+}
+.s-raised {
+  --bgc: var(--c-surface);
+  --fg: var(--c-ink);
+  --fg-muted: var(--c-muted);
+  --focus: var(--c-ink);
+}
+.s-head {
+  --bgc: var(--c-head);
+  --fg: var(--c-head-fg);
+  --fg-muted: var(--c-head-muted);
+  --focus: var(--c-accent);
+}
+.s-hero {
+  --bgc: var(--c-hero);
+  --fg: var(--c-hero-fg);
+  --fg-muted: var(--c-hero-muted);
+  --focus: var(--c-hero-fg);
+}
+.s-card {
+  --bgc: var(--c-card);
+  --fg: var(--c-card-fg);
+  --fg-muted: var(--c-card-muted);
+  --focus: var(--c-card-fg);
+}
+.s-band {
+  --bgc: var(--c-band);
+  --fg: var(--c-band-fg);
+  --fg-muted: var(--c-band-muted);
+  --focus: var(--c-band-focus);
+}
+
+.s-page,
+.s-raised,
+.s-head,
+.s-hero,
+.s-card,
+.s-band {
+  --sh-1: 2px 2px 0 var(--fg);
+  --sh-2: 4px 4px 0 var(--fg);
+  background: var(--bgc);
+  color: var(--fg);
+}

@@ -1,0 +1,8 @@
+# Locales (05-spec §1.1). Add a code to `enabled` after copying content/en/ to content/{code}/.
+default: en
+enabled: [en]
+available:
+  en: English
+  ro: Română
+  ru: Русский
+  fr: Français

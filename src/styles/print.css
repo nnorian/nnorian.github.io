@@ -1,0 +1,47 @@
+/* Print (05-spec §5.3, 06-design §6): black on white, no bands, sigils, shadows or rotation. */
+@media print {
+  :root {
+    color-scheme: light;
+  }
+
+  .s-page,
+  .s-raised,
+  .s-head,
+  .s-hero,
+  .s-card,
+  .s-band {
+    --bgc: var(--c-print-paper);
+    --fg: var(--c-print-ink);
+    --fg-muted: var(--c-print-ink);
+    --sh-1: none;
+    --sh-2: none;
+    --sh-card: none;
+    background: var(--c-print-paper);
+    color: var(--c-print-ink);
+  }
+
+  .site-header,
+  .skip-link,
+  .sigil,
+  .index-tab,
+  .no-print,
+  dialog {
+    display: none !important;
+  }
+
+  * {
+    box-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  a[href^='http']::after,
+  a[href^='mailto:']::after {
+    content: ' (' attr(href) ')';
+    font-size: var(--fs-sm);
+  }
+
+  section {
+    break-inside: avoid-page;
+  }
+}

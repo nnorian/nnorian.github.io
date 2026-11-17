@@ -1,0 +1,40 @@
+# Projects (04-content §5). Only confirmed: true renders (O14). ccna_prep is left out on purpose.
+- id: detection-lab
+  name: 7-machine detection lab (CODWER)
+  confirmed: true
+  repo: null # internship work; add a repo or write-up link if one is public
+  problem: You can't tune detections you've never seen fire. I needed a realistic network in which to attack and defend.
+  did: 'Deployed and operated 7 virtual machines: Active Directory, Wazuh SIEM, ELK Stack, Suricata and Zeek. Wired up real-time log ingestion, MITRE ATT&CK-mapped alerting and IP threat-intelligence lookups. Then attacked it and ran incident response.'
+  result: '[METRIC? M8] attack scenarios simulated, [METRIC? M9] detection rules, average detection time [METRIC? M10].'
+  stack: [Active Directory, Wazuh, ELK Stack, Suricata, Zeek, MITRE ATT&CK]
+  terminal: { name: detection-lab }
+
+- id: log-threat-detector
+  name: log-threat-detector
+  confirmed: false
+  repo: https://github.com/nnorian/log-threat-detector # verify the URL
+  problem: '[TBC: what problem does it solve?]'
+  did: '[TBC: approach; built alone?]'
+  result: '[METRIC? M11]'
+  stack: ['[TBC]']
+  terminal: { name: log-threat-detector }
+
+- id: security-automation
+  name: security-automation
+  confirmed: false
+  repo: https://github.com/nnorian/security-automation # verify the URL
+  problem: '[TBC]'
+  did: '[TBC]'
+  result: '[METRIC? M12]'
+  stack: ['[TBC]']
+  terminal: { name: security-automation }
+
+- id: security-monitoring-platform
+  name: security-monitoring-platform
+  confirmed: false
+  repo: https://github.com/nnorian/security-monitoring-platform # verify the URL
+  problem: '[TBC]'
+  did: '[TBC]'
+  result: '[METRIC? M13]'
+  stack: ['[TBC]']
+  terminal: { name: security-monitoring-platform }

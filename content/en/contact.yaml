@@ -1,0 +1,8 @@
+# Contact (04-content §9). CTA order: Email, LinkedIn, GitHub, CV.
+headline: Let's talk
+body: Hiring for web, API or AI security? Reviewing a codebase and want a second pair of eyes? Or you just read a write-up and have a better exploit chain? I'd like to hear it. Email is the fastest way to reach me, and LinkedIn works too.
+ctas:
+  - { key: email, label: Email me }
+  - { key: linkedin, label: Connect on LinkedIn }
+  - { key: github, label: Browse my GitHub }
+  - { key: cv, label: Download CV (PDF) }
