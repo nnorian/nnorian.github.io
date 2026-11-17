@@ -11,6 +11,8 @@ interface Props {
   surface?: 's-page' | 's-raised' | 's-band';
   subStyle?: 'sub' | 'lede';
   headingSize?: 'h2' | 'display';
+  /** split: header in a 3/12 gutter beside the content at lg (About, 06 §5.4) */
+  layout?: 'stack' | 'split';
   class?: string;
 }
 
@@ -22,13 +24,14 @@ const {
   surface = 's-page',
   subStyle = 'sub',
   headingSize = 'h2',
+  layout = 'stack',
   class: className,
 } = Astro.props;
 const headingId = `${id}-heading`;
 ---
 
 <section id={id} class:list={['section', surface, className]} aria-labelledby={headingId}>
-  <div class="container section-inner">
+  <div class:list={['container', 'section-inner', { 'section-inner--split': layout === 'split' }]}>
     <div class="index-tab t-label" aria-hidden="true">
       {tab}
     </div>
@@ -37,11 +40,13 @@ const headingId = `${id}-heading`;
         <h2 id={headingId} class:list={[headingSize === 'display' ? 't-display' : 't-h2']}>
           {headline}
         </h2>
-        {headingSize === 'h2' && <Sigil name="crest" class="section-crest" />}
+        {headingSize === 'h2' && layout === 'stack' && <Sigil name="crest" class="section-crest" />}
       </div>
       {sub && <p class:list={[subStyle === 'lede' ? 'lede t-lede' : 'sub']}>{sub}</p>}
     </header>
-    <slot />
+    <div class="section-body">
+      <slot />
+    </div>
   </div>
 </section>
 
@@ -119,6 +124,23 @@ const headingId = `${id}-heading`;
   @media (min-width: 768px) {
     .section-head :global(.section-crest) {
       display: block;
+    }
+  }
+
+  .section-body:empty {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .section-inner--split {
+      display: grid;
+      grid-template-columns: 3fr 9fr;
+      column-gap: var(--sp-8);
+      align-items: start;
+    }
+
+    .section-inner--split .section-head {
+      margin-bottom: 0;
     }
   }
 </style>

@@ -1,0 +1,131 @@
+---
+// Experience as stacked, always-open folders (05-spec §2.4, 06-design §5.5).
+// Tab: date range + organisation. Sheet: role (H3) and the current stamp in a 3/12 column,
+// bullets in 9/12 (md+). Screen readers get the range as "April 2026 to present".
+import Stamp from './Stamp.astro';
+import { getExperience } from '../lib/experience.ts';
+import { ariaRange, monthYearShort } from '../lib/dates.ts';
+import { useT } from '../lib/i18n.ts';
+
+const { locale = 'en' } = Astro.props as { locale?: string };
+const t = useT(locale);
+const entries = await getExperience();
+---
+
+<ol class="folders" role="list">
+  {entries.map((e) => (
+    <li class:list={['folder', { 'folder--current': e.end === null }]}>
+      <div class="folder-tab s-page">
+        <span class="t-label tab-dates" aria-hidden="true">
+          <time datetime={e.start}>{monthYearShort(e.start, locale)}</time>
+          {' – '}
+          {e.end ? (
+            <time datetime={e.end}>{monthYearShort(e.end, locale)}</time>
+          ) : (
+            <span>{t('ui.date.present')}</span>
+          )}
+        </span>
+        <span class="visually-hidden">{ariaRange(e.start, e.end, locale)}</span>
+        <span class="tab-org">{e.org}</span>
+      </div>
+      <div class="sheet s-page">
+        <div class="sheet-meta">
+          <h3 class="t-h3">{e.role}</h3>
+          {e.end === null && <Stamp text={t('stamp.current')} side="l" class="folder-stamp" />}
+        </div>
+        <ul class="bullets" role="list">
+          {e.bullets.map((b) => (
+            <li>{b}</li>
+          ))}
+        </ul>
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .folders {
+    display: grid;
+    gap: var(--sp-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .folder {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .folder-tab {
+    position: relative;
+    z-index: var(--z-object);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: var(--tap);
+    margin-bottom: calc(-1 * var(--bw));
+    padding: var(--folder-tab-py) var(--folder-tab-px);
+    border: var(--bw) solid var(--fg);
+    border-bottom: 0;
+    border-radius: var(--r-tab) var(--r-tab) 0 0;
+  }
+
+  .tab-dates {
+    color: var(--fg-muted);
+  }
+
+  .tab-org {
+    font-weight: var(--fw-semi);
+    font-size: var(--fs-sm);
+    line-height: var(--lh-ui);
+  }
+
+  .folder--current .folder-tab {
+    background: var(--c-accent);
+    color: var(--c-on-accent);
+  }
+
+  .folder--current .tab-dates {
+    color: inherit;
+  }
+
+  .sheet {
+    align-self: stretch;
+    display: grid;
+    gap: var(--sp-5);
+    padding: var(--sp-5);
+    border: var(--bw) solid var(--fg);
+  }
+
+  .sheet-meta {
+    display: grid;
+    gap: var(--sp-5);
+    justify-items: start;
+    align-content: start;
+  }
+
+  /* rotated stamp: 24 px clear space so its corners never touch text (06 §6) */
+  .sheet-meta :global(.folder-stamp) {
+    margin: var(--sp-2) 0 var(--sp-2) var(--sp-2);
+  }
+
+  @media (min-width: 768px) {
+    .folder:nth-child(3n + 1) .folder-tab {
+      margin-left: var(--folder-tab-x1);
+    }
+    .folder:nth-child(3n + 2) .folder-tab {
+      margin-left: var(--folder-tab-x2);
+    }
+    .folder:nth-child(3n) .folder-tab {
+      margin-left: var(--folder-tab-x3);
+    }
+
+    .sheet {
+      grid-template-columns: 3fr 9fr;
+      gap: var(--sp-6);
+      padding: var(--sp-6);
+    }
+  }
+</style>

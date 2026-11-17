@@ -1,0 +1,77 @@
+---
+// Education (05-spec §2.8): one card on all sizes; languages as an inline <ul>.
+import { getEducation } from '../lib/content.ts';
+import { monthYearShort } from '../lib/dates.ts';
+
+const { locale = 'en' } = Astro.props as { locale?: string };
+const edu = getEducation(locale);
+---
+
+<div class="edu s-raised">
+  <div class="edu-main">
+    <p class="t-label edu-dates">
+      <time datetime={edu.start}>{monthYearShort(edu.start, locale)}</time>
+      {' – '}
+      <time datetime={edu.endExpected}>{edu.endExpected}</time> <span>{edu.expectedLabel}</span>
+    </p>
+    <h3 class="t-h3">{edu.degree}</h3>
+    <p class="edu-school">{edu.school}</p>
+  </div>
+  <ul class="langs" role="list">
+    {edu.languages.map((l) => (
+      <li>
+        <span class="lang-name">{l.name}</span>
+        <span class="lang-level">{l.level}</span>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .edu {
+    display: grid;
+    gap: var(--sp-5);
+    padding: var(--sp-5);
+    border: var(--bw) solid var(--fg);
+  }
+
+  .edu-main {
+    display: grid;
+    gap: var(--sp-2);
+    max-width: var(--measure);
+  }
+
+  .edu-dates {
+    color: var(--fg-muted);
+  }
+
+  .edu-school {
+    font-weight: var(--fw-semi);
+  }
+
+  .langs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2) var(--sp-5);
+    margin: 0;
+    padding: var(--sp-4) 0 0;
+    border-top: var(--bw) dashed var(--fg);
+    list-style: none;
+  }
+
+  .lang-name {
+    font-weight: var(--fw-semi);
+  }
+
+  .lang-level {
+    margin-left: var(--sp-2);
+    color: var(--fg-muted);
+  }
+
+  @media (min-width: 768px) {
+    .edu {
+      padding: var(--sp-6);
+      box-shadow: var(--sh-2);
+    }
+  }
+</style>

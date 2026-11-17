@@ -77,7 +77,7 @@ const year = new Date().getFullYear();
           <Icon name="player-pause" size="btn" class="when-running" />
           <Icon name="player-play" size="btn" class="when-paused" />
         </button>
-        <a class="arrow-link" href="#top">
+        <a class="arrow-link arrow-link--up" href="#top">
           {t('footer.top')}
           <Icon name="arrow-up" size="btn" />
         </a>
@@ -151,34 +151,6 @@ const year = new Date().getFullYear();
   }
   :global(html[data-motion='off']) .motion-toggle :global(.when-running) {
     display: none;
-  }
-
-  .arrow-link {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--sp-2);
-    min-height: var(--tap);
-    font-weight: var(--fw-semi);
-    font-size: var(--fs-sm);
-    letter-spacing: var(--ls-caps);
-    text-transform: uppercase;
-  }
-
-  .arrow-link :global(svg) {
-    transition: transform var(--dur-press) var(--ease-std);
-  }
-
-  .arrow-link:hover :global(svg) {
-    transform: translateY(calc(-1 * var(--nudge)));
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .arrow-link:hover :global(svg) {
-      transform: none;
-    }
-  }
-  :global(html[data-motion='off']) .arrow-link:hover :global(svg) {
-    transform: none;
   }
 
   .footer-grid :global(.footer-seal) {

@@ -1,0 +1,36 @@
+---
+// About body (05-spec §2.3). The body is a Markdown string of plain paragraphs (≤ 160 words);
+// paragraphs are split on blank lines. No inline Markdown is used in 04, so none is parsed.
+import Icon from './Icon.astro';
+import { getAbout } from '../lib/content.ts';
+
+const { locale = 'en' } = Astro.props as { locale?: string };
+const about = getAbout(locale);
+const paragraphs = about.body
+  .trim()
+  .split(/\n\s*\n/)
+  .map((p) => p.replace(/\s+/g, ' ').trim());
+---
+
+<div class="about">
+  {paragraphs.map((p) => (
+    <p>{p}</p>
+  ))}
+  <a class="arrow-link" href={about.cta.href}>
+    {about.cta.label}
+    <Icon name="arrow-right" size="btn" />
+  </a>
+</div>
+
+<style>
+  .about {
+    display: grid;
+    gap: var(--sp-4);
+    justify-items: start;
+    max-width: var(--measure);
+  }
+
+  .about .arrow-link {
+    margin-top: var(--sp-2);
+  }
+</style>

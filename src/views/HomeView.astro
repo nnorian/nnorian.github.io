@@ -1,12 +1,17 @@
 ---
 // Home page, "plain view" (05-spec §1, §2). Section order from 03-research §3 + 04 #about.
-// Sections are placeholders until their milestones: M5 about/experience/
-// projects/skills/education, M6 write-ups, M7 contact.
+// Write-ups arrive in M6, contact in M7.
+import About from '../components/About.astro';
+import EducationCard from '../components/EducationCard.astro';
+import ExperienceTimeline from '../components/ExperienceTimeline.astro';
+import ProjectList from '../components/ProjectList.astro';
+import SkillGroups from '../components/SkillGroups.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AchievementLog from '../components/AchievementLog.astro';
 import Hero from '../components/Hero.astro';
 import Section from '../components/Section.astro';
 import Sigil from '../components/Sigil.astro';
+import { getProjects } from '../lib/projects.ts';
 import { getAbout, getContact, getEducation, getSkills } from '../lib/content.ts';
 import { useT } from '../lib/i18n.ts';
 
@@ -16,6 +21,7 @@ const about = getAbout(locale);
 const skills = getSkills(locale);
 const education = getEducation(locale);
 const contact = getContact(locale);
+const hasProjects = (await getProjects()).length > 0;
 ---
 
 <BaseLayout locale={locale}>
@@ -36,7 +42,10 @@ const contact = getContact(locale);
     headline={about.headline}
     sub={about.sub}
     subStyle="lede"
-  />
+    layout="split"
+  >
+    <About locale={locale} />
+  </Section>
 
   <Section
     id="experience"
@@ -44,7 +53,9 @@ const contact = getContact(locale);
     tab={t('nav.experience')}
     headline={t('experience.headline')}
     sub={t('experience.sub')}
-  />
+  >
+    <ExperienceTimeline locale={locale} />
+  </Section>
 
   <Section
     id="writeups"
@@ -53,16 +64,24 @@ const contact = getContact(locale);
     sub={t('writeups.sub')}
   />
 
-  <Section
-    id="projects"
-    tab={t('nav.projects')}
-    headline={t('projects.headline')}
-    sub={t('projects.sub')}
-  />
+  {hasProjects && (
+    <Section
+      id="projects"
+      tab={t('nav.projects')}
+      headline={t('projects.headline')}
+      sub={t('projects.sub')}
+    >
+      <ProjectList locale={locale} />
+    </Section>
+  )}
 
-  <Section id="skills" tab={t('nav.skills')} headline={skills.headline} sub={skills.sub} />
+  <Section id="skills" tab={t('nav.skills')} headline={skills.headline} sub={skills.sub}>
+    <SkillGroups locale={locale} />
+  </Section>
 
-  <Section id="education" tab={education.headline} headline={education.headline} />
+  <Section id="education" tab={education.headline} headline={education.headline}>
+    <EducationCard locale={locale} />
+  </Section>
 
   <div class="spine-joint" aria-hidden="true">
     <Sigil name="spine" class="spine" />

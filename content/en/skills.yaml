@@ -21,6 +21,7 @@ groups:
       label: methods
       items: [owasp wstg, top 10, api top 10, asvs, llm top 10, cvss, att&ck, saif]
   - title: Testing Areas
+    wide: true
     items:
       - SQL injection
       - XSS

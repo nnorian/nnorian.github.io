@@ -133,6 +133,7 @@ export const skillsSchema = z.object({
     .array(
       z.object({
         title: z.string(),
+        wide: z.boolean().default(false), // spans 2 columns at lg (05-spec §2.7)
         items: z.array(z.string()).min(1),
         terminal: z.object({ label: z.string(), items: z.array(z.string()) }),
       }),

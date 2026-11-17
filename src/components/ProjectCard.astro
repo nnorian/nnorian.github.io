@@ -1,0 +1,173 @@
+---
+// Case file (06-design §5.6, 05-spec §2.6): punched holes (md+), corner sigil, H3 + dashed rule,
+// <dl> of problem / what I did / result / stack, repo link only when `repo` is set.
+import Icon from './Icon.astro';
+import Sigil from './Sigil.astro';
+import { useT } from '../lib/i18n.ts';
+import type { getProjects } from '../lib/projects.ts';
+
+type Project = Awaited<ReturnType<typeof getProjects>>[number];
+interface Props {
+  project: Project;
+  locale?: string;
+}
+
+const { project: p, locale = 'en' } = Astro.props;
+const t = useT(locale);
+const rows = [
+  { key: 'project.problem', value: p.problem },
+  { key: 'project.did', value: p.did },
+  ...(p.result ? [{ key: 'project.result', value: p.result }] : []),
+];
+---
+
+<li class="case s-raised">
+  <span class="hole hole--top" aria-hidden="true"></span>
+  <span class="hole hole--bottom" aria-hidden="true"></span>
+  <Sigil name="corner" class="case-corner" />
+
+  <h3 class="t-h3 case-title">{p.name}</h3>
+
+  <dl class="case-rows">
+    {rows.map((r) => (
+      <div class="row">
+        <dt class="t-label">{t(r.key)}</dt>
+        <dd>{r.value}</dd>
+      </div>
+    ))}
+    {p.stack.length > 0 && (
+      <div class="row">
+        <dt class="t-label">{t('project.stack')}</dt>
+        <dd>
+          <ul class="stack" role="list">
+            {p.stack.map((s) => (
+              <li class="chip">{s}</li>
+            ))}
+          </ul>
+        </dd>
+      </div>
+    )}
+  </dl>
+
+  {p.repo && (
+    <a
+      class="arrow-link case-repo"
+      href={p.repo}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={t('project.repo.aria', { name: p.name })}
+    >
+      {t('project.repo')}
+      <Icon name="arrow-up-right" size="inline" />
+    </a>
+  )}
+</li>
+
+<style>
+  .case {
+    position: relative;
+    display: grid;
+    gap: var(--sp-5);
+    align-content: start;
+    padding: var(--sp-5);
+    border: var(--bw) solid var(--fg);
+    border-radius: var(--r-0);
+  }
+
+  .case-title {
+    padding-right: calc(var(--sigil-corner) + var(--sp-4));
+    padding-bottom: var(--sp-4);
+    border-bottom: var(--bw) dashed var(--fg);
+  }
+
+  .case :global(.case-corner) {
+    position: absolute;
+    top: var(--sp-2);
+    right: var(--sp-2);
+    width: var(--sigil-corner);
+    height: var(--sigil-corner);
+    transform: scaleX(-1);
+  }
+
+  .hole {
+    display: none;
+  }
+
+  .case-rows {
+    display: grid;
+    margin: 0;
+  }
+
+  .row {
+    display: grid;
+    gap: var(--sp-1);
+    padding-block: var(--sp-4);
+    border-top: var(--bw-hair) solid var(--c-rule);
+  }
+
+  .row:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .row:last-child {
+    padding-bottom: 0;
+  }
+
+  dt {
+    color: var(--fg-muted);
+  }
+
+  dd {
+    max-width: var(--measure);
+  }
+
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    margin: var(--sp-1) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .case-repo {
+    justify-self: start;
+  }
+
+  @media (min-width: 768px) {
+    .case {
+      padding: var(--sp-6) var(--sp-6) var(--sp-6) var(--sp-8);
+      box-shadow: var(--sh-2);
+    }
+
+    /* two punched holes on the left edge, in the page colour (06 §5.6) */
+    .hole {
+      display: block;
+      position: absolute;
+      left: var(--sp-5);
+      width: var(--hole);
+      height: var(--hole);
+      border: var(--bw) solid var(--fg);
+      border-radius: 50%;
+      background: var(--c-bg);
+      transform: translateY(-50%);
+    }
+    .hole--top {
+      top: 25%;
+    }
+    .hole--bottom {
+      top: 75%;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .row {
+      grid-template-columns: var(--dl-label) 1fr;
+      gap: var(--sp-5);
+    }
+    dt {
+      padding-top: var(--sp-1);
+    }
+  }
+</style>

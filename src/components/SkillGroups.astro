@@ -1,0 +1,90 @@
+---
+// Skills (05-spec §2.7): one H3 + plain <ul> per group. Separators are drawn in CSS so screen
+// readers hear a clean list. No chips, bars, ratings or numbers (06 §5.7).
+// sm 1 column, md 2, lg 3 with `wide` groups spanning 2.
+import { getSkills } from '../lib/content.ts';
+
+const { locale = 'en' } = Astro.props as { locale?: string };
+const skills = getSkills(locale);
+---
+
+<div class="skills">
+  <ul class="skill-grid" role="list">
+    {skills.groups.map((g) => (
+      <li class:list={['group', { 'group--wide': g.wide }]}>
+        <h3 class="group-title">{g.title}</h3>
+        <ul class="items" role="list">
+          {g.items.map((i) => (
+            <li>{i}</li>
+          ))}
+        </ul>
+      </li>
+    ))}
+  </ul>
+  <p class="skills-footer">{skills.footer}</p>
+</div>
+
+<style>
+  .skills {
+    display: grid;
+    gap: var(--sp-7);
+  }
+
+  .skill-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--sp-6) var(--sp-7);
+    margin: 0;
+    padding: 0;
+  }
+
+  .group {
+    display: grid;
+    gap: var(--sp-3);
+    align-content: start;
+    padding-top: var(--sp-4);
+    border-top: var(--bw) solid var(--fg);
+  }
+
+  .group-title {
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-h3);
+    line-height: var(--lh-h3);
+  }
+
+  .items {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .items > li:not(:last-child)::after {
+    content: '·';
+    padding-inline: var(--sp-2);
+    color: var(--fg-muted);
+  }
+
+  .skills-footer {
+    max-width: var(--measure-sub);
+    color: var(--fg-muted);
+  }
+
+  @media (min-width: 768px) {
+    .skill-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .skill-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-flow: dense;
+    }
+
+    .group--wide {
+      grid-column: span 2;
+    }
+  }
+</style>

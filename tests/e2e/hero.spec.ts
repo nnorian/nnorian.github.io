@@ -91,7 +91,7 @@ test.describe('content rules', () => {
   test('verify link and stamp are absent while the CWES href is null (L1)', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('.verify')).toHaveCount(0);
-    await expect(page.locator('.stamp')).toHaveCount(0);
+    await expect(page.locator('#hero .stamp')).toHaveCount(0);
   });
 
   test('pass card exposes the badge, not the duplicated person rows', async ({ page }) => {

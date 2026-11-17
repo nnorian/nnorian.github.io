@@ -5,7 +5,7 @@ import Icon from './Icon.astro';
 import { getSite } from '../lib/content.ts';
 import { getCv } from '../lib/cv.ts';
 import { useT } from '../lib/i18n.ts';
-import { NAV_SECTIONS } from '../lib/nav.ts';
+import { getNavSections } from '../lib/nav.ts';
 
 const { locale = 'en' } = Astro.props as { locale?: string };
 const t = useT(locale);
@@ -36,7 +36,7 @@ const contactLinks = [
     external: true,
   },
 ];
-const navItems = NAV_SECTIONS.map((s) => ({ href: `#${s.id}`, label: t(s.key) }));
+const navItems = (await getNavSections()).map((s) => ({ href: `#${s.id}`, label: t(s.key) }));
 ---
 
 <header class="site-header s-head" id="site-header">
