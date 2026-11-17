@@ -136,6 +136,14 @@
     break-after: avoid;
   }
 
+  /* Chromium ignores break-after/-inside: avoid here (the PROJECTS heading printed alone at a
+     page foot). A one-cell table keeps the heading with the first block and still fragments
+     across pages when a section is long (polish fix 8). */
+  .section-inner:not(.section-inner--split) {
+    display: table;
+    width: 100%;
+  }
+
   /* short sections never split, so a heading is never stranded at a page foot */
   #about,
   #projects,

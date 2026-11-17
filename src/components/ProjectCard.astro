@@ -9,10 +9,16 @@ import type { getProjects } from '../lib/projects.ts';
 type Project = Awaited<ReturnType<typeof getProjects>>[number];
 interface Props {
   project: Project;
+  /** position in the list: picks this case file's own corner sigil (DV-51) */
+  index?: number;
   locale?: string;
 }
 
-const { project: p, locale = 'en' } = Astro.props;
+// one drawing per case file; past three the corner is left off rather than repeated
+const CORNERS = ['corner-c', 'corner-e', 'corner-f'] as const;
+
+const { project: p, index = 0, locale = 'en' } = Astro.props;
+const corner = CORNERS[index];
 const t = useT(locale);
 const rows = [
   { key: 'project.problem', value: p.problem },
@@ -24,7 +30,7 @@ const rows = [
 <li class="case s-page">
   <span class="hole hole--top" aria-hidden="true"></span>
   <span class="hole hole--bottom" aria-hidden="true"></span>
-  <Sigil name="corner" class="case-corner" />
+  {corner && <Sigil name={corner} class="case-corner" />}
 
   <h3 class="t-h3 case-title">{p.name}</h3>
 

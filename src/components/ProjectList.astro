@@ -15,8 +15,8 @@ const { links } = getSite(locale);
 
 <div class="projects">
   <ul class="project-grid" role="list">
-    {projects.map((p) => (
-      <ProjectCard project={p} locale={locale} />
+    {projects.map((p, i) => (
+      <ProjectCard project={p} index={i} locale={locale} />
     ))}
   </ul>
   <a

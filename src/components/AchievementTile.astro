@@ -8,10 +8,15 @@ import { useT } from '../lib/i18n.ts';
 
 interface Props {
   tile: LogTile;
+  /** position in the log: picks the stub's bar rhythm, so no two stubs match (DV-55) */
+  index?: number;
+  /** last ticket alone on its row: spans the full row instead of leaving empty cells */
+  fill?: boolean;
   locale?: string;
 }
 
-const { tile, locale = 'en' } = Astro.props;
+const { tile, index = 0, fill = false, locale = 'en' } = Astro.props;
+const stubVariant = `barcode--s${(index % 6) + 1}`;
 const t = useT(locale);
 const titleId = `log-${tile.id}`;
 const ext = t('link.external.aria.suffix');
@@ -22,7 +27,7 @@ const ext = t('link.external.aria.suffix');
     'tile',
     tile.pinned ? 's-card' : 's-raised',
     { 'tile--pinned': tile.pinned, 'tile--wide': !tile.pinned && tile.size !== 'sm' },
-    { 'tile--big': tile.size === 'lg' },
+    { 'tile--big': tile.size === 'lg', 'tile--fill': fill },
   ]}
   data-type={tile.type}
 >
@@ -58,7 +63,7 @@ const ext = t('link.external.aria.suffix');
     {tile.badge && (
       <div class="tile-foot" aria-hidden="true">
         <span class="chip chip--solid tile-code">{tile.badge}</span>
-        <span class="barcode tile-barcode"></span>
+        <span class="barcode barcode--h2 tile-barcode"></span>
       </div>
     )}
     {tile.link && (
@@ -82,7 +87,7 @@ const ext = t('link.external.aria.suffix');
 
   <div class="ticket-stub" aria-hidden="true">
     <Icon name={TYPE_ICON[tile.type]} />
-    <span class="barcode barcode--stub"></span>
+    <span class:list={['barcode', 'barcode--stub', stubVariant]}></span>
   </div>
 </li>
 

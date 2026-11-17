@@ -28,8 +28,15 @@ const hasProjects = (await getProjects()).length > 0;
 <BaseLayout locale={locale}>
   <Hero locale={locale} />
 
+  <div class="spine-joint spine-joint--hero" aria-hidden="true">
+    <Sigil name="spine-b" class="spine spine--top" />
+    <Sigil name="spine-b" class="spine spine--bottom" />
+  </div>
+
   <Section
     id="achievements"
+    crest="crest-log"
+    knot="knot-log"
     tab={t('nav.achievements')}
     headline={t('log.headline')}
     sub={t('log.sub')}
@@ -39,6 +46,7 @@ const hasProjects = (await getProjects()).length > 0;
 
   <Section
     id="about"
+    knot="knot-about"
     tab={t('nav.about')}
     headline={about.headline}
     sub={about.sub}
@@ -51,6 +59,8 @@ const hasProjects = (await getProjects()).length > 0;
   <Section
     id="experience"
     surface="s-raised"
+    crest="crest-experience"
+    knot="knot-experience"
     tab={t('nav.experience')}
     headline={t('experience.headline')}
     sub={t('experience.sub')}
@@ -60,6 +70,8 @@ const hasProjects = (await getProjects()).length > 0;
 
   <Section
     id="writeups"
+    crest="crest-writeups"
+    knot="knot-writeups"
     tab={t('nav.writeups')}
     headline={t('writeups.headline')}
     sub={t('writeups.sub')}
@@ -71,6 +83,8 @@ const hasProjects = (await getProjects()).length > 0;
     <Section
       id="projects"
       surface="s-raised"
+      crest="crest-projects"
+      knot="knot-projects"
       tab={t('nav.projects')}
       headline={t('projects.headline')}
       sub={t('projects.sub')}
@@ -79,16 +93,31 @@ const hasProjects = (await getProjects()).length > 0;
     </Section>
   )}
 
-  <Section id="skills" tab={t('nav.skills')} headline={skills.headline} sub={skills.sub}>
+  <Section
+    id="skills"
+    crest="crest-skills"
+    knot="knot-skills"
+    tab={t('nav.skills')}
+    headline={skills.headline}
+    sub={skills.sub}
+  >
     <SkillGroups locale={locale} />
   </Section>
 
-  <Section id="education" surface="s-raised" tab={education.headline} headline={education.headline}>
+  <Section
+    id="education"
+    surface="s-raised"
+    crest="crest-education"
+    knot="knot-education"
+    tab={education.headline}
+    headline={education.headline}
+  >
     <EducationCard locale={locale} />
   </Section>
 
-  <div class="spine-joint" aria-hidden="true">
-    <Sigil name="spine" class="spine" />
+  <div class="spine-joint spine-joint--contact" aria-hidden="true">
+    <Sigil name="spine-a" class="spine spine--top" />
+    <Sigil name="spine-a" class="spine spine--bottom" />
   </div>
   <Section
     id="contact"
@@ -108,11 +137,23 @@ const hasProjects = (await getProjects()).length > 0;
     padding-bottom: var(--sp-6);
   }
 
-  /* Spine sigil straddles the top edge of the contact band (06 §5.8). */
+  /* Spines straddle two band edges: hero → log and education → contact (06 §5.8, max 3).
+     Drawn twice and clipped at the seam, so each half takes the ink of the band it sits on
+     (DV-54): one grey stroke read dirty on orange and vanished on black. */
   .spine-joint {
     position: relative;
     height: 0;
     z-index: var(--z-object);
+  }
+
+  .spine-joint--hero {
+    --spine-top: var(--c-hero-fg);
+    --spine-bottom: var(--c-muted);
+  }
+
+  .spine-joint--contact {
+    --spine-top: var(--c-muted);
+    --spine-bottom: var(--c-band-fg);
   }
 
   .spine-joint :global(.spine) {
@@ -122,5 +163,27 @@ const hasProjects = (await getProjects()).length > 0;
     width: var(--sigil-spine-w);
     height: var(--sigil-spine-h);
     transform: translate(-50%, -50%);
+  }
+
+  .spine-joint :global(.spine--top) {
+    color: var(--spine-top);
+    clip-path: inset(0 0 50% 0);
+  }
+
+  .spine-joint :global(.spine--bottom) {
+    color: var(--spine-bottom);
+    clip-path: inset(50% 0 0 0);
+  }
+
+  /* hero seam: the spine sits in the gap between copy and card (lg) or is hidden (sm, md),
+     where it would cut through the full-width card stack */
+  .spine-joint--hero {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .spine-joint--hero {
+      display: block;
+    }
   }
 </style>

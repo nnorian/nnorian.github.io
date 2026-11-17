@@ -1,20 +1,30 @@
 ---
 // Education (05-spec §2.8): one card on all sizes; languages as an inline <ul>.
+import Sigil from './Sigil.astro';
 import { getEducation } from '../lib/content.ts';
 import { monthYearShort } from '../lib/dates.ts';
 
 const { locale = 'en' } = Astro.props as { locale?: string };
 const edu = getEducation(locale);
+// keep a trailing "(…)" together from md up, so "English-Taught" never splits at its hyphen
+const paren = edu.degree.indexOf(' (');
+const degreeHead = paren > 0 ? edu.degree.slice(0, paren) : edu.degree;
+const degreeTail = paren > 0 ? edu.degree.slice(paren + 1) : '';
 ---
 
 <div class="edu s-page">
+  <Sigil name="corner-d" class="edu-corner" />
   <div class="edu-main">
     <p class="t-label edu-dates">
       <time datetime={edu.start}>{monthYearShort(edu.start, locale)}</time>
       {' – '}
       <time datetime={edu.endExpected}>{edu.endExpected}</time> <span>{edu.expectedLabel}</span>
     </p>
-    <h3 class="t-h3">{edu.degree}</h3>
+    <h3 class="t-h3">
+      {degreeHead}
+      {degreeTail && ' '}
+      {degreeTail && <span class="degree-tail">{degreeTail}</span>}
+    </h3>
     <p class="edu-school">{edu.school}</p>
   </div>
   <ul class="langs" role="list">
@@ -29,6 +39,7 @@ const edu = getEducation(locale);
 
 <style>
   .edu {
+    position: relative;
     display: grid;
     gap: var(--sp-5);
     padding: var(--sp-5);
@@ -39,6 +50,25 @@ const edu = getEducation(locale);
     display: grid;
     gap: var(--sp-2);
     max-width: var(--measure);
+  }
+
+  .edu :global(.edu-corner) {
+    position: absolute;
+    top: var(--sp-2);
+    right: var(--sp-2);
+    width: var(--sigil-corner);
+    height: var(--sigil-corner);
+    transform: scaleX(-1);
+  }
+
+  .edu :global(h3) {
+    hyphens: manual;
+  }
+
+  @media (min-width: 768px) {
+    .degree-tail {
+      white-space: nowrap;
+    }
   }
 
   .edu-dates {

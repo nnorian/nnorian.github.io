@@ -39,6 +39,7 @@ const personRows = [
   <div class="pass-halo" aria-hidden="true">
     <Sigil name="halo" class="halo halo--echo" />
     <Sigil name="halo" class="halo" />
+    <Sigil name="halo-crown" class="halo halo-crown" />
   </div>
 
   <div class="pass-stage">
@@ -61,8 +62,8 @@ const personRows = [
       <div class="full">
         <span class="strap" aria-hidden="true"></span>
         <span class="slot" aria-hidden="true"></span>
-        <Sigil name="corner" class="corner corner--tl" />
-        <Sigil name="corner" class="corner corner--tr" />
+        <Sigil name="corner-a" class="corner corner--tl" />
+        <Sigil name="corner-b" class="corner corner--tr" />
 
         <div class="title-row" aria-hidden="true">
           <span class="card-title">{t('card.title')}</span>
@@ -245,8 +246,8 @@ const personRows = [
     .full :global(.corner) {
       position: absolute;
       top: var(--sp-1);
-      width: var(--icon);
-      height: var(--icon);
+      width: var(--sigil-corner);
+      height: var(--sigil-corner);
       color: var(--fg);
     }
 
@@ -379,12 +380,16 @@ const personRows = [
       width: 100%;
       height: 100%;
       color: var(--fg);
-      stroke-dasharray: var(--halo-dash);
+      stroke-dasharray: var(--sigil-dash);
       animation: halo-draw var(--dur-sigil) var(--ease-std) var(--halo-delay) backwards;
     }
 
     .pass-halo :global(.halo--echo) {
       display: none;
+    }
+
+    .pass-halo :global(.halo-crown) {
+      transition: transform var(--dur-hover) var(--ease-out);
     }
   }
 
@@ -416,6 +421,10 @@ const personRows = [
     .pass-card:hover {
       transform: rotate(var(--card-rot-hover));
     }
+    /* enhancement E2: the inner crown turns a few degrees as the card straightens */
+    .pass:has(.pass-card:hover) .pass-halo :global(.halo-crown) {
+      transform: rotate(var(--crown-turn));
+    }
   }
 
   /* reduced motion: final state, no hover tilt (06 §7) */
@@ -423,10 +432,16 @@ const personRows = [
     .pass-card:hover {
       transform: rotate(var(--card-rot));
     }
+    .pass:has(.pass-card:hover) .pass-halo :global(.halo-crown) {
+      transform: none;
+    }
   }
   @media (min-width: 768px) {
     :global(html[data-motion='off']) .pass-card:hover {
       transform: rotate(var(--card-rot));
+    }
+    :global(html[data-motion='off']) .pass:has(.pass-card:hover) .pass-halo :global(.halo-crown) {
+      transform: none;
     }
   }
 
@@ -459,7 +474,7 @@ const personRows = [
 
   @keyframes halo-draw {
     from {
-      stroke-dashoffset: var(--halo-dash);
+      stroke-dashoffset: var(--sigil-dash);
     }
     to {
       stroke-dashoffset: 0;

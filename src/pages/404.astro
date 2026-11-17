@@ -1,8 +1,11 @@
 ---
 // 404 (05-spec §2.11, §5.5): header, H1, body, link home, footer. noindex.
+// Polish pass (DV-57): an access slip object states what is true (the path asked for, no route to
+// it) with a "not found" stamp; the void sigil sits behind it as the page's one large sigil.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import Sigil from '../components/Sigil.astro';
+import Stamp from '../components/Stamp.astro';
 import { useT } from '../lib/i18n.ts';
 
 const t = useT('en');
@@ -10,29 +13,68 @@ const t = useT('en');
 
 <BaseLayout title={t('404.title')} noindex ogType="website">
   <section class="nf s-page" aria-labelledby="nf-heading">
-    <div class="container nf-inner">
-      <p class="t-label nf-code" aria-hidden="true">
-        404
-      </p>
-      <h1 id="nf-heading" class="t-name nf-title">
-        {t('404.title')}
-      </h1>
-      <p class="nf-body">{t('404.body')}</p>
-      <a class="btn btn--primary" href="/">
-        {t('404.cta')}
-        <Icon name="arrow-right" size="btn" />
-      </a>
-      <Sigil name="crest" class="nf-crest" />
+    <div class="container nf-grid">
+      <div class="nf-copy">
+        <p class="t-label nf-code" aria-hidden="true">
+          404
+        </p>
+        <h1 id="nf-heading" class="t-name nf-title">
+          {t('404.title')}
+        </h1>
+        <p class="nf-body">{t('404.body')}</p>
+        <a class="btn btn--primary" href="/">
+          {t('404.cta')}
+          <Icon name="arrow-right" size="btn" />
+        </a>
+      </div>
+
+      <div class="nf-object">
+        <Sigil name="void" class="nf-void" />
+        <aside class="slip s-raised" aria-label={t('404.slip.title')}>
+          <p class="slip-title" aria-hidden="true">
+            {t('404.slip.title')}
+          </p>
+          <dl class="slip-rows">
+            <div>
+              <dt class="t-label">{t('404.slip.path')}</dt>
+              <dd class="slip-path" data-requested-path>
+                {t('404.slip.path.unknown')}
+              </dd>
+            </div>
+            <div>
+              <dt class="t-label">{t('404.slip.result')}</dt>
+              <dd>{t('404.slip.result.value')}</dd>
+            </div>
+          </dl>
+          <div class="slip-foot" aria-hidden="true">
+            <span class="barcode"></span>
+            <Stamp text={t('404.stamp')} side="r" class="slip-stamp" />
+          </div>
+        </aside>
+      </div>
     </div>
   </section>
 </BaseLayout>
 
+<script>
+  // the one true value on the slip: the path that was asked for (text only, never HTML)
+  const el = document.querySelector('[data-requested-path]');
+  if (el && location.pathname !== '/404.html') el.textContent = location.pathname;
+</script>
+
 <style>
   .nf {
-    padding-block: var(--sp-10);
+    padding-block: var(--sp-9);
+    overflow: clip; /* the void sigil never causes horizontal scroll */
   }
 
-  .nf-inner {
+  .nf-grid {
+    display: grid;
+    gap: var(--sp-8);
+    align-items: center;
+  }
+
+  .nf-copy {
     display: grid;
     gap: var(--sp-5);
     justify-items: start;
@@ -52,9 +94,109 @@ const t = useT('en');
     color: var(--fg-muted);
   }
 
-  .nf-inner :global(.nf-crest) {
-    width: var(--sigil-crest-w);
-    height: var(--sigil-crest-h);
-    margin-top: var(--sp-7);
+  /* ---------- access slip ---------- */
+
+  .nf-object {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding-block: var(--sp-6);
+  }
+
+  .nf-object :global(.nf-void) {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--sigil-void);
+    height: var(--sigil-void);
+    transform: translate(-50%, -50%);
+    stroke-dasharray: var(--sigil-dash);
+    animation: void-draw var(--dur-sigil) var(--ease-std) var(--halo-delay) backwards;
+  }
+
+  .slip {
+    position: relative;
+    z-index: var(--z-object);
+    display: grid;
+    gap: var(--sp-4);
+    width: 100%;
+    max-width: var(--slip-max);
+    padding: var(--sp-5);
+    border: var(--bw) solid var(--fg);
+    box-shadow: var(--sh-2);
+  }
+
+  .slip-title {
+    padding-bottom: var(--sp-2);
+    border-bottom: var(--bw) dashed var(--fg);
+    font-family: var(--ff-display);
+    font-weight: var(--fw-heavy);
+    font-size: var(--fs-card-title);
+    line-height: var(--lh-head);
+    text-transform: uppercase;
+  }
+
+  .slip-rows {
+    display: grid;
+    gap: var(--sp-3);
+    margin: 0;
+  }
+
+  .slip-rows dt {
+    color: var(--fg-muted);
+  }
+
+  .slip-rows dd {
+    margin: 0;
+    font-weight: var(--fw-semi);
+    font-size: var(--fs-sm);
+    line-height: var(--lh-ui);
+  }
+
+  .slip-path {
+    overflow-wrap: anywhere;
+  }
+
+  .slip-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    padding-top: var(--sp-4);
+    border-top: var(--bw) dashed var(--fg);
+  }
+
+  .slip-foot .barcode {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+  }
+
+  /* the rotated stamp stays inside the slip with room for its corners (06 §6) */
+  .slip-foot :global(.slip-stamp) {
+    flex: none;
+    margin-inline: var(--sp-3) var(--sp-2);
+  }
+
+  @media (min-width: 1024px) {
+    .nf-grid {
+      grid-template-columns: 7fr 5fr;
+      min-height: var(--nf-min-h);
+    }
+  }
+
+  @keyframes void-draw {
+    from {
+      stroke-dashoffset: var(--sigil-dash);
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @media print {
+    .nf-object {
+      display: none;
+    }
   }
 </style>

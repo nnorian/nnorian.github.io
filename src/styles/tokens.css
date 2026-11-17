@@ -188,7 +188,7 @@
   --measure-list: 66ch;
   --hole: 12px;
   --dl-label: 120px;
-  --sigil-corner: 24px;
+  --sigil-corner: 28px;
   --tooth: 8px; /* slip tear (06 §4.4) */
   --cta-min: 240px; /* contact CTAs (06 §5.8: 190px; DV-35) */
   --cta-h: 64px;
@@ -210,15 +210,22 @@
   --halo-echo-scale: 1.06;
   --halo-echo-blur: 6px;
   --halo-echo-opacity: 0.35;
-  --halo-dash: 1400;
   --halo-delay: 200ms;
+  --crown-turn: 8deg; /* E2: inner crown turns while the card is hovered (DV-53) */
 
-  /* sigil sizes (06 §3.2) */
-  --sigil-crest-w: 128px;
-  --sigil-crest-h: 32px;
-  --sigil-spine-w: 32px;
-  --sigil-spine-h: 160px;
+  /* sigil sizes (06 §3.2; DV-51: one drawing per placement) */
+  --sigil-dash: 100; /* every sprite path has pathLength="100" */
+  --sigil-crest-w: 192px;
+  --sigil-crest-h: 40px;
+  --sigil-spine-w: 40px;
+  --sigil-spine-h: 176px;
   --sigil-seal: 32px;
+  --sigil-knot-w: 56px;
+  --sigil-knot-h: 16px;
+  --sigil-void: 440px;
+  --slip-max: 340px; /* 404 access slip (DV-57) */
+  --nf-min-h: 460px;
+  --dur-crest: 360ms; /* E1: crest draws once when its section scrolls in (DV-52) */
 }
 
 @media (min-width: 1024px) {

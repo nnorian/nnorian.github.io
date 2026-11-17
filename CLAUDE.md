@@ -64,7 +64,7 @@ src/
   components/            Seo, SkipLink, SiteHeader, SiteFooter, Section, Icon, Sigil, …
   views/                 HomeView.astro (section order lives here), WriteupsIndexView.astro
   pages/                 index.astro, 404.astro, rss.xml.ts, robots.txt.ts, writeups/
-  scripts/               header.ts, motion.ts, contact-form.ts (client, tiny, progressive)
+  scripts/               header.ts, motion.ts, sigils.ts, contact-form.ts (client, tiny, progressive)
   styles/                tokens.css, fonts.css, base.css, print.css
   assets/                icons/ (Tabler, MIT), sigils.svg (sprite)
 .github/workflows/       deploy.yml
@@ -85,7 +85,10 @@ src/
   checked by `npm run check:contrast`.
 - **Respect `prefers-reduced-motion`** and `html[data-motion="off"]`. Animate only transform,
   stroke-dashoffset and colour; each transition/animation ≤ 400 ms (DV-43); resting state = final
-  state; nothing moves > 5 s; no scroll-triggered reveals.
+  state; nothing moves > 5 s; no scroll-triggered reveals (sole exception: the decorative crest draw,
+  DV-52; content is never hidden).
+- **Sigils never repeat.** Each placement uses its own drawing from `src/assets/sigils.svg` (DV-51);
+  `tests/e2e/sigils.spec.ts` enforces it. Add a new symbol rather than reuse one.
 - **Plain view first.** All content is static HTML at first paint; JS only enhances.
 - **No new dependencies without saying why** (and pin exact versions).
 - **After each change: run `npm run check`, `npm run lint`, `npm run build` and `npm run test:e2e`;

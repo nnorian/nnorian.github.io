@@ -1,12 +1,24 @@
 ---
-// Decorative sigil from the sprite (06-design §3). Never carries meaning.
+// Decorative sigil from the sprite (06-design §3, DV-51). Never carries meaning.
+// Every placement uses its own drawing: nothing repeats on a page.
+export type SigilName =
+  | 'halo'
+  | 'halo-crown'
+  | 'seal'
+  | 'void'
+  | `crest-${'log' | 'experience' | 'writeups' | 'projects' | 'skills' | 'education'}`
+  | `corner-${'a' | 'b' | 'c' | 'd' | 'e' | 'f'}`
+  | `spine-${'a' | 'b'}`
+  | `knot-${'log' | 'about' | 'experience' | 'writeups' | 'projects' | 'skills' | 'education'}`;
+
 interface Props {
-  name: 'halo' | 'crest' | 'spine' | 'corner' | 'seal';
+  name: SigilName;
   class?: string;
 }
 const { name, class: className } = Astro.props;
+const family = name.split('-')[0];
 ---
 
-<svg class:list={['sigil', `sigil--${name}`, className]} aria-hidden="true" focusable="false">
+<svg class:list={['sigil', `sigil--${family}`, className]} aria-hidden="true" focusable="false">
   <use href={`#sigil-${name}`}></use>
 </svg>

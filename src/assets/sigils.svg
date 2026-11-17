@@ -1,55 +1,361 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
   <!--
-    Sigil sprite (06-design §3). Stroke-only, mirror-symmetric, decorative.
-    Crest is the reference drawing from 06 §3.2; halo, spine, corner and seal are first drafts
-    in the same grammar, to be refined by eye at M2/M3.
+    Sigil sprite (06-design §3; DV-51). Stroke-only, mirror-symmetric, decorative. Every placement
+    has its own drawing: nothing repeats. pathLength=100 lets CSS draw any of them.
+    Generated once from a scratch script, then hand-tuned; edit this file directly.
   -->
-  <symbol id="sigil-crest" viewBox="0 0 128 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12">
-    <g id="sigil-crest-half">
-      <path vector-effect="non-scaling-stroke" d="M64 3C61 13 51 16 38 16C25 16 13 13 1 16C13 17 24 20 35 20C46 20 56 22 64 30"/>
-      <path vector-effect="non-scaling-stroke" d="M46 16L41 7L49 15M30 16L24 10L33 16"/>
-    </g>
-    <use href="#sigil-crest-half" transform="translate(128 0) scale(-1 1)"/>
-    <path vector-effect="non-scaling-stroke" d="M64 12l3 4-3 4-3-4z"/>
-  </symbol>
-
-  <symbol id="sigil-spine" viewBox="0 0 32 160" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12">
-    <g id="sigil-spine-half">
-      <path vector-effect="non-scaling-stroke" d="M16 1C15 34 9 54 2 80C9 106 15 126 16 159"/>
-      <path vector-effect="non-scaling-stroke" d="M10 52L3 44L12 56M10 108L3 116L12 104"/>
-      <path vector-effect="non-scaling-stroke" d="M16 28C13 46 11 64 9 80C11 96 13 114 16 132"/>
-    </g>
-    <use href="#sigil-spine-half" transform="translate(32 0) scale(-1 1)"/>
-    <path vector-effect="non-scaling-stroke" d="M16 74l4 6-4 6-4-6z"/>
-  </symbol>
-
-  <symbol id="sigil-corner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12">
-    <!-- symmetric across the diagonal: a crescent meeting at needle points, one thorn into the
-         corner, a small diamond on the axis -->
-    <path vector-effect="non-scaling-stroke" d="M3 23C3 11 11 3 23 3C13 6 6 13 3 23"/>
-    <path vector-effect="non-scaling-stroke" d="M7.5 9.5L3.5 3.5L9.5 7.5"/>
-    <path vector-effect="non-scaling-stroke" d="M13 11l2 2-2 2-2-2z"/>
-  </symbol>
-
-  <symbol id="sigil-seal" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12">
-    <g id="sigil-seal-half">
-      <path vector-effect="non-scaling-stroke" d="M16 1C14 9 9 12 2 16C9 18 13 22 16 31"/>
-      <path vector-effect="non-scaling-stroke" d="M9 12L5 6L11 11"/>
-    </g>
-    <use href="#sigil-seal-half" transform="translate(32 0) scale(-1 1)"/>
-    <path vector-effect="non-scaling-stroke" d="M16 11l4 5-4 5-4-5z"/>
-  </symbol>
-
   <symbol id="sigil-halo" viewBox="0 0 520 520" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12">
+    <!-- hero halo: seven blades per side, barbs, hairline needles, axis spears -->
     <g id="sigil-halo-half">
-      <path vector-effect="non-scaling-stroke" d="M260 2C252 62 236 98 212 122C186 148 176 190 180 230"/>
-      <path vector-effect="non-scaling-stroke" d="M260 518C252 458 236 422 212 398C186 372 176 330 180 290"/>
-      <path vector-effect="non-scaling-stroke" d="M4 260C84 236 140 224 180 230M4 260C84 284 140 296 180 290"/>
-      <path vector-effect="non-scaling-stroke" d="M168 150L58 56L186 136M168 370L58 464L186 384"/>
-      <path vector-effect="non-scaling-stroke" d="M120 238L72 200L132 232M120 282L72 320L132 288"/>
-      <path vector-effect="non-scaling-stroke" d="M230 70L206 26L240 62M230 450L206 494L240 458"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M252 76C220 58 160 30 92 6"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M92 6C150 40 206 74 246 100"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M149.3 31.9L133.1 23.8L150.7 28.1"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M195.5 53.9L178.6 47.3L196.5 50.1"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M132.8 126.9Q90.5 76.9 22 34Q81.9 86.2 123.2 137.1"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M76.4 84.5L56.3 85.5L75.6 79.5"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M94.1 104.5L92.4 90.5L97.9 103.5"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M51.1 246.1Q28.6 250.3 2 260Q30.4 260.9 52.9 257.9"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M48 200C24 214 14 238 30 252"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M48 320C24 306 14 282 30 268"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M22 256L25 260L22 264L19 260Z"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M131.1 387Q91.7 438.6 34 492Q100.5 447.6 140.9 397"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M83.4 446.4L64.7 438.8L84.6 441.6"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M107.9 420.5L102.6 432.6L104.1 419.5"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M252 444C222 462 170 488 112 510"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M112 510C168 476 212 440 246 420"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M168.7 487.9L153 491.5L167.3 484.1"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M240 64C200 46 150 24 112 12"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M112 140L40 92"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M44 226L8 236"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M44 294L8 284"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M118 384L52 444"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M236 466C206 484 170 500 140 508"/>
     </g>
     <use href="#sigil-halo-half" transform="translate(520 0) scale(-1 1)"/>
-    <path vector-effect="non-scaling-stroke" d="M260 40l7 10-7 10-7-10zM260 460l7 10-7 10-7-10z"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M269 104Q268.1 58.1 260 2Q251.9 58.1 251 104"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M251 416Q251.9 461.9 260 518Q268.1 461.9 269 416"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M260 35L265 44L260 53L255 44Z"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M260 467L265 476L260 485L255 476Z"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M244 120L260 108L276 120"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M244 400L260 412L276 400"/>
+  </symbol>
+  <symbol id="sigil-halo-crown" viewBox="0 0 520 520" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12">
+    <!-- inner crown under the card's edge; scallops meet at needle points -->
+    <g id="sigil-halo-crown-half">
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M260 54C250.4 76.3 244.7 84.7 238.8 87.3C232.5 86.2 224.9 79.4 212.6 69.8"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M212.6 69.8C206.2 84 199.8 94.6 194.8 98.7C188.4 99.2 176.5 96.1 157 81.6"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M157 81.6C159.8 105.7 159.1 115.8 155.3 121C149.2 123.2 139.3 121.1 123.8 119"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M123.8 119C125.4 134.5 125.2 146.9 122.9 152.9C117.6 156.5 105.7 159.8 81.6 157"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M81.6 157C96.1 176.5 99.2 188.4 98.7 194.8C94.6 199.8 84 206.2 69.8 212.6"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M69.8 212.6C79.4 224.9 86.2 232.5 87.3 238.8C84.7 244.7 76.3 250.4 54 260"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M54 260C76.3 269.6 84.7 275.3 87.3 281.2C86.2 287.5 79.4 295.1 69.8 307.4"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M69.8 307.4C84 313.8 94.6 320.2 98.7 325.2C99.2 331.6 96.1 343.5 81.6 363"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M81.6 363C105.7 360.2 117.6 363.5 122.9 367.1C125.2 373.1 125.4 385.5 123.8 401"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M123.8 401C139.3 398.9 149.2 396.8 155.3 399C159.1 404.2 159.8 414.3 157 438.4"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M157 438.4C176.5 423.9 188.4 420.8 194.8 421.3C199.8 425.4 206.2 436 212.6 450.2"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M212.6 450.2C224.9 440.6 232.5 433.8 238.8 432.7C244.7 435.3 250.4 443.7 260 466"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M156 79.9L149 67.7"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M79.9 156L67.7 149"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M52 260L38 260"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M79.9 364L67.7 371"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M156 440.1L149 452.3"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M189.6 82.7L191.6 85.7L189.6 88.7L187.6 85.7Z"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M85.7 186.6L87.7 189.6L85.7 192.6L83.7 189.6Z"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M85.7 327.4L87.7 330.4L85.7 333.4L83.7 330.4Z"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M189.6 431.3L191.6 434.3L189.6 437.3L187.6 434.3Z"/>
+    </g>
+    <use href="#sigil-halo-crown-half" transform="translate(520 0) scale(-1 1)"/>
+  </symbol>
+  <symbol id="sigil-crest-log" viewBox="0 0 192 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12">
+    <!-- log: chevron wings, three rising thorns, nested diamond -->
+    <g id="sigil-crest-log-half">
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M96 4C92 16 74 20 52 20C32 20 16 17 2 20"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M2 20C20 22 40 26 56 26C70 26 84 29 96 37"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M67.8 21.2L64 9.6L72.2 18.8"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M48 21.4L44.3 11.8L52 18.6"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M30.1 20.6L27.5 13.6L33.9 17.4"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M62.2 24.8L63.5 32.1L57.8 27.2"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M84 10L68 4"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M24 24L8 30"/>
+    </g>
+    <use href="#sigil-crest-log-half" transform="translate(192 0) scale(-1 1)"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M96 11L101 19L96 27L91 19Z"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M96 16L98 19L96 22L94 19Z"/>
+  </symbol>
+  <symbol id="sigil-crest-experience" viewBox="0 0 192 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12">
+    <!-- experience: vine forks into two needles; ring and a falling needle on the axis -->
+    <g id="sigil-crest-experience-half">
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M96 12C86 12 70 22 50 22C34 22 26 14 28 12"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M28 12C20 11 12 6 4 2"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M28 12C20 14 12 18 2 26"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M54.3 21.1L55.1 30.5L49.7 22.9"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M37.5 18.4L38.6 10.1L42.5 17.6"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M88 20C76 30 56 32 40 30"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M14 9L10 14"/>
+    </g>
+    <use href="#sigil-crest-experience-half" transform="translate(192 0) scale(-1 1)"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M92 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M93 18Q93.3 27.5 96 39Q98.7 27.5 99 18"/>
+  </symbol>
+  <symbol id="sigil-crest-writeups" viewBox="0 0 192 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12">
+    <!-- write-ups: quill line with barb cluster at the tip; vertical spike through a ring -->
+    <g id="sigil-crest-writeups-half">
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M90 20C56 18 26 18 1 20"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M19 20.7L11.3 14L21 17.3"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M29 20.7L19.6 13L31 17.3"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M41 20.7L32.2 23.5L39 17.3"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M90 20C76 24 66 26 52 26"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M86 15C56 13 30 14 10 16"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M44 26L36 32"/>
+    </g>
+    <use href="#sigil-crest-writeups-half" transform="translate(192 0) scale(-1 1)"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M100 18Q99.6 10.3 96 1Q92.4 10.3 92 18"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M92 22Q92.4 29.6 96 39Q99.6 29.6 100 22"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M92.5 20a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0"/>
+  </symbol>
+  <symbol id="sigil-crest-projects" viewBox="0 0 192 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12">
+    <!-- projects: arch ending in hooks, square-on-point centre with axis needles -->
+    <g id="sigil-crest-projects-half">
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M87 20C66 8 36 4 18 10C8 13 4 22 12 28"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M12 28L17 24"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M87 20C66 30 44 32 26 30"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M51.7 6.9L51.3 -1.5L56.3 5.1"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M35.8 9.2L34.5 1.9L40.2 6.8"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M26.9 32.3L19.4 32.4L25.1 27.7"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M78 20C60 13 42 11 30 15"/>
+    </g>
+    <use href="#sigil-crest-projects-half" transform="translate(192 0) scale(-1 1)"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M96 11L105 20L96 29L87 20L96 11"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M96 2L96 11"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M96 29L96 38"/>
+  </symbol>
+  <symbol id="sigil-crest-skills" viewBox="0 0 192 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12">
+    <!-- skills: thorns grow in height toward a central spire -->
+    <g id="sigil-crest-skills-half">
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M1 26C30 26 60 27 96 30"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M13.7 25.1L17.7 21.3L18.3 26.9"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M29.6 25.2L34.5 18.4L34.4 26.8"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M45.6 25.8L51 15.9L50.4 27.2"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M61.6 26.9L67.6 12.9L66.4 28.1"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M77.5 28.1L83.3 9.8L82.5 28.9"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M8 31L86 34"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M40 15.5L41.5 18L40 20.5L38.5 18Z"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M72 7.5L73.5 10L72 12.5L70.5 10Z"/>
+    </g>
+    <use href="#sigil-crest-skills-half" transform="translate(192 0) scale(-1 1)"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M100 30Q99.6 16.9 96 1Q92.4 16.9 92 30"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M96 30L99 34L96 38L93 34Z"/>
+  </symbol>
+  <symbol id="sigil-crest-education" viewBox="0 0 192 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12">
+    <!-- education: brow curve curling into a hook; ring over diamond on the axis -->
+    <g id="sigil-crest-education-half">
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M90 8C66 8 40 12 26 22C18 28 26 36 34 30"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M90 8C56 2 20 2 2 8"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M55.1 8.3L47.5 2.9L56.9 3.7"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M42 14.4L35.4 19.6L38 11.6"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M21.8 7.5L14 4.3L22.2 2.5"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M82 16C66 18 52 24 48 34"/>
+    </g>
+    <use href="#sigil-crest-education-half" transform="translate(192 0) scale(-1 1)"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M92 8a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M96 15L100 22L96 29L92 22Z"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M96 30L96 39"/>
+  </symbol>
+  <symbol id="sigil-corner-a" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12">
+    <!-- pass card, top left: crescent, inward thorn, axis diamond -->
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M3 30C3 14 14 3 30 3"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M30 3C18 7 8 15 3 30"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M10 13L4 4L13 10"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M17 14.5L19.5 17L17 19.5L14.5 17Z"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M20 9L27 6"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M9 20L6 27"/>
+  </symbol>
+  <symbol id="sigil-corner-b" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12">
+    <!-- pass card, top right: bracket with a sweep and a needle off the corner -->
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M3 30L3 3L30 3"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M3 22C10 18 18 10 22 3"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M3 3L12 12"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M15 13L17 15L15 17L13 15Z"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M3 13L8 13"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M13 3L13 8"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M18 18L24 24"/>
+  </symbol>
+  <symbol id="sigil-corner-c" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12">
+    <!-- case file: two blades meeting at the corner, inner arc, outward thorn -->
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M2 28C8 22 10 12 6 4"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M28 2C22 8 12 10 4 6"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M6 4L4 6"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M8 20C14 18 18 14 20 8"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M13.6 13.6L20.7 9.3L16.4 16.4"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M24 22.5L25.5 24L24 25.5L22.5 24Z"/>
+  </symbol>
+  <symbol id="sigil-corner-d" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12">
+    <!-- education card: rounded sweep, ring at the end of a corner needle -->
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M4 30C4 18 8 8 16 4C22 2 28 3 30 4"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M4 4L11 11"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M11.5 14a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M4 22L10 18"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M22 4L18 10"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M9 9L4 14"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M9 9L14 4"/>
+  </symbol>
+  <symbol id="sigil-corner-e" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12">
+    <!-- case file 2: chamfered double rail with a corner thorn -->
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M3 30L3 12L12 3L30 3"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M8 26L8 14L14 8L26 8"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M10.6 10.6L18.4 5.6L13.4 13.4"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M20 18.5L21.5 20L20 21.5L18.5 20Z"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M3 20L8 20"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M20 3L20 8"/>
+  </symbol>
+  <symbol id="sigil-corner-f" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12">
+    <!-- case file 3: three needles fanning from the corner -->
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M2 30C6 20 6 10 2 2"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M2 2C10 6 20 6 30 2"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M2 2C10 10 14 14 18 22"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M2 2C10 10 14 14 22 18"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M10 4L13 1"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M4 10L1 13"/>
+  </symbol>
+  <symbol id="sigil-spine-a" viewBox="0 0 40 176" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12">
+    <!-- contact seam: double lens, four thorns, central diamond -->
+    <g id="sigil-spine-a-half">
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M20 2C18 40 8 66 4 88C8 110 18 136 20 174"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M20 30C16 56 12 74 11 88C12 102 16 120 20 146"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M8.6 64L2.6 56.8L11.4 60"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M11.4 116L2.6 119.2L8.6 112"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M6.3 81.9L1.4 77.9L7.7 78.1"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M7.7 97.9L1.4 98.1L6.3 94.1"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M17 16L13 10"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M17 160L13 166"/>
+    </g>
+    <use href="#sigil-spine-a-half" transform="translate(40 0) scale(-1 1)"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M20 81L24 88L20 95L16 88Z"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M20 72L20 80"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M20 96L20 104"/>
+  </symbol>
+  <symbol id="sigil-spine-b" viewBox="0 0 40 176" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12">
+    <!-- hero seam: shouldered needle, ring on the axis, hairline barbs -->
+    <g id="sigil-spine-b-half">
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M20 2C17 30 14 50 4 64C12 72 16 80 16 88"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M16 88C16 96 12 104 4 112C14 126 17 146 20 174"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M3.1 66.3L-3.5 61.3L4.9 61.7"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M4.9 114.3L-3.5 114.7L3.1 109.7"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M8.5 41.3L5.5 34.6L11.5 38.7"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M11.5 137.3L5.5 141.4L8.5 134.7"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M4 64L2 58"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M4 112L2 118"/>
+    </g>
+    <use href="#sigil-spine-b-half" transform="translate(40 0) scale(-1 1)"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M16.5 88a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M20 20L20 76"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M20 100L20 156"/>
+  </symbol>
+  <symbol id="sigil-seal" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12">
+    <!-- seal: favicon, footer mark -->
+    <g id="sigil-seal-half">
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M16 1C14 8 9 11 2 16C9 19 13 23 16 31"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M9 11L5 5L11 10"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M9 21L5 27L11 22"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M13 16L6 16"/>
+    </g>
+    <use href="#sigil-seal-half" transform="translate(32 0) scale(-1 1)"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M16 11L20 16L16 21L12 16Z"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M16 6L16 11"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M16 21L16 26"/>
+  </symbol>
+  <symbol id="sigil-void" viewBox="0 0 360 360" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12">
+    <!-- 404: blades around a broken lens with an empty centre -->
+    <g id="sigil-void-half">
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M110.3 67.8Q100.7 50.4 81.6 34.1Q93.2 55.4 102 73.4"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M56.1 187Q31.9 190.1 3 198.6Q33.1 200.9 57.3 198.9"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M111.7 288.4Q103.7 306.6 94 329Q111.5 311.1 120.3 293.4"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M47.6 109.6C67.2 139 112.2 137.6 156.9 152.4"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M156.9 152.4C128 133.2 88.8 118.5 72.8 90"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M55.6 263.9C72.1 232.6 117 229.3 157.8 208.4"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M157.8 208.4C128 226.8 91 244.7 76 273.7"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M83.7 122.2L74.3 111.7L86.3 119.1"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M90.7 247.4L78.7 254.8L88.1 244.3"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M149.1 84.9L140.4 58.3"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M86.1 160L62.6 155.1"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M91 216L68.7 225"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M155.8 277L149 304.2"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M159.5 123.6C126.4 135 126.4 225 159.5 236.4"/>
+    </g>
+    <use href="#sigil-void-half" transform="translate(360 0) scale(-1 1)"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M186 70Q185.4 39.4 180 2Q174.6 39.4 174 70"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M174 290Q174.6 320.6 180 358Q185.4 320.6 186 290"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M180 170L186 180L180 190L174 180Z"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M180 150L180 166"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M180 194L180 210"/>
+  </symbol>
+  <symbol id="sigil-knot-log" viewBox="0 0 56 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12">
+    <!-- seam knot: log -->
+    <g id="sigil-knot-log-half">
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M2 8L22 8"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M10.7 7.2L14.5 3.7L13.3 8.8"/>
+    </g>
+    <use href="#sigil-knot-log-half" transform="translate(56 0) scale(-1 1)"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M28 4L31 8L28 12L25 8Z"/>
+  </symbol>
+  <symbol id="sigil-knot-about" viewBox="0 0 56 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12">
+    <!-- seam knot: about -->
+    <g id="sigil-knot-about-half">
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M2 8C10 4 18 4 23 8"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M8 12L18 12"/>
+    </g>
+    <use href="#sigil-knot-about-half" transform="translate(56 0) scale(-1 1)"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M25 8a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/>
+  </symbol>
+  <symbol id="sigil-knot-experience" viewBox="0 0 56 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12">
+    <!-- seam knot: experience -->
+    <g id="sigil-knot-experience-half">
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M4 8L20 8"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M14 3L20 8L14 13"/>
+    </g>
+    <use href="#sigil-knot-experience-half" transform="translate(56 0) scale(-1 1)"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M24 8L28 3L32 8L28 13L24 8"/>
+  </symbol>
+  <symbol id="sigil-knot-writeups" viewBox="0 0 56 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12">
+    <!-- seam knot: writeups -->
+    <g id="sigil-knot-writeups-half">
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M1 8L23 8"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M7.2 9.3L3.7 5.5L8.8 6.7"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M13.2 9.3L9.7 5.5L14.8 6.7"/>
+    </g>
+    <use href="#sigil-knot-writeups-half" transform="translate(56 0) scale(-1 1)"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M28 1L28 15"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M25.5 8a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0"/>
+  </symbol>
+  <symbol id="sigil-knot-projects" viewBox="0 0 56 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12">
+    <!-- seam knot: projects -->
+    <g id="sigil-knot-projects-half">
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M3 12L12 4L22 4"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M12 4L12 12"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M16 12L24 12"/>
+    </g>
+    <use href="#sigil-knot-projects-half" transform="translate(56 0) scale(-1 1)"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M28 4L31 8L28 12L25 8Z"/>
+  </symbol>
+  <symbol id="sigil-knot-skills" viewBox="0 0 56 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12">
+    <!-- seam knot: skills -->
+    <g id="sigil-knot-skills-half">
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M2 12L25 12"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M8.6 11.6L10.8 9.1L11.4 12.4"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M15.5 11.7L18 7.1L18.5 12.3"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M21.5 11.8L24 5.1L24.5 12.2"/>
+    </g>
+    <use href="#sigil-knot-skills-half" transform="translate(56 0) scale(-1 1)"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M28 1L28 12"/>
+  </symbol>
+  <symbol id="sigil-knot-education" viewBox="0 0 56 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12">
+    <!-- seam knot: education -->
+    <g id="sigil-knot-education-half">
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M3 4C10 4 16 8 23 8"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" d="M3 4L3 10"/>
+      <path vector-effect="non-scaling-stroke" pathLength="100" stroke-width="0.75" d="M8 12L20 12"/>
+    </g>
+    <use href="#sigil-knot-education-half" transform="translate(56 0) scale(-1 1)"/>
+    <path vector-effect="non-scaling-stroke" pathLength="100" d="M25.5 8a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0"/>
   </symbol>
 </svg>

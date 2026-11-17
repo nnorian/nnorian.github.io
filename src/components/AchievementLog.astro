@@ -10,6 +10,22 @@ const { locale = 'en' } = Astro.props as { locale?: string };
 const t = useT(locale);
 const tiles = await getLogTiles(locale);
 const filters = getLogFilters(tiles, locale);
+
+// Two columns from md (DV-56). Walk the unfiltered grid: pinned and wide tickets take a full row,
+// the rest pair up. A last ticket left alone on its row is marked to fill that row.
+let col = 0;
+let lastAlone = false;
+for (const tile of tiles) {
+  const full = tile.pinned || tile.size !== 'sm';
+  if (full) {
+    col = 0;
+    lastAlone = false;
+  } else {
+    lastAlone = col === 0;
+    col = (col + 1) % 2;
+  }
+}
+const fillIndex = lastAlone ? tiles.length - 1 : -1;
 ---
 
 <div class="log">
@@ -23,8 +39,8 @@ const filters = getLogFilters(tiles, locale);
   )}
 
   <ul class="log-grid" role="list">
-    {tiles.map((tile) => (
-      <AchievementTile tile={tile} locale={locale} />
+    {tiles.map((tile, i) => (
+      <AchievementTile tile={tile} index={i} fill={i === fillIndex} locale={locale} />
     ))}
   </ul>
 
@@ -55,21 +71,19 @@ const filters = getLogFilters(tiles, locale);
     }
 
     .log-grid :global(.tile--pinned),
-    .log-grid :global(.tile--wide) {
+    .log-grid :global(.tile--wide),
+    .log-grid :global(.tile--fill) {
       grid-column: span 2;
     }
-  }
 
-  @media (min-width: 1024px) {
-    .log-grid {
-      /* 3, not 4: four columns leave ~158 px beside the ticket stub (DEVIATIONS DV-18) */
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      grid-auto-flow: dense;
+    /* a filter changes which tickets pair up, so the fill span only holds for "all" */
+    .log:has(.chip-input:not([value='all']):checked) :global(.tile--fill) {
+      grid-column: auto;
     }
-
-    /* 2 columns × 1 row: spanning two rows left a ~300 px void, because the two neighbouring
-       tickets set the row heights (DEVIATIONS DV-40) */
   }
+
+  /* lg keeps two columns (DV-56): at three, single tickets ran ~28 characters a line; at two
+     they run ~50 with the stub showing */
 
   /* filtering: hide tiles whose type is not the checked chip (one rule per known type) */
   .log:has(.chip-input[value='cert']:checked) :global(.tile:not([data-type='cert'])),

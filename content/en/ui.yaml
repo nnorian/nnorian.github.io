@@ -174,3 +174,10 @@ card.note.a: a. credential
 card.note.b: b. the report comes with it
 stamp.verified: Verified
 stamp.current: Current
+# --- polish pass, 404 slip (drafts; Ecaterina approves the wording, DV-57) ---
+404.slip.title: Access slip
+404.slip.path: Requested path
+404.slip.path.unknown: this address
+404.slip.result: Result
+404.slip.result.value: No route to it
+404.stamp: Not found

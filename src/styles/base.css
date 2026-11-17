@@ -468,6 +468,110 @@ a.chip--filter[aria-current='page'] {
   );
 }
 
+/* barcode variants (DV-55): every strip on the page has its own bar rhythm; still decorative,
+   never scannable (06 §4.6) */
+.barcode--h2 {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--fg) 0 calc(var(--bw-hair) * 1),
+    transparent 0 calc(var(--bw-hair) * 2),
+    var(--fg) 0 calc(var(--bw-hair) * 5),
+    transparent 0 calc(var(--bw-hair) * 7),
+    var(--fg) 0 calc(var(--bw-hair) * 8),
+    transparent 0 calc(var(--bw-hair) * 11),
+    var(--fg) 0 calc(var(--bw-hair) * 13),
+    transparent 0 calc(var(--bw-hair) * 14),
+    var(--fg) 0 calc(var(--bw-hair) * 15),
+    transparent 0 calc(var(--bw-hair) * 16),
+    var(--fg) 0 calc(var(--bw-hair) * 20),
+    transparent 0 calc(var(--bw-hair) * 22),
+    var(--fg) 0 calc(var(--bw-hair) * 23),
+    transparent 0 calc(var(--bw-hair) * 25)
+  );
+}
+.barcode--stub.barcode--s1 {
+  background: repeating-linear-gradient(
+    180deg,
+    var(--fg) 0 calc(var(--bw-hair) * 2),
+    transparent 0 calc(var(--bw-hair) * 3),
+    var(--fg) 0 calc(var(--bw-hair) * 4),
+    transparent 0 calc(var(--bw-hair) * 7),
+    var(--fg) 0 calc(var(--bw-hair) * 10),
+    transparent 0 calc(var(--bw-hair) * 11),
+    var(--fg) 0 calc(var(--bw-hair) * 12),
+    transparent 0 calc(var(--bw-hair) * 13)
+  );
+}
+.barcode--stub.barcode--s2 {
+  background: repeating-linear-gradient(
+    180deg,
+    var(--fg) 0 calc(var(--bw-hair) * 1),
+    transparent 0 calc(var(--bw-hair) * 2),
+    var(--fg) 0 calc(var(--bw-hair) * 3),
+    transparent 0 calc(var(--bw-hair) * 5),
+    var(--fg) 0 calc(var(--bw-hair) * 9),
+    transparent 0 calc(var(--bw-hair) * 10),
+    var(--fg) 0 calc(var(--bw-hair) * 12),
+    transparent 0 calc(var(--bw-hair) * 15)
+  );
+}
+.barcode--stub.barcode--s3 {
+  background: repeating-linear-gradient(
+    180deg,
+    var(--fg) 0 calc(var(--bw-hair) * 3),
+    transparent 0 calc(var(--bw-hair) * 5),
+    var(--fg) 0 calc(var(--bw-hair) * 6),
+    transparent 0 calc(var(--bw-hair) * 7),
+    var(--fg) 0 calc(var(--bw-hair) * 8),
+    transparent 0 calc(var(--bw-hair) * 9),
+    var(--fg) 0 calc(var(--bw-hair) * 11),
+    transparent 0 calc(var(--bw-hair) * 13),
+    var(--fg) 0 calc(var(--bw-hair) * 14),
+    transparent 0 calc(var(--bw-hair) * 17)
+  );
+}
+.barcode--stub.barcode--s4 {
+  background: repeating-linear-gradient(
+    180deg,
+    var(--fg) 0 calc(var(--bw-hair) * 1),
+    transparent 0 calc(var(--bw-hair) * 3),
+    var(--fg) 0 calc(var(--bw-hair) * 5),
+    transparent 0 calc(var(--bw-hair) * 6),
+    var(--fg) 0 calc(var(--bw-hair) * 7),
+    transparent 0 calc(var(--bw-hair) * 8),
+    var(--fg) 0 calc(var(--bw-hair) * 11),
+    transparent 0 calc(var(--bw-hair) * 14)
+  );
+}
+.barcode--stub.barcode--s5 {
+  background: repeating-linear-gradient(
+    180deg,
+    var(--fg) 0 calc(var(--bw-hair) * 4),
+    transparent 0 calc(var(--bw-hair) * 5),
+    var(--fg) 0 calc(var(--bw-hair) * 6),
+    transparent 0 calc(var(--bw-hair) * 8),
+    var(--fg) 0 calc(var(--bw-hair) * 9),
+    transparent 0 calc(var(--bw-hair) * 10),
+    var(--fg) 0 calc(var(--bw-hair) * 11),
+    transparent 0 calc(var(--bw-hair) * 14),
+    var(--fg) 0 calc(var(--bw-hair) * 16),
+    transparent 0 calc(var(--bw-hair) * 17)
+  );
+}
+.barcode--stub.barcode--s6 {
+  background: repeating-linear-gradient(
+    180deg,
+    var(--fg) 0 calc(var(--bw-hair) * 1),
+    transparent 0 calc(var(--bw-hair) * 4),
+    var(--fg) 0 calc(var(--bw-hair) * 7),
+    transparent 0 calc(var(--bw-hair) * 8),
+    var(--fg) 0 calc(var(--bw-hair) * 10),
+    transparent 0 calc(var(--bw-hair) * 12),
+    var(--fg) 0 calc(var(--bw-hair) * 13),
+    transparent 0 calc(var(--bw-hair) * 14)
+  );
+}
+
 /* ---------- notice (noscript) ---------- */
 
 .notice {

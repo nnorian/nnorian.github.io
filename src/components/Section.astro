@@ -1,7 +1,8 @@
 ---
 // Section shell (05-spec §2 layout primitives, 06-design §5.4):
-// index tab (decorative) · H2 + crest sigil · sub-headline · slot.
-import Sigil from './Sigil.astro';
+// index tab (decorative) + seam knot · H2 + crest sigil · sub-headline · slot.
+// Each section names its own crest and knot: no sigil repeats on the page (DV-51).
+import Sigil, { type SigilName } from './Sigil.astro';
 
 interface Props {
   id: string;
@@ -13,6 +14,10 @@ interface Props {
   headingSize?: 'h2' | 'display';
   /** split: header in a 3/12 gutter beside the content at lg (About, 06 §5.4) */
   layout?: 'stack' | 'split';
+  /** crest at the right end of the H2 row (stacked h2 sections only) */
+  crest?: Extract<SigilName, `crest-${string}`>;
+  /** seam knot on the band edge beside the index tab (enhancement E3) */
+  knot?: Extract<SigilName, `knot-${string}`>;
   class?: string;
 }
 
@@ -25,6 +30,8 @@ const {
   subStyle = 'sub',
   headingSize = 'h2',
   layout = 'stack',
+  crest,
+  knot,
   class: className,
 } = Astro.props;
 const headingId = `${id}-heading`;
@@ -32,15 +39,18 @@ const headingId = `${id}-heading`;
 
 <section id={id} class:list={['section', surface, className]} aria-labelledby={headingId}>
   <div class:list={['container', 'section-inner', { 'section-inner--split': layout === 'split' }]}>
-    <div class="index-tab t-label" aria-hidden="true">
-      {tab}
+    <div class="seam" aria-hidden="true">
+      <span class="index-tab t-label">{tab}</span>
+      {knot && <Sigil name={knot} class="seam-knot" />}
     </div>
     <header class="section-head">
       <div class="head-row">
         <h2 id={headingId} class:list={[headingSize === 'display' ? 't-display' : 't-h2']}>
           {headline}
         </h2>
-        {headingSize === 'h2' && layout === 'stack' && <Sigil name="crest" class="section-crest" />}
+        {headingSize === 'h2' && layout === 'stack' && crest && (
+          <Sigil name={crest} class="section-crest" />
+        )}
       </div>
       {sub && <p class:list={[subStyle === 'lede' ? 'lede t-lede' : 'sub']}>{sub}</p>}
     </header>
@@ -68,20 +78,29 @@ const headingId = `${id}-heading`;
     position: relative;
   }
 
-  /* Folder-style tab on the band's top edge, overlapping it by 2 px (06 §5.4). */
-  .index-tab {
+  /* Folder-style tab on the band's top edge, overlapping it by 2 px (06 §5.4), with the seam
+     knot (E3) beside it. */
+  .seam {
     position: absolute;
     /* s-band has no top border, so the tab sits flush with the band edge */
     top: calc(-1 * var(--sp-section) - var(--bw));
     left: var(--gutter);
+    display: flex;
+    align-items: flex-end;
+    gap: var(--sp-2);
     transform: translateY(calc(-100% + var(--bw)));
+    z-index: var(--z-object);
+    pointer-events: none;
+  }
+
+  .index-tab {
+    display: block;
     padding: var(--sp-1) var(--sp-3);
     border: var(--bw) solid var(--fg);
     border-bottom: 0;
     border-radius: var(--r-tab) var(--r-tab) 0 0;
     background: var(--bgc);
     color: var(--fg);
-    z-index: var(--z-object);
     transition:
       background-color var(--dur-hover) var(--ease-out),
       color var(--dur-hover) var(--ease-out);
@@ -131,14 +150,46 @@ const headingId = `${id}-heading`;
 
   .section-head :global(.section-crest) {
     display: none;
+    flex-shrink: 0;
     width: var(--sigil-crest-w);
     height: var(--sigil-crest-h);
     margin-bottom: var(--sp-1);
+    color: var(--fg-muted);
+    stroke-dasharray: var(--sigil-dash);
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset var(--dur-crest) var(--ease-std);
+  }
+
+  /* enhancement E1 (DV-52): src/scripts/sigils.ts marks crests below the fold as pending and
+     clears the mark when they scroll in. Without JS, or with motion off, they are drawn. */
+  .section-head :global(.section-crest[data-draw='pending']) {
+    stroke-dashoffset: var(--sigil-dash);
+  }
+
+  /* motion paused after load: pending crests show at once */
+  :global(html[data-motion='off']) .section-head :global(.section-crest[data-draw='pending']) {
+    stroke-dashoffset: 0;
   }
 
   @media (min-width: 768px) {
     .section-head :global(.section-crest) {
       display: block;
+    }
+  }
+
+  /* enhancement E3: a small knot sits on the band edge, centred on the 2 px rule */
+  .seam :global(.seam-knot) {
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    .seam :global(.seam-knot) {
+      display: block;
+      flex-shrink: 0;
+      width: var(--sigil-knot-w);
+      height: var(--sigil-knot-h);
+      margin-bottom: calc(var(--bw) / 2 - var(--sigil-knot-h) / 2);
+      color: var(--fg);
     }
   }
 
@@ -159,3 +210,7 @@ const headingId = `${id}-heading`;
     }
   }
 </style>
+
+<script>
+  import '../scripts/sigils.ts';
+</script>
