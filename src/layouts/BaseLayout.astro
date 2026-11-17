@@ -18,6 +18,8 @@ interface Props {
   description?: string;
   ogType?: 'profile' | 'article' | 'website';
   noindex?: boolean;
+  /** Path for canonical/og:url when it differs from the route (the 404 is served from /404.html). */
+  canonicalPath?: string;
 }
 
 const { locale = 'en', ...seo } = Astro.props;
@@ -57,10 +59,11 @@ const t = useT(locale);
     <Fragment set:html={sigils} />
     <SkipLink locale={locale} />
     <SiteHeader locale={locale} />
-    <noscript>
-      <p class="notice">{t('noscript')}</p>
-    </noscript>
     <main id="main" tabindex="-1">
+      {/* inside <main> so the notice sits in a landmark (axe `region`) */}
+      <noscript>
+        <p class="notice">{t('noscript')}</p>
+      </noscript>
       <slot />
     </main>
     <SiteFooter locale={locale} />

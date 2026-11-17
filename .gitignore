@@ -14,6 +14,7 @@ public/.well-known/security.txt
 test-results/
 playwright-report/
 .lighthouseci/
+.qa-launch/
 
 # env / OS / editor
 .env

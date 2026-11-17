@@ -1,6 +1,8 @@
 // Header enhancements (05-spec §2.0). Progressive: the header works without this file.
 // 1. Close the popover menu when one of its links is followed.
-// 2. Mark the section in view with aria-current="true" on its nav links.
+// 2. Close it when keyboard focus leaves it, so the open panel never hides the focused element
+//    (WCAG 2.4.11). Focus moving to the menu button is left alone: the button toggles it.
+// 3. Mark the section in view with aria-current="true" on its nav links.
 
 const menu = document.getElementById('site-menu');
 
@@ -8,6 +10,13 @@ if (menu && 'hidePopover' in menu) {
   menu.addEventListener('click', (event) => {
     const link = (event.target as Element).closest('[data-menu-link]');
     if (link && menu.matches(':popover-open')) menu.hidePopover();
+  });
+
+  menu.addEventListener('focusout', (event) => {
+    const next = event.relatedTarget;
+    if (!(next instanceof Element) || menu.contains(next)) return;
+    if (next.closest('[popovertarget="site-menu"]')) return;
+    if (menu.matches(':popover-open')) menu.hidePopover();
   });
 }
 

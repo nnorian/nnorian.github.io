@@ -100,6 +100,7 @@
   --ctl-h: 52px;
   --ctl-h-sm: 44px;
   --tap: 44px;
+  --target-min: 24px; /* WCAG 2.5.8 floor for any link or control */
   --row-h: 48px;
   --icon: 24px;
   --icon-btn: 20px;

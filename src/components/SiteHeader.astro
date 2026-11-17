@@ -185,6 +185,9 @@ const navItems = (await getNavSections()).map((s) => ({
   }
 
   .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target-min);
     color: var(--fg-muted);
     text-decoration: none;
     text-underline-offset: var(--sp-2);

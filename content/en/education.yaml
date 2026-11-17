@@ -4,7 +4,7 @@ degree: Bachelor of Science, Software Engineering (English-Taught Honors Program
 school: Technical University of Moldova
 start: '2024-09'
 endExpected: '2028'
-expectedLabel: expected
+expectedLabel: (expected)
 languages:
   - { name: English, level: fluent }
   - { name: French, level: fluent }
