@@ -140,6 +140,48 @@
   --focus-w: 3px;
   --focus-off: 3px;
 
+  /* pass card and stamp (06 §4.2, §4.5, §4.6) */
+  --card-max: 440px;
+  --card-pad-top: 20px;
+  --card-pad-x: 22px;
+  --card-pad-bottom: 18px;
+  --card-rot: -3deg;
+  --card-rot-hover: -1deg;
+  --card-drop-y: -22px;
+  --card-drop-rot: -8deg;
+  --fs-card-title: 1.125rem; /* 18 */
+  --slot-w: 64px;
+  --slot-h: 12px;
+  --strap-w: 28px;
+  --photo-col: 112px;
+  --photo-h: 124px;
+  --hatch-gap: 7px;
+  --barcode-w: 150px;
+  --barcode-h: 34px;
+  --stub-h: 72px;
+  --callout-line: 34px;
+  --stamp-rot-l: -8deg;
+  --stamp-rot-r: 6deg;
+  --stamp-ring-gap: 3px;
+  --stamp-pop: 1.15;
+  --dur-stamp: 160ms;
+  --rot-clear: 24px;
+
+  /* typing accent (05 §2.1, 06 §7): ≤ 3 s typing, caret stops by 5 s */
+  --type-step: 34ms;
+  --type-delay: 300ms;
+  --caret-w: 0.6ch;
+  --caret-blinks: 2;
+  --dur-caret: 1s;
+
+  /* halo (06 §3.3) */
+  --halo-size: 520px;
+  --halo-echo-scale: 1.06;
+  --halo-echo-blur: 6px;
+  --halo-echo-opacity: 0.35;
+  --halo-dash: 1400;
+  --halo-delay: 200ms;
+
   /* sigil sizes (06 §3.2) */
   --sigil-crest-w: 128px;
   --sigil-crest-h: 32px;

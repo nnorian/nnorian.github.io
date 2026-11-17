@@ -1,0 +1,61 @@
+---
+// Callout note (06-design §4.1–4.2): a lettered label joined to the pass card by a 2 px line.
+// Decorative duplicate of facts already on the page, so aria-hidden. Shown only ≥ 1280 px.
+interface Props {
+  text: string;
+  position: 'top' | 'bottom';
+  class?: string;
+}
+const { text, position, class: className } = Astro.props;
+---
+
+<span class:list={['callout', `callout--${position}`, 't-label', className]} aria-hidden="true">
+  {text}
+</span>
+
+<style>
+  .callout {
+    display: none;
+    position: absolute;
+    padding: var(--sp-1) var(--sp-2);
+    border: var(--bw) solid var(--fg);
+    background: var(--bgc);
+    color: var(--fg);
+    white-space: nowrap;
+    z-index: var(--z-object);
+  }
+
+  /* the joining line */
+  .callout::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    width: var(--bw);
+    height: var(--callout-line);
+    background: var(--fg);
+  }
+
+  .callout--top {
+    right: var(--sp-6);
+    bottom: calc(100% + var(--callout-line));
+  }
+
+  .callout--top::after {
+    top: 100%;
+  }
+
+  .callout--bottom {
+    left: var(--sp-6);
+    top: calc(100% + var(--callout-line));
+  }
+
+  .callout--bottom::after {
+    bottom: 100%;
+  }
+
+  @media (min-width: 1280px) {
+    .callout {
+      display: block;
+    }
+  }
+</style>

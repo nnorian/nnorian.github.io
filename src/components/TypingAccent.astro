@@ -1,0 +1,362 @@
+---
+// Typing accent (05-spec §2.1, 06-design §7). Pure CSS, decorative, aria-hidden.
+// Each character is its own span and is revealed by a colour animation (no width animation),
+// so the line can wrap on small screens. Typing ends by ~3 s; the caret stops blinking by ~4.9 s.
+// Resting state = final text, so reduced motion / data-motion="off" simply show it.
+import { getHero } from '../lib/content.ts';
+
+const { locale = 'en' } = Astro.props as { locale?: string };
+const { typing } = getHero(locale);
+const command = Array.from(typing.command);
+const output = Array.from(typing.output);
+---
+
+<p class="typing" aria-hidden="true">
+  <span class="typed">
+    {command.map((c) => (
+      <span class="ch">{c}</span>
+    ))}
+    <br />
+    {output.map((c) => (
+      <span class="ch">{c}</span>
+    ))}
+    <span class="caret"></span>
+  </span>
+</p>
+
+<style>
+  .typing {
+    max-width: var(--measure);
+    font-family: var(--ff-mono);
+    font-size: var(--fs-sm);
+    line-height: var(--lh-snug);
+    color: var(--fg-muted);
+  }
+
+  .typed {
+    --i: 96;
+  }
+
+  .ch {
+    animation: type-in var(--dur-press) steps(1, end)
+      calc(var(--type-delay) + var(--i) * var(--type-step)) backwards;
+  }
+
+  .caret {
+    display: inline-block;
+    width: var(--caret-w);
+    height: 1em;
+    margin-left: var(--sp-1);
+    vertical-align: text-bottom;
+    background: var(--fg);
+    /* hidden until the last character lands (its --i is the next index), then blinks and stops */
+    animation: caret-blink var(--dur-caret) steps(1, end)
+      calc(var(--type-delay) + var(--i) * var(--type-step)) var(--caret-blinks) backwards;
+  }
+
+  @keyframes type-in {
+    from,
+    to {
+      color: transparent;
+    }
+  }
+
+  @keyframes caret-blink {
+    0% {
+      background: transparent;
+    }
+    50% {
+      background: var(--fg);
+    }
+  }
+
+  /* index of every character inside .typed (the <br> counts too); max 96 */
+  .typed > :nth-child(1) {
+    --i: 1;
+  }
+  .typed > :nth-child(2) {
+    --i: 2;
+  }
+  .typed > :nth-child(3) {
+    --i: 3;
+  }
+  .typed > :nth-child(4) {
+    --i: 4;
+  }
+  .typed > :nth-child(5) {
+    --i: 5;
+  }
+  .typed > :nth-child(6) {
+    --i: 6;
+  }
+  .typed > :nth-child(7) {
+    --i: 7;
+  }
+  .typed > :nth-child(8) {
+    --i: 8;
+  }
+  .typed > :nth-child(9) {
+    --i: 9;
+  }
+  .typed > :nth-child(10) {
+    --i: 10;
+  }
+  .typed > :nth-child(11) {
+    --i: 11;
+  }
+  .typed > :nth-child(12) {
+    --i: 12;
+  }
+  .typed > :nth-child(13) {
+    --i: 13;
+  }
+  .typed > :nth-child(14) {
+    --i: 14;
+  }
+  .typed > :nth-child(15) {
+    --i: 15;
+  }
+  .typed > :nth-child(16) {
+    --i: 16;
+  }
+  .typed > :nth-child(17) {
+    --i: 17;
+  }
+  .typed > :nth-child(18) {
+    --i: 18;
+  }
+  .typed > :nth-child(19) {
+    --i: 19;
+  }
+  .typed > :nth-child(20) {
+    --i: 20;
+  }
+  .typed > :nth-child(21) {
+    --i: 21;
+  }
+  .typed > :nth-child(22) {
+    --i: 22;
+  }
+  .typed > :nth-child(23) {
+    --i: 23;
+  }
+  .typed > :nth-child(24) {
+    --i: 24;
+  }
+  .typed > :nth-child(25) {
+    --i: 25;
+  }
+  .typed > :nth-child(26) {
+    --i: 26;
+  }
+  .typed > :nth-child(27) {
+    --i: 27;
+  }
+  .typed > :nth-child(28) {
+    --i: 28;
+  }
+  .typed > :nth-child(29) {
+    --i: 29;
+  }
+  .typed > :nth-child(30) {
+    --i: 30;
+  }
+  .typed > :nth-child(31) {
+    --i: 31;
+  }
+  .typed > :nth-child(32) {
+    --i: 32;
+  }
+  .typed > :nth-child(33) {
+    --i: 33;
+  }
+  .typed > :nth-child(34) {
+    --i: 34;
+  }
+  .typed > :nth-child(35) {
+    --i: 35;
+  }
+  .typed > :nth-child(36) {
+    --i: 36;
+  }
+  .typed > :nth-child(37) {
+    --i: 37;
+  }
+  .typed > :nth-child(38) {
+    --i: 38;
+  }
+  .typed > :nth-child(39) {
+    --i: 39;
+  }
+  .typed > :nth-child(40) {
+    --i: 40;
+  }
+  .typed > :nth-child(41) {
+    --i: 41;
+  }
+  .typed > :nth-child(42) {
+    --i: 42;
+  }
+  .typed > :nth-child(43) {
+    --i: 43;
+  }
+  .typed > :nth-child(44) {
+    --i: 44;
+  }
+  .typed > :nth-child(45) {
+    --i: 45;
+  }
+  .typed > :nth-child(46) {
+    --i: 46;
+  }
+  .typed > :nth-child(47) {
+    --i: 47;
+  }
+  .typed > :nth-child(48) {
+    --i: 48;
+  }
+  .typed > :nth-child(49) {
+    --i: 49;
+  }
+  .typed > :nth-child(50) {
+    --i: 50;
+  }
+  .typed > :nth-child(51) {
+    --i: 51;
+  }
+  .typed > :nth-child(52) {
+    --i: 52;
+  }
+  .typed > :nth-child(53) {
+    --i: 53;
+  }
+  .typed > :nth-child(54) {
+    --i: 54;
+  }
+  .typed > :nth-child(55) {
+    --i: 55;
+  }
+  .typed > :nth-child(56) {
+    --i: 56;
+  }
+  .typed > :nth-child(57) {
+    --i: 57;
+  }
+  .typed > :nth-child(58) {
+    --i: 58;
+  }
+  .typed > :nth-child(59) {
+    --i: 59;
+  }
+  .typed > :nth-child(60) {
+    --i: 60;
+  }
+  .typed > :nth-child(61) {
+    --i: 61;
+  }
+  .typed > :nth-child(62) {
+    --i: 62;
+  }
+  .typed > :nth-child(63) {
+    --i: 63;
+  }
+  .typed > :nth-child(64) {
+    --i: 64;
+  }
+  .typed > :nth-child(65) {
+    --i: 65;
+  }
+  .typed > :nth-child(66) {
+    --i: 66;
+  }
+  .typed > :nth-child(67) {
+    --i: 67;
+  }
+  .typed > :nth-child(68) {
+    --i: 68;
+  }
+  .typed > :nth-child(69) {
+    --i: 69;
+  }
+  .typed > :nth-child(70) {
+    --i: 70;
+  }
+  .typed > :nth-child(71) {
+    --i: 71;
+  }
+  .typed > :nth-child(72) {
+    --i: 72;
+  }
+  .typed > :nth-child(73) {
+    --i: 73;
+  }
+  .typed > :nth-child(74) {
+    --i: 74;
+  }
+  .typed > :nth-child(75) {
+    --i: 75;
+  }
+  .typed > :nth-child(76) {
+    --i: 76;
+  }
+  .typed > :nth-child(77) {
+    --i: 77;
+  }
+  .typed > :nth-child(78) {
+    --i: 78;
+  }
+  .typed > :nth-child(79) {
+    --i: 79;
+  }
+  .typed > :nth-child(80) {
+    --i: 80;
+  }
+  .typed > :nth-child(81) {
+    --i: 81;
+  }
+  .typed > :nth-child(82) {
+    --i: 82;
+  }
+  .typed > :nth-child(83) {
+    --i: 83;
+  }
+  .typed > :nth-child(84) {
+    --i: 84;
+  }
+  .typed > :nth-child(85) {
+    --i: 85;
+  }
+  .typed > :nth-child(86) {
+    --i: 86;
+  }
+  .typed > :nth-child(87) {
+    --i: 87;
+  }
+  .typed > :nth-child(88) {
+    --i: 88;
+  }
+  .typed > :nth-child(89) {
+    --i: 89;
+  }
+  .typed > :nth-child(90) {
+    --i: 90;
+  }
+  .typed > :nth-child(91) {
+    --i: 91;
+  }
+  .typed > :nth-child(92) {
+    --i: 92;
+  }
+  .typed > :nth-child(93) {
+    --i: 93;
+  }
+  .typed > :nth-child(94) {
+    --i: 94;
+  }
+  .typed > :nth-child(95) {
+    --i: 95;
+  }
+  .typed > :nth-child(96) {
+    --i: 96;
+  }
+</style>

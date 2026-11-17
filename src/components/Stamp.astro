@@ -1,0 +1,49 @@
+---
+// Stamp (06-design §4.5). Rendered only where data makes it true; the caller decides.
+interface Props {
+  text: string;
+  side?: 'l' | 'r';
+  class?: string;
+}
+const { text, side = 'l', class: className } = Astro.props;
+---
+
+<span class:list={['stamp', `stamp--${side}`, className]}>{text}</span>
+
+<style>
+  .stamp {
+    display: inline-block;
+    padding: var(--sp-1) var(--sp-3);
+    border: var(--bw) solid var(--fg);
+    outline: var(--bw-hair) solid var(--fg);
+    outline-offset: var(--stamp-ring-gap);
+    color: var(--fg);
+    font-family: var(--ff-display);
+    font-weight: var(--fw-heavy);
+    font-size: var(--fs-sm);
+    line-height: var(--lh-ui);
+    letter-spacing: var(--ls-caps);
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transform: rotate(var(--stamp-rot));
+    animation: stamp-in var(--dur-stamp) var(--ease-out) var(--dur-drop) backwards;
+  }
+
+  .stamp--l {
+    --stamp-rot: var(--stamp-rot-l);
+  }
+
+  .stamp--r {
+    --stamp-rot: var(--stamp-rot-r);
+  }
+
+  @keyframes stamp-in {
+    from {
+      transform: rotate(var(--stamp-rot)) scale(var(--stamp-pop));
+    }
+    to {
+      transform: rotate(var(--stamp-rot)) scale(1);
+    }
+  }
+</style>

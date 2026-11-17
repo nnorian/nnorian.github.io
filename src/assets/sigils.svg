@@ -24,9 +24,11 @@
   </symbol>
 
   <symbol id="sigil-corner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12">
-    <path vector-effect="non-scaling-stroke" d="M2 23C2 11 11 2 23 2"/>
-    <path vector-effect="non-scaling-stroke" d="M6 13L1 9L8 10M13 6L9 1L10 8"/>
-    <path vector-effect="non-scaling-stroke" d="M8 5l3 3-3 3-3-3z"/>
+    <!-- symmetric across the diagonal: a crescent meeting at needle points, one thorn into the
+         corner, a small diamond on the axis -->
+    <path vector-effect="non-scaling-stroke" d="M3 23C3 11 11 3 23 3C13 6 6 13 3 23"/>
+    <path vector-effect="non-scaling-stroke" d="M7.5 9.5L3.5 3.5L9.5 7.5"/>
+    <path vector-effect="non-scaling-stroke" d="M13 11l2 2-2 2-2-2z"/>
   </symbol>
 
   <symbol id="sigil-seal" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12">

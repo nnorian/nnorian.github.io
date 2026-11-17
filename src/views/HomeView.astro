@@ -1,16 +1,16 @@
 ---
 // Home page, "plain view" (05-spec §1, §2). Section order from 03-research §3 + 04 #about.
-// Sections are placeholders until their milestones: M3 hero, M4 log, M5 about/experience/
+// Sections are placeholders until their milestones: M4 log, M5 about/experience/
 // projects/skills/education, M6 write-ups, M7 contact.
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
 import Section from '../components/Section.astro';
 import Sigil from '../components/Sigil.astro';
-import { getAbout, getContact, getEducation, getHero, getSkills } from '../lib/content.ts';
+import { getAbout, getContact, getEducation, getSkills } from '../lib/content.ts';
 import { useT } from '../lib/i18n.ts';
 
 const { locale = 'en' } = Astro.props as { locale?: string };
 const t = useT(locale);
-const hero = getHero(locale);
 const about = getAbout(locale);
 const skills = getSkills(locale);
 const education = getEducation(locale);
@@ -18,14 +18,7 @@ const contact = getContact(locale);
 ---
 
 <BaseLayout locale={locale}>
-  <section id="hero" class="hero s-hero" aria-labelledby="hero-heading">
-    <div class="container hero-inner">
-      <h1 id="hero-heading" class="t-name">
-        {hero.name}
-      </h1>
-      <p class="chip hero-role">{hero.role}</p>
-    </div>
-  </section>
+  <Hero locale={locale} />
 
   <Section
     id="achievements"
@@ -81,16 +74,6 @@ const contact = getContact(locale);
 </BaseLayout>
 
 <style>
-  .hero {
-    padding-block: var(--sp-section);
-  }
-
-  .hero-inner {
-    display: grid;
-    gap: var(--sp-4);
-    justify-items: start;
-  }
-
   /* Spine sigil straddles the top edge of the contact band (06 §5.8). */
   .spine-joint {
     position: relative;

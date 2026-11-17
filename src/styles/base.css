@@ -333,6 +333,27 @@ a:hover {
   color: var(--c-on-accent);
 }
 
+/* ---------- barcode strip (06 §4.6): decorative, fixed pattern, never scannable ---------- */
+
+.barcode {
+  display: block;
+  width: var(--barcode-w);
+  height: var(--barcode-h);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--fg) 0 calc(var(--bw-hair) * 2),
+    transparent 0 calc(var(--bw-hair) * 3),
+    var(--fg) 0 calc(var(--bw-hair) * 4),
+    transparent 0 calc(var(--bw-hair) * 7),
+    var(--fg) 0 calc(var(--bw-hair) * 10),
+    transparent 0 calc(var(--bw-hair) * 11),
+    var(--fg) 0 calc(var(--bw-hair) * 12),
+    transparent 0 calc(var(--bw-hair) * 15),
+    var(--fg) 0 calc(var(--bw-hair) * 16),
+    transparent 0 calc(var(--bw-hair) * 18)
+  );
+}
+
 /* ---------- notice (noscript) ---------- */
 
 .notice {

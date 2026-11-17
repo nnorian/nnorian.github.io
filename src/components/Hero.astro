@@ -1,0 +1,158 @@
+---
+// Hero (05-spec §2.1, 06-design §4.2, §6). DOM order = reading order:
+// H1 · role tag · headline · subline · pass card (+ verify link) · CTAs · typing accent.
+// The terminal hint arrives with the terminal (M9). No image: the LCP element is text.
+import Icon from './Icon.astro';
+import PassCard from './PassCard.astro';
+import TypingAccent from './TypingAccent.astro';
+import { getHero, getSite } from '../lib/content.ts';
+import { getCv } from '../lib/cv.ts';
+
+const { locale = 'en' } = Astro.props as { locale?: string };
+const hero = getHero(locale);
+const { links } = getSite(locale);
+const cv = getCv(locale);
+const { headline, subline } = hero.headlines[hero.selectedHeadline]!;
+---
+
+<section id="hero" class="hero s-hero" aria-labelledby="hero-heading">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <h1 id="hero-heading" class="t-name">
+        {hero.name}
+      </h1>
+      <p class="role-tag">{hero.role}</p>
+      <p class="headline t-lead">{headline}</p>
+      <p class="subline">{subline}</p>
+    </div>
+
+    <div class="hero-card">
+      <PassCard locale={locale} />
+    </div>
+
+    <div class="hero-actions">
+      <a class="btn btn--primary" href={`mailto:${links.email}`}>
+        {hero.cta.primary}
+        <Icon name="mail" size="btn" />
+      </a>
+      {
+        /* Hidden while the PDF is missing, like the header bar (DEVIATIONS DV-6). */
+        cv.available && (
+          <a class="btn btn--secondary" href={cv.href} download>
+            {hero.cta.secondary}
+            <Icon name="download" size="btn" />
+          </a>
+        )
+      }
+    </div>
+
+    <div class="hero-typing">
+      <TypingAccent locale={locale} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: clip; /* lanyard and halo run off the band; never cause horizontal scroll */
+    padding-block: var(--sp-section);
+  }
+
+  .hero-grid {
+    display: grid;
+    gap: var(--sp-5);
+    grid-template-areas:
+      'copy'
+      'card'
+      'actions'
+      'typing';
+  }
+
+  .hero-copy {
+    grid-area: copy;
+    display: grid;
+    gap: var(--sp-4);
+    justify-items: start;
+  }
+
+  .hero-card {
+    grid-area: card;
+  }
+
+  .hero-actions {
+    grid-area: actions;
+    display: grid;
+    gap: var(--sp-3);
+  }
+
+  .hero-typing {
+    grid-area: typing;
+  }
+
+  .role-tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--chip-h);
+    padding: 0 var(--chip-px);
+    border: var(--bw) solid var(--fg);
+    font-weight: var(--fw-semi);
+    font-size: var(--fs-sm);
+    line-height: var(--lh-ui);
+    letter-spacing: var(--ls-caps);
+    text-transform: uppercase;
+  }
+
+  .headline {
+    margin-top: var(--sp-2);
+    text-wrap: balance;
+  }
+
+  .subline {
+    max-width: var(--measure-sub);
+  }
+
+  @media (min-width: 768px) {
+    .hero-grid {
+      gap: var(--sp-6);
+    }
+
+    /* room for the halo above and below the card: sigils stay ≥ 16 px clear of text */
+    .hero-card {
+      padding-block: var(--sp-8);
+    }
+
+    /* the verify link already clears the halo below the card */
+    .hero-card:has(:global(.verify)) {
+      padding-bottom: var(--sp-4);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-4);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero-grid {
+      grid-template-columns: 7fr 5fr;
+      grid-template-areas:
+        'copy card'
+        'actions card'
+        'typing card';
+      grid-template-rows: auto auto 1fr;
+      column-gap: var(--sp-8);
+      row-gap: var(--sp-6);
+      align-items: start;
+    }
+
+    .hero-card {
+      align-self: center;
+      justify-self: end;
+      width: 100%;
+      max-width: var(--card-max);
+      padding-block: var(--sp-7);
+    }
+  }
+</style>

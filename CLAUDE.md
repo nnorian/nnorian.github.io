@@ -51,6 +51,7 @@ content/                 the only folder Ecaterina normally edits
 docs/                    01–06 plan files, DEVIATIONS.md
 public/                  favicon.svg, fonts/ (cv/ PDF is generated, gitignored)
 scripts/                 Node build/check scripts (never shipped) + build-fonts.py
+tests/e2e/               Playwright acceptance tests (one spec per milestone/section)
 src/
   content.config.ts      collections (achievements, experience, projects)
   lib/                   schemas.ts, content.ts (loadYaml), i18n.ts (t), cv.ts, seo.ts, env.ts, nav.ts
@@ -82,8 +83,8 @@ src/
   reveals.
 - **Plain view first.** All content is static HTML at first paint; JS only enhances.
 - **No new dependencies without saying why** (and pin exact versions).
-- **After each change: run `npm run check`, `npm run lint` and `npm run build`; fix every error and
-  warning before reporting done.**
+- **After each change: run `npm run check`, `npm run lint`, `npm run build` and `npm run test:e2e`;
+  fix every error and warning before reporting done.**
 - **Privacy, never shipped** (HTML, JS, PDF, metadata): no photo or avatar, no phone number, no city,
   no relocation/remote/salary wording, no emoji, no skill bars or percentages, no analytics, no hidden
   prompt-injection text. `scripts/check-content.ts` enforces part of this.
