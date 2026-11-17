@@ -23,6 +23,8 @@ export const achievementSchema = z.object({
   rank: z.string().optional(),
   teams: z.number().optional(),
   cveId: z.string().optional(),
+  vulnClass: z.string().optional(), // CVE template: "{vulnClass} in {product}. {body}"
+  product: z.string().optional(),
   platform: z.string().optional(),
   terminal: z.object({ name: z.string() }).optional(),
 });

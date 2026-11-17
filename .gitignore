@@ -29,3 +29,4 @@ __pycache__/
 
 # private values for check-content (never commit)
 .blocklist
+dist-fixtures/

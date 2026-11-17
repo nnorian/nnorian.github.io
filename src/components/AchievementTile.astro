@@ -1,0 +1,228 @@
+---
+// Ticket (06-design §4.3): one achievement tile. Pinned CWES uses card colours.
+// md+: dashed perforation 56 px from the right edge with notches; the stub holds the type icon
+// and a short barcode (decorative). Lifts on hover only when it has a link.
+import Icon from './Icon.astro';
+import { TYPE_ICON, type LogTile } from '../lib/log.ts';
+import { useT } from '../lib/i18n.ts';
+
+interface Props {
+  tile: LogTile;
+  locale?: string;
+}
+
+const { tile, locale = 'en' } = Astro.props;
+const t = useT(locale);
+const titleId = `log-${tile.id}`;
+const ext = t('link.external.aria.suffix');
+---
+
+<li
+  class:list={[
+    'tile',
+    tile.pinned ? 's-card' : 's-raised',
+    { 'tile--pinned': tile.pinned, 'tile--wide': !tile.pinned && tile.size !== 'sm' },
+    { 'tile--big': tile.size === 'lg' },
+  ]}
+  data-type={tile.type}
+>
+  <div class="ticket-main">
+    <p class="t-label tile-label">
+      <span>{tile.kind}</span>
+      {tile.detail && (
+        <>
+          <span aria-hidden="true">·</span>
+          {tile.datetime ? (
+            <time datetime={tile.datetime}>{tile.detail}</time>
+          ) : (
+            <span>{tile.detail}</span>
+          )}
+        </>
+      )}
+    </p>
+    <h3 id={titleId} class="tile-title">
+      {
+        /* allow a line break after "/" so URL-like titles never split mid-word */
+        tile.title.split('/').map((part, i, all) =>
+          i < all.length - 1 ? (
+            <Fragment>
+              {part}/<wbr />
+            </Fragment>
+          ) : (
+            part
+          ),
+        )
+      }
+    </h3>
+    <p class="tile-body">{tile.body}</p>
+    {tile.link && (
+      <a
+        class="tile-link"
+        href={tile.link.href}
+        aria-describedby={titleId}
+        {...(tile.link.external
+          ? {
+              target: '_blank',
+              rel: 'noopener noreferrer',
+              'aria-label': `${tile.link.label} ${ext}`,
+            }
+          : {})}
+      >
+        {tile.link.label}
+        <Icon name={tile.link.external ? 'arrow-up-right' : 'arrow-right'} size="inline" />
+      </a>
+    )}
+  </div>
+
+  <div class="ticket-stub" aria-hidden="true">
+    <Icon name={TYPE_ICON[tile.type]} />
+    <span class="barcode barcode--stub"></span>
+  </div>
+</li>
+
+<style>
+  .tile {
+    position: relative;
+    display: flex;
+    border: var(--bw) solid var(--fg);
+    border-radius: var(--r-0);
+    transition:
+      transform var(--dur-press) var(--ease-std),
+      box-shadow var(--dur-press) var(--ease-std);
+  }
+
+  .ticket-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    flex: 1;
+    min-width: 0;
+    padding: var(--sp-5);
+  }
+
+  .tile-label {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-1) var(--sp-2);
+    color: var(--fg-muted);
+  }
+
+  .tile-title {
+    font-family: var(--ff-display);
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-h3);
+    line-height: var(--lh-h3);
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  .tile--pinned .tile-title {
+    font-weight: var(--fw-heavy);
+    font-size: var(--fs-lede);
+    line-height: var(--lh-lede);
+  }
+
+  @media (min-width: 1024px) {
+    .tile--big .tile-title {
+      font-size: var(--fs-h2);
+      line-height: var(--lh-head);
+    }
+    /* tall 2×2 ticket: label + title at the top, body at the foot */
+    .tile--big .tile-body {
+      margin-top: auto;
+      font-size: var(--fs-input);
+    }
+  }
+
+  .tile-body {
+    max-width: var(--measure);
+  }
+
+  .tile-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-1);
+    align-self: flex-start;
+    margin-top: auto;
+    padding-top: var(--sp-2);
+    font-weight: var(--fw-semi);
+    font-size: var(--fs-sm);
+    letter-spacing: var(--ls-caps);
+    text-transform: uppercase;
+  }
+
+  .ticket-stub {
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    .ticket-stub {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-4);
+      flex: 0 0 var(--stub-w);
+      padding-block: var(--sp-5);
+      border-left: var(--bw) dashed var(--fg);
+    }
+
+    /* half-circle notches cut into the top and bottom edge at the perforation */
+    .tile::before,
+    .tile::after {
+      content: '';
+      position: absolute;
+      right: calc(var(--stub-w) - var(--notch) / 2 - var(--bw) / 2);
+      width: var(--notch);
+      height: var(--notch);
+      border: var(--bw) solid var(--fg);
+      border-radius: 50%;
+      background: var(--c-bg);
+      z-index: var(--z-object);
+    }
+
+    .tile::before {
+      top: calc(-1 * var(--notch) / 2 - var(--bw));
+      clip-path: inset(50% 0 0 0);
+    }
+
+    .tile::after {
+      bottom: calc(-1 * var(--notch) / 2 - var(--bw));
+      clip-path: inset(0 0 50% 0);
+    }
+
+    /* linked tiles lift (hard shadow, no blur); shadows are dropped on sm (06 §6) */
+    .tile:has(.tile-link):hover {
+      transform: translate(calc(-1 * var(--press-1)), calc(-1 * var(--press-1)));
+      box-shadow: var(--sh-2);
+    }
+  }
+
+  @media (min-width: 768px) and (prefers-reduced-motion: reduce) {
+    .tile:has(.tile-link):hover {
+      transform: none;
+    }
+  }
+
+  :global(html[data-motion='off']) .tile:has(.tile-link):hover {
+    transform: none;
+  }
+
+  .tile-link :global(svg) {
+    transition: transform var(--dur-press) var(--ease-std);
+  }
+
+  .tile-link:hover :global(svg) {
+    transform: translateX(var(--nudge));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tile-link:hover :global(svg) {
+      transform: none;
+    }
+  }
+
+  :global(html[data-motion='off']) .tile-link:hover :global(svg) {
+    transform: none;
+  }
+</style>

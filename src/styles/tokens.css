@@ -167,6 +167,13 @@
   --dur-stamp: 160ms;
   --rot-clear: 24px;
 
+  /* ticket (06 §4.3) and filter chips (06 §5.7) */
+  --stub-w: 56px;
+  --notch: 12px;
+  --chip-filter-h: 36px;
+  --chip-filter-px: 14px;
+  --fill-hover: 8%;
+
   /* typing accent (05 §2.1, 06 §7): ≤ 3 s typing, caret stops by 5 s */
   --type-step: 34ms;
   --type-delay: 300ms;

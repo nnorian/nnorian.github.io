@@ -1,8 +1,9 @@
 ---
 // Home page, "plain view" (05-spec §1, §2). Section order from 03-research §3 + 04 #about.
-// Sections are placeholders until their milestones: M4 log, M5 about/experience/
+// Sections are placeholders until their milestones: M5 about/experience/
 // projects/skills/education, M6 write-ups, M7 contact.
 import BaseLayout from '../layouts/BaseLayout.astro';
+import AchievementLog from '../components/AchievementLog.astro';
 import Hero from '../components/Hero.astro';
 import Section from '../components/Section.astro';
 import Sigil from '../components/Sigil.astro';
@@ -25,7 +26,9 @@ const contact = getContact(locale);
     tab={t('nav.achievements')}
     headline={t('log.headline')}
     sub={t('log.sub')}
-  />
+  >
+    <AchievementLog locale={locale} />
+  </Section>
 
   <Section
     id="about"

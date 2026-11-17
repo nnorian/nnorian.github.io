@@ -4,8 +4,10 @@ import { defineCollection } from 'astro:content';
 import { file } from 'astro/loaders';
 import { achievementSchema, experienceSchema, projectSchema } from './lib/schemas.ts';
 
+// ACHIEVEMENTS_FILE lets the e2e fixture build swap in tests/fixtures/achievements.yaml
+// (05-spec M4: a new tile type must render without code changes).
 const achievements = defineCollection({
-  loader: file('content/en/achievements.yaml'),
+  loader: file(process.env.ACHIEVEMENTS_FILE ?? 'content/en/achievements.yaml'),
   schema: achievementSchema,
 });
 

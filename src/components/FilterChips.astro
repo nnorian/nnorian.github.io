@@ -1,0 +1,71 @@
+---
+// Filter chips (06-design §5.7, 05-spec §2.2): a radio group with visible labels. Filtering is
+// done in CSS by the parent with :has(), so it works with JavaScript off.
+interface Props {
+  name: string;
+  legend: string;
+  allLabel: string;
+  options: { type: string; label: string }[];
+}
+const { name, legend, allLabel, options } = Astro.props;
+const all = [{ type: 'all', label: allLabel }, ...options];
+---
+
+<fieldset class="chips">
+  <legend class="visually-hidden">{legend}</legend>
+  {all.map((o) => (
+    <span class="chip-opt">
+      <input
+        class="visually-hidden chip-input"
+        type="radio"
+        name={name}
+        id={`${name}-${o.type}`}
+        value={o.type}
+        checked={o.type === 'all'}
+      />
+      <label class="chip chip--filter" for={`${name}-${o.type}`}>
+        {o.label}
+      </label>
+    </span>
+  ))}
+</fieldset>
+
+<style>
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    margin: 0 0 var(--sp-6);
+    padding: 0;
+    border: 0;
+    min-inline-size: 0;
+  }
+
+  .chip--filter {
+    min-height: var(--tap);
+    padding: 0 var(--chip-filter-px);
+    font-size: var(--fs-sm);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .chip--filter:hover {
+    background: color-mix(in srgb, var(--fg) var(--fill-hover), transparent);
+  }
+
+  .chip-input:checked + .chip--filter {
+    background: var(--c-accent);
+    color: var(--c-on-accent);
+  }
+
+  .chip-input:focus-visible + .chip--filter {
+    outline: var(--focus-w) solid var(--focus);
+    outline-offset: var(--focus-off);
+  }
+
+  @media (min-width: 768px) {
+    .chip--filter {
+      min-height: var(--chip-filter-h);
+    }
+  }
+</style>

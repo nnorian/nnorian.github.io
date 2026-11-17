@@ -354,6 +354,21 @@ a:hover {
   );
 }
 
+/* short vertical variant for ticket stubs: the same pattern turned on its side, no rotation */
+.barcode--stub {
+  width: var(--sp-5);
+  height: var(--sp-8);
+  background: repeating-linear-gradient(
+    180deg,
+    var(--fg) 0 calc(var(--bw-hair) * 2),
+    transparent 0 calc(var(--bw-hair) * 3),
+    var(--fg) 0 calc(var(--bw-hair) * 4),
+    transparent 0 calc(var(--bw-hair) * 7),
+    var(--fg) 0 calc(var(--bw-hair) * 10),
+    transparent 0 calc(var(--bw-hair) * 11)
+  );
+}
+
 /* ---------- notice (noscript) ---------- */
 
 .notice {

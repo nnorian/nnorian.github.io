@@ -51,7 +51,8 @@ content/                 the only folder Ecaterina normally edits
 docs/                    01–06 plan files, DEVIATIONS.md
 public/                  favicon.svg, fonts/ (cv/ PDF is generated, gitignored)
 scripts/                 Node build/check scripts (never shipped) + build-fonts.py
-tests/e2e/               Playwright acceptance tests (one spec per milestone/section)
+tests/e2e/               Playwright acceptance tests; *.fixtures.spec.ts run against the fixture build
+tests/fixtures/          fixture content (ACHIEVEMENTS_FILE) built into dist-fixtures/ by playwright
 src/
   content.config.ts      collections (achievements, experience, projects)
   lib/                   schemas.ts, content.ts (loadYaml), i18n.ts (t), cv.ts, seo.ts, env.ts, nav.ts

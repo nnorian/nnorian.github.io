@@ -1,0 +1,79 @@
+# Test fixture (05-spec M4): the real log plus one entry for each template type, and the CWES
+# verification link set. Built into dist-fixtures/ by playwright.config.ts. Never shipped.
+- id: ctf-fixture
+  type: ctf
+  date: '2026-10'
+  title: Fixture CTF
+  event: Fixture CTF 2026
+  rank: '3rd'
+  teams: 120
+  body: First blood on the SSRF chain.
+  link: null
+
+- id: cve-fixture
+  type: cve
+  date: '2026-09'
+  title: Fixture CVE
+  cveId: CVE-2026-00000
+  vulnClass: IDOR
+  product: Example CMS
+  body: Any user could read any invoice.
+  link: { labelKey: log.link.advisory, href: 'https://example.com/advisory' }
+
+- id: rank-fixture
+  type: rank
+  date: null
+  platform: Hack The Box
+  title: Hacker
+  body: Fixture rank line.
+  link: { labelKey: log.link.profile, href: 'https://example.com/profile' }
+
+- id: talk-fixture
+  type: talk
+  date: '2026-08'
+  title: Fixture talk
+  event: Fixture Con
+  body: Prompt injection in practice.
+  link: null
+
+- id: cwes
+  type: cert
+  date: '2026-07'
+  pinned: true
+  size: lg
+  title: HTB Certified Web Exploitation Specialist (CWES)
+  body: 'A hands-on exam: find and exploit real vulnerabilities in a lab, then deliver a professional penetration test report. Covers SQLi, XSS, command injection, file upload and inclusion, SSRF and other server-side attacks, auth and session flaws, IDOR, XXE, and API/GraphQL attacks.'
+  link: { labelKey: log.link.verify, href: 'https://example.com/verify' }
+  terminal: { name: CWES }
+
+- id: ai-red-teamer
+  type: training
+  date: null # D1
+  title: AI Red Teamer, Hack The Box Academy × Google
+  body: 'Offensive and defensive AI security, aligned with Google SAIF and the OWASP Top 10 for LLM Applications 2025. Prompt injection, LLM output attacks, data poisoning, evasion, model privacy attacks.'
+  link: { labelKey: log.link.certificate, href: null } # L2
+  terminal: { name: AI_Red_Teamer }
+
+- id: taltech-summer-school
+  type: training
+  date: '2025-07'
+  title: TalTech Cyber Security Summer School
+  body: Three weeks of intensive training at Tallinn University of Technology, with hands-on work at the CR14 cyber range and the Maritime Cyber Security Center.
+  link: null
+  terminal: { name: TalTech_Summer_School }
+
+- id: soc-analyst
+  type: training
+  date: null # D2
+  title: '[TBC: "Security Operations Center Analyst path" or "HTB CDSA"], Hack The Box'
+  body: '15 modules, 165+ sections: incident handling, SIEM (Elastic, Splunk), network traffic analysis, IDS/IPS, malware analysis, forensics, YARA/Sigma, Active Directory attack detection.'
+  link: { labelKey: log.link.certificate, href: null } # L3
+  terminal: { name: SOC_Analyst }
+
+- id: google-cybersecurity
+  type: training
+  date: null # D3
+  title: Google Cybersecurity Professional Certificate, Coursera
+  body: Security risk management, network security, OSINT, threat detection and response, Python automation.
+  link: { labelKey: log.link.certificate, href: null } # L4
+  terminal: { name: Google_Cybersecurity }
