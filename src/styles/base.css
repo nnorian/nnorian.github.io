@@ -384,6 +384,37 @@ a:hover {
   color: var(--c-on-accent);
 }
 
+/* Filter chips: radio labels (FilterChips) and links (write-up categories). */
+.chip--filter {
+  min-height: var(--tap);
+  padding: 0 var(--chip-filter-px);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+  user-select: none;
+}
+
+.chip--filter:hover,
+a.chip--filter:hover {
+  background: color-mix(in srgb, var(--fg) var(--fill-hover), transparent);
+  color: var(--fg);
+}
+
+a.chip--filter {
+  color: var(--fg);
+  text-decoration: none;
+}
+
+a.chip--filter[aria-current='page'] {
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+}
+
+@media (min-width: 768px) {
+  .chip--filter {
+    min-height: var(--chip-filter-h);
+  }
+}
+
 /* ---------- barcode strip (06 §4.6): decorative, fixed pattern, never scannable ---------- */
 
 .barcode {

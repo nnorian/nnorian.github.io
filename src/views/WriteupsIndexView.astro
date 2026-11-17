@@ -1,0 +1,91 @@
+---
+// /writeups/ and /writeups/{category}/ (05-spec §1, §2.5): chips are links (aria-current on the
+// active one), posts newest first, empty states; noindex while the list is empty.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WriteupList from '../components/WriteupList.astro';
+import { getSite } from '../lib/content.ts';
+import { useT } from '../lib/i18n.ts';
+import { CATEGORIES, categoryHref, getPosts, type Category } from '../lib/writeups.ts';
+
+interface Props {
+  locale?: string;
+  category: Category | 'all';
+}
+const { locale = 'en', category } = Astro.props;
+const t = useT(locale);
+const { seo } = getSite(locale);
+const all = await getPosts(locale);
+const posts = category === 'all' ? all : all.filter((p) => p.data.category === category);
+const chips = (['all', ...CATEGORIES] as const).map((c) => ({
+  c,
+  label: t(`writeups.filter.${c}`),
+  href: categoryHref(c),
+}));
+const title =
+  category === 'all'
+    ? seo.writeupsIndexTitle
+    : `${t(`writeups.filter.${category}`)} ${seo.writeupTitleSuffix}`;
+const empty = all.length === 0 ? t('writeups.empty') : t('writeups.empty.filter');
+---
+
+<BaseLayout locale={locale} title={title} ogType="website" noindex={posts.length === 0}>
+  <section class="index s-page" aria-labelledby="index-heading">
+    <div class="container">
+      <header class="index-head">
+        <h1 id="index-heading" class="t-h2 index-title">
+          {t('writeups.headline')}
+        </h1>
+        <p class="sub">{t('writeups.sub')}</p>
+      </header>
+
+      <nav class="cat-chips" aria-label={t('writeups.filter.aria')}>
+        <ul role="list">
+          {chips.map((x) => (
+            <li>
+              <a
+                class="chip chip--filter chip--link"
+                href={x.href}
+                {...(x.c === category ? { 'aria-current': 'page' } : {})}
+              >
+                {x.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <WriteupList posts={posts} empty={empty} locale={locale} headingLevel="h2" />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .index {
+    padding-block: var(--sp-section);
+  }
+
+  .index-head {
+    display: grid;
+    gap: var(--sp-3);
+    margin-bottom: var(--sp-6);
+  }
+
+  .index-title {
+    font-size: var(--fs-name);
+    line-height: var(--lh-display);
+  }
+
+  .sub {
+    max-width: var(--measure-sub);
+    color: var(--fg-muted);
+  }
+
+  .cat-chips ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    margin: 0 0 var(--sp-6);
+    padding: 0;
+    list-style: none;
+  }
+</style>

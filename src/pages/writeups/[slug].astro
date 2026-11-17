@@ -1,0 +1,34 @@
+---
+// /writeups/{category}/ and /writeups/{slug}/ share one route level, so one file builds both.
+// A post slug may not equal a category name (the build fails if it does).
+import PostLayout from '../../layouts/PostLayout.astro';
+import WriteupsIndexView from '../../views/WriteupsIndexView.astro';
+import { CATEGORIES, getPosts, type Category, type Post } from '../../lib/writeups.ts';
+
+type Props = { category: Category } | { post: Post; prev?: Post; next?: Post };
+
+export async function getStaticPaths() {
+  const posts = await getPosts('en');
+  for (const p of posts) {
+    if ((CATEGORIES as readonly string[]).includes(p.slug)) {
+      throw new Error(`write-up ${p.entry.id}: slug "${p.slug}" clashes with a category`);
+    }
+  }
+  return [
+    ...CATEGORIES.map((category) => ({ params: { slug: category }, props: { category } })),
+    // posts are newest first: "previous" is the older post, "next" the newer one
+    ...posts.map((post, i) => ({
+      params: { slug: post.slug },
+      props: { post, prev: posts[i + 1], next: posts[i - 1] },
+    })),
+  ];
+}
+
+const props = Astro.props as Props;
+---
+
+{'category' in props ? (
+  <WriteupsIndexView category={props.category} />
+) : (
+  <PostLayout post={props.post} prev={props.prev} next={props.next} />
+)}

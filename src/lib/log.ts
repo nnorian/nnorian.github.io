@@ -6,7 +6,8 @@ import { parse } from 'yaml';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { getProjects } from './projects.ts';
 import { getUi } from './content.ts';
-import { monthYear } from './dates.ts';
+import { isoMonth, monthYear } from './dates.ts';
+import { getPosts, postHref } from './writeups.ts';
 import { t } from './i18n.ts';
 
 export const LOG_TYPES = [
@@ -124,7 +125,27 @@ export async function getLogTiles(locale = 'en'): Promise<LogTile[]> {
   // 1. pinned (CWES)  2. everything else in file order (new items go at the top of the file)
   const tiles = [...fromFile.filter((x) => x.pinned), ...fromFile.filter((x) => !x.pinned)];
 
-  // 3. latest write-up: generated once the write-ups collection exists (M6).
+  // 3. latest write-up, once one is published.
+  const [latest] = await getPosts(locale);
+  if (latest) {
+    const ym = isoMonth(latest.data.date);
+    tiles.push({
+      id: `writeup-${latest.slug}`,
+      type: 'writeup',
+      pinned: false,
+      size: 'sm',
+      kind: t('log.type.writeup', undefined, locale),
+      detail: monthYear(ym, locale),
+      datetime: ym,
+      title: latest.data.title,
+      body: latest.data.summary,
+      link: {
+        label: t('log.link.writeup', undefined, locale),
+        href: postHref(latest.slug),
+        external: false,
+      },
+    });
+  }
 
   // 4. GitHub, only when at least one project is confirmed.
   const projects = await getProjects();

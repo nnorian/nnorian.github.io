@@ -28,3 +28,18 @@ export const ariaRange = (start: string, end: string | null, locale = 'en') =>
     },
     locale,
   );
+
+/** Date → "17 Nov 2026" (write-up meta lines). */
+export const dayMonthYear = (d: Date, locale = 'en') =>
+  new Intl.DateTimeFormat(locale, {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(d);
+
+/** Date → "2026-11-17" for <time datetime>. */
+export const isoDay = (d: Date) => d.toISOString().slice(0, 10);
+
+/** Date → "YYYY-MM". */
+export const isoMonth = (d: Date) => d.toISOString().slice(0, 7);

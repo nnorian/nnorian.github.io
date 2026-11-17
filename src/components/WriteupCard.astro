@@ -1,0 +1,104 @@
+---
+// Slip (06-design §4.4): raised sheet, 2 px outline, zigzag tear on top (CSS masks, 8 px teeth).
+// Meta line · H3 · impact hook · tag chips · read link (05-spec §2.5).
+import Icon from './Icon.astro';
+import { dayMonthYear, isoDay } from '../lib/dates.ts';
+import { useT } from '../lib/i18n.ts';
+import { postHref, type Post } from '../lib/writeups.ts';
+
+interface Props {
+  post: Post;
+  locale?: string;
+  headingLevel?: 'h2' | 'h3';
+}
+const { post, locale = 'en', headingLevel = 'h3' } = Astro.props;
+const t = useT(locale);
+const Heading = headingLevel;
+const titleId = `post-${post.slug}`;
+---
+
+<li class="slip s-raised">
+  <p class="t-label slip-meta">
+    <time datetime={isoDay(post.data.date)}>{dayMonthYear(post.data.date, locale)}</time>
+    <span aria-hidden="true">·</span>
+    <span>{t('post.readingTime.value', { n: post.readingTime })}</span>
+  </p>
+  <Heading id={titleId} class="t-h3 slip-title">
+    {post.data.title}
+  </Heading>
+  <p class="slip-summary">{post.data.summary}</p>
+  {post.data.tags.length > 0 && (
+    <ul class="slip-tags" role="list">
+      {post.data.tags.map((tag) => (
+        <li class="chip">{tag}</li>
+      ))}
+    </ul>
+  )}
+  <a class="arrow-link slip-link" href={postHref(post.slug)} aria-describedby={titleId}>
+    {t('writeups.card.cta')}
+    <Icon name="arrow-right" size="inline" />
+  </a>
+</li>
+
+<style>
+  .slip {
+    --zig:
+      conic-gradient(from 135deg at 50% 0, var(--mask-on) 90deg, var(--mask-off) 0) 0 0 /
+        calc(2 * var(--tooth)) var(--tooth) repeat-x,
+      linear-gradient(var(--mask-on) 0 0) 0 var(--tooth) / 100% calc(100% - var(--tooth)) no-repeat;
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    padding: calc(var(--sp-5) + var(--tooth)) var(--sp-5) var(--sp-5);
+    background: transparent;
+  }
+
+  /* outline layer (ink) and paper layer (surface) share the torn top edge */
+  .slip::before,
+  .slip::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    mask: var(--zig);
+  }
+
+  .slip::before {
+    inset: 0;
+    background: var(--fg);
+  }
+
+  .slip::after {
+    inset: var(--bw);
+    background: var(--bgc);
+    mask-position:
+      calc(-1 * var(--bw)) 0,
+      0 var(--tooth);
+  }
+
+  .slip-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-1) var(--sp-2);
+    color: var(--fg-muted);
+  }
+
+  .slip-title {
+    overflow-wrap: break-word;
+  }
+
+  .slip-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .slip-link {
+    align-self: flex-start;
+    margin-top: auto;
+  }
+</style>

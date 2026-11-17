@@ -1,11 +1,12 @@
 ---
 // Home page, "plain view" (05-spec §1, §2). Section order from 03-research §3 + 04 #about.
-// Write-ups arrive in M6, contact in M7.
+// Contact arrives in M7.
 import About from '../components/About.astro';
 import EducationCard from '../components/EducationCard.astro';
 import ExperienceTimeline from '../components/ExperienceTimeline.astro';
 import ProjectList from '../components/ProjectList.astro';
 import SkillGroups from '../components/SkillGroups.astro';
+import WriteupsHome from '../components/WriteupsHome.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AchievementLog from '../components/AchievementLog.astro';
 import Hero from '../components/Hero.astro';
@@ -62,7 +63,9 @@ const hasProjects = (await getProjects()).length > 0;
     tab={t('nav.writeups')}
     headline={t('writeups.headline')}
     sub={t('writeups.sub')}
-  />
+  >
+    <WriteupsHome locale={locale} />
+  </Section>
 
   {hasProjects && (
     <Section

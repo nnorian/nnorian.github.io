@@ -1,0 +1,44 @@
+---
+// Home write-ups block (05-spec §2.5): 3 newest (featured first), then "All write-ups" and RSS.
+// The section always renders; with 0 posts it shows writeups.empty.
+import Icon from './Icon.astro';
+import WriteupList from './WriteupList.astro';
+import { getHomePosts } from '../lib/writeups.ts';
+import { useT } from '../lib/i18n.ts';
+
+const { locale = 'en' } = Astro.props as { locale?: string };
+const t = useT(locale);
+const posts = await getHomePosts(locale);
+---
+
+<div class="writeups">
+  <WriteupList posts={posts} empty={t('writeups.empty')} locale={locale} />
+  <div class="writeups-links">
+    <a class="arrow-link" href="/writeups/">
+      {t('writeups.all')}
+      <Icon name="arrow-right" size="inline" />
+    </a>
+    {/* the accessible name must contain the visible label (WCAG 2.5.3), so the longer
+        writeups.rss.aria text is the link's description, not its name (DEVIATIONS DV-29) */}
+    <a class="arrow-link" href="/rss.xml" aria-describedby="rss-desc">
+      {t('writeups.rss')}
+      <Icon name="rss" size="inline" />
+    </a>
+    <span id="rss-desc" class="visually-hidden">
+      {t('writeups.rss.aria')}
+    </span>
+  </div>
+</div>
+
+<style>
+  .writeups {
+    display: grid;
+    gap: var(--sp-6);
+  }
+
+  .writeups-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2) var(--sp-6);
+  }
+</style>

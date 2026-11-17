@@ -40,5 +40,5 @@ const graph = Astro.props.graph ?? personGraph(locale);
 <meta property="og:locale" content={locale} />
 <meta name="twitter:card" content="summary_large_image" />
 
-{/* RSS <link rel="alternate"> is added with the feed in M6 (05-spec §2.5). */}
+<link rel="alternate" type="application/rss+xml" title={seo.rssTitle} href="/rss.xml" />
 <script type="application/ld+json" is:inline set:html={jsonLd(graph)} />

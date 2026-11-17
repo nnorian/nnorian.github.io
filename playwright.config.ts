@@ -30,7 +30,7 @@ export default defineConfig({
     },
     {
       command:
-        'ACHIEVEMENTS_FILE=tests/fixtures/achievements.yaml npx astro build --outDir dist-fixtures && node tests/serve-static.ts dist-fixtures 4331',
+        'ACHIEVEMENTS_FILE=tests/fixtures/achievements.yaml WRITEUPS_DIR=tests/fixtures/writeups npx astro build --outDir dist-fixtures && node tests/serve-static.ts dist-fixtures 4331',
       url: 'http://localhost:4331/',
       reuseExistingServer: false,
       timeout: 120_000,

@@ -10,28 +10,26 @@ const { locale = 'en' } = Astro.props as { locale?: string };
 const t = useT(locale);
 const { links } = getSite(locale);
 const cv = getCv(locale);
+const base = Astro.url.pathname === '/' ? '' : '/';
 const ext = t('link.external.aria.suffix');
 
 // footer.links is one string in 04 ("Email · LinkedIn · GitHub · CV (PDF) · RSS"); its parts
-// map to these targets in order. RSS is skipped until the feed exists (M6).
-const RSS_READY = false;
+// map to these targets in order.
 const labels = t('footer.links').split(' · ');
 const targets = [
   { href: `mailto:${links.email}`, external: false },
   { href: links.linkedin, external: true },
   { href: links.github, external: true },
-  { href: cv.href, external: false, download: cv.available },
-  { href: '/rss.xml', external: false, skip: !RSS_READY },
+  { href: cv.available ? cv.href : `${base}${cv.href}`, external: false, download: cv.available },
+  { href: '/rss.xml', external: false },
 ];
 if (labels.length !== targets.length) {
   throw new Error(`footer.links must have ${targets.length} parts separated by " · "`);
 }
-const footerLinks = labels
-  .map((label, i) => ({
-    label: i === 3 && !cv.available ? t('cv.missing') : label,
-    ...targets[i]!,
-  }))
-  .filter((l) => !('skip' in l && l.skip));
+const footerLinks = labels.map((label, i) => ({
+  label: i === 3 && !cv.available ? t('cv.missing') : label,
+  ...targets[i]!,
+}));
 const year = new Date().getFullYear();
 ---
 

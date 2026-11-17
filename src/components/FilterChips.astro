@@ -41,18 +41,6 @@ const all = [{ type: 'all', label: allLabel }, ...options];
     min-inline-size: 0;
   }
 
-  .chip--filter {
-    min-height: var(--tap);
-    padding: 0 var(--chip-filter-px);
-    font-size: var(--fs-sm);
-    cursor: pointer;
-    user-select: none;
-  }
-
-  .chip--filter:hover {
-    background: color-mix(in srgb, var(--fg) var(--fill-hover), transparent);
-  }
-
   .chip-input:checked + .chip--filter {
     background: var(--c-accent);
     color: var(--c-on-accent);
@@ -61,11 +49,5 @@ const all = [{ type: 'all', label: allLabel }, ...options];
   .chip-input:focus-visible + .chip--filter {
     outline: var(--focus-w) solid var(--focus);
     outline-offset: var(--focus-off);
-  }
-
-  @media (min-width: 768px) {
-    .chip--filter {
-      min-height: var(--chip-filter-h);
-    }
   }
 </style>

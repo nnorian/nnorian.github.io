@@ -185,6 +185,9 @@
   --hole: 12px;
   --dl-label: 120px;
   --sigil-corner: 24px;
+  --tooth: 8px; /* slip tear (06 §4.4) */
+  --mask-on: #000; /* mask alpha only, never painted */
+  --mask-off: #0000;
 
   /* typing accent (05 §2.1, 06 §7): ≤ 3 s typing, caret stops by 5 s */
   --type-step: 34ms;

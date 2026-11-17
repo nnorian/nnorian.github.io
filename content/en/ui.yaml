@@ -72,6 +72,7 @@ writeups.filter.all: All
 writeups.filter.htb: HTB machines
 writeups.filter.vuln: Vulnerability research
 writeups.filter.ai: AI red teaming
+writeups.filter.aria: Write-up categories
 writeups.card.meta: '{date} · {n} min read'
 writeups.card.cta: Read the report
 writeups.all: All write-ups
@@ -90,10 +91,12 @@ post.tldr: TL;DR
 post.published: Published
 post.updated: Updated
 post.readingTime: Reading time
+post.readingTime.value: '{n} min'
 post.tags: Tags
 post.back: Back to all write-ups
 post.prev: Previous
 post.next: Next
+post.pager.aria: More write-ups
 post.disclosure.with-permission: Disclosed to the vendor on {date}. Published with permission.
 post.disclosure.after-fix: Disclosed to the vendor on {date}. Published after the fix.
 post.htb.notice: Published after the machine retired, per Hack The Box rules.

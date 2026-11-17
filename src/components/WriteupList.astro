@@ -1,0 +1,53 @@
+---
+// Grid of slips, or the empty slip (06-design §4.4): 1 column sm, 2 md, 3 lg.
+import WriteupCard from './WriteupCard.astro';
+import type { Post } from '../lib/writeups.ts';
+
+interface Props {
+  posts: Post[];
+  empty: string;
+  locale?: string;
+  headingLevel?: 'h2' | 'h3';
+}
+const { posts, empty, locale = 'en', headingLevel = 'h3' } = Astro.props;
+---
+
+{posts.length > 0 ? (
+  <ul class="slips" role="list">
+    {posts.map((p) => (
+      <WriteupCard post={p} locale={locale} headingLevel={headingLevel} />
+    ))}
+  </ul>
+) : (
+  <p class="slip-empty">{empty}</p>
+)}
+
+<style>
+  .slips {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--sp-6);
+    margin: 0;
+    padding: 0;
+  }
+
+  /* empty state: one full-width slip with a dashed outline */
+  .slip-empty {
+    max-width: none;
+    padding: var(--sp-6) var(--sp-5);
+    border: var(--bw) dashed var(--fg);
+    color: var(--fg-muted);
+  }
+
+  @media (min-width: 768px) {
+    .slips {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .slips {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

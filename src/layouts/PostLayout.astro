@@ -1,0 +1,347 @@
+---
+// Single write-up (05-spec §2.5): H1 · TL;DR box · meta row, MDX body (7 fixed H2s), then the
+// disclosure / HTB notices, previous/next within the locale and the back link.
+import BaseLayout from './BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { render } from 'astro:content';
+import { getSite } from '../lib/content.ts';
+import { dayMonthYear, isoDay } from '../lib/dates.ts';
+import { useT } from '../lib/i18n.ts';
+import { postHref, type Post } from '../lib/writeups.ts';
+
+interface Props {
+  post: Post;
+  prev: Post | undefined;
+  next: Post | undefined;
+  locale?: string;
+}
+const { post, prev, next, locale = 'en' } = Astro.props;
+const t = useT(locale);
+const { seo } = getSite(locale);
+const d = post.data;
+const { Content } = await render(post.entry);
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${d.title} ${seo.writeupTitleSuffix}`}
+  description={d.tldr}
+  ogType="article"
+>
+  <article class="post s-page" aria-labelledby="post-title">
+    <div class="container post-inner">
+      <header class="post-head">
+        <h1 id="post-title" class="post-title">
+          {d.title}
+        </h1>
+
+        <div class="tldr s-raised">
+          <p class="t-label tldr-label">{t('post.tldr')}</p>
+          <p>{d.tldr}</p>
+        </div>
+
+        <dl class="meta">
+          <div>
+            <dt class="t-label">{t('post.published')}</dt>
+            <dd>
+              <time datetime={isoDay(d.date)}>{dayMonthYear(d.date, locale)}</time>
+            </dd>
+          </div>
+          {d.updated && (
+            <div>
+              <dt class="t-label">{t('post.updated')}</dt>
+              <dd>
+                <time datetime={isoDay(d.updated)}>{dayMonthYear(d.updated, locale)}</time>
+              </dd>
+            </div>
+          )}
+          <div>
+            <dt class="t-label">{t('post.readingTime')}</dt>
+            <dd>{t('post.readingTime.value', { n: post.readingTime })}</dd>
+          </div>
+          {d.tags.length > 0 && (
+            <div>
+              <dt class="t-label">{t('post.tags')}</dt>
+              <dd>
+                <ul class="tags" role="list">
+                  {d.tags.map((tag) => (
+                    <li class="chip">{tag}</li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          )}
+        </dl>
+      </header>
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      <footer class="post-foot">
+        {d.disclosure && (
+          <p class="notice-line">
+            {t(`post.disclosure.${d.disclosure.status}`, {
+              date: dayMonthYear(d.disclosure.date, locale),
+            })}
+          </p>
+        )}
+        {d.category === 'htb' && <p class="notice-line">{t('post.htb.notice')}</p>}
+
+        {(prev || next) && (
+          <nav class="pager" aria-label={t('post.pager.aria')}>
+            {prev && (
+              <a class="pager-link" href={postHref(prev.slug)} rel="prev">
+                <span class="t-label">{t('post.prev')}</span>
+                <span class="pager-title">{prev.data.title}</span>
+              </a>
+            )}
+            {next && (
+              <a class="pager-link pager-link--next" href={postHref(next.slug)} rel="next">
+                <span class="t-label">{t('post.next')}</span>
+                <span class="pager-title">{next.data.title}</span>
+              </a>
+            )}
+          </nav>
+        )}
+
+        <a class="arrow-link" href="/writeups/">
+          {t('post.back')}
+          <Icon name="arrow-right" size="inline" />
+        </a>
+      </footer>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .post {
+    padding-block: var(--sp-section);
+  }
+
+  .post-inner {
+    display: grid;
+    gap: var(--sp-7);
+  }
+
+  .post-head {
+    display: grid;
+    gap: var(--sp-5);
+    max-width: var(--measure);
+  }
+
+  .post-title {
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-h2);
+    line-height: var(--lh-head);
+  }
+
+  .tldr {
+    display: grid;
+    gap: var(--sp-2);
+    padding: var(--sp-5);
+    border: var(--bw) solid var(--fg);
+  }
+
+  .tldr-label {
+    color: var(--fg-muted);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-4) var(--sp-6);
+    margin: 0;
+  }
+
+  .meta dt {
+    color: var(--fg-muted);
+  }
+
+  .meta dd {
+    font-weight: var(--fw-semi);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    margin: var(--sp-1) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* ---------- MDX body ---------- */
+
+  .prose {
+    display: grid;
+    gap: var(--sp-4);
+    max-width: var(--measure);
+  }
+
+  .prose :global(h2) {
+    margin-top: var(--sp-6);
+    font-weight: var(--fw-heavy);
+    font-size: var(--fs-h3);
+    line-height: var(--lh-h3);
+    text-transform: uppercase;
+  }
+
+  .prose :global(h3) {
+    margin-top: var(--sp-4);
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-lead);
+    line-height: var(--lh-h3);
+  }
+
+  .prose :global(ul) {
+    display: grid;
+    gap: var(--sp-2);
+    padding: 0;
+    list-style: none;
+  }
+
+  .prose :global(ul > li) {
+    position: relative;
+    padding-left: calc(var(--bullet) + var(--sp-4));
+  }
+
+  .prose :global(ul > li)::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: calc((var(--lh-body) * 1em - var(--bullet)) / 2);
+    width: var(--bullet);
+    height: var(--bullet);
+    border: var(--bw) solid var(--fg);
+    background: var(--c-accent);
+  }
+
+  .prose :global(ol) {
+    display: grid;
+    gap: var(--sp-2);
+    padding-left: var(--sp-5);
+  }
+
+  .prose :global(:not(pre) > code) {
+    padding: 0 var(--sp-1);
+    background: color-mix(in srgb, var(--fg) var(--fill-hover), transparent);
+    font-weight: var(--fw-semi);
+  }
+
+  /* code blocks: header colours in both themes; Prism tokens by weight and two tones */
+  .prose :global(pre) {
+    --bgc: var(--c-head);
+    --fg: var(--c-head-fg);
+    --fg-muted: var(--c-head-muted);
+    --focus: var(--c-accent);
+    /* long lines wrap instead of scrolling: no scroll container that keyboards cannot reach */
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin: 0;
+    padding: var(--sp-4) var(--sp-5);
+    border: var(--bw) solid var(--c-ink);
+    background: var(--bgc);
+    color: var(--fg);
+    font-size: var(--fs-sm);
+    line-height: var(--lh-snug);
+    tab-size: 2;
+  }
+
+  .prose :global(.token.comment),
+  .prose :global(.token.prolog),
+  .prose :global(.token.doctype),
+  .prose :global(.token.punctuation) {
+    color: var(--fg-muted);
+  }
+
+  .prose :global(.token.keyword),
+  .prose :global(.token.selector),
+  .prose :global(.token.important),
+  .prose :global(.token.function),
+  .prose :global(.token.tag) {
+    font-weight: var(--fw-semi);
+  }
+
+  .prose :global(.token.string),
+  .prose :global(.token.number),
+  .prose :global(.token.boolean),
+  .prose :global(.token.attr-value) {
+    color: var(--c-accent);
+  }
+
+  .prose :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    overflow-wrap: anywhere;
+    font-size: var(--fs-sm);
+  }
+
+  .prose :global(th),
+  .prose :global(td) {
+    padding: var(--sp-2) var(--sp-3);
+    border: var(--bw-hair) solid var(--c-rule);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .prose :global(img) {
+    height: auto;
+    border: var(--bw) solid var(--c-ink);
+  }
+
+  .prose :global(figcaption) {
+    margin-top: var(--sp-2);
+    font-size: var(--fs-sm);
+    color: var(--fg-muted);
+  }
+
+  .prose :global(blockquote) {
+    margin: 0;
+    padding-left: var(--sp-4);
+    border-left: var(--bw) solid var(--fg);
+  }
+
+  /* ---------- footer ---------- */
+
+  .post-foot {
+    display: grid;
+    gap: var(--sp-5);
+    justify-items: start;
+    max-width: var(--measure);
+    padding-top: var(--sp-6);
+    border-top: var(--bw) dashed var(--fg);
+  }
+
+  .notice-line {
+    color: var(--fg-muted);
+  }
+
+  .pager {
+    display: grid;
+    gap: var(--sp-4);
+    width: 100%;
+  }
+
+  .pager-link {
+    display: grid;
+    gap: var(--sp-1);
+    padding: var(--sp-4);
+    border: var(--bw) solid var(--fg);
+    text-decoration: none;
+  }
+
+  .pager-title {
+    font-weight: var(--fw-semi);
+  }
+
+  @media (min-width: 768px) {
+    .pager {
+      grid-template-columns: 1fr 1fr;
+    }
+    .pager-link--next {
+      grid-column: 2;
+      text-align: right;
+    }
+  }
+</style>

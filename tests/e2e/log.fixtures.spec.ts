@@ -46,6 +46,7 @@ test('order: pinned first, then file order', async ({ page }) => {
     'training',
     'training',
     'training',
+    'writeup', // latest write-up (fixture post), before GitHub
     'project',
   ]);
 });
@@ -56,6 +57,7 @@ test('types without a log.filter key get no chip and show under All only', async
     'All',
     'Certs',
     'Training',
+    'Write-ups',
     'Projects',
   ]);
   await page.locator('#achievements label', { hasText: 'Certs' }).click();

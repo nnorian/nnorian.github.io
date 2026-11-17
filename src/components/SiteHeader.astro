@@ -11,6 +11,9 @@ const { locale = 'en' } = Astro.props as { locale?: string };
 const t = useT(locale);
 const { links } = getSite(locale);
 const cv = getCv(locale);
+// Off the home page, section anchors point back to it ("/#about").
+const onHome = Astro.url.pathname === '/';
+const base = onHome ? '' : '/';
 const cvLabel = cv.available ? t('header.cv', { size: cv.sizeKb ?? 0 }) : t('cv.missing');
 
 const contactLinks = [
@@ -36,12 +39,15 @@ const contactLinks = [
     external: true,
   },
 ];
-const navItems = (await getNavSections()).map((s) => ({ href: `#${s.id}`, label: t(s.key) }));
+const navItems = (await getNavSections()).map((s) => ({
+  href: `${base}#${s.id}`,
+  label: t(s.key),
+}));
 ---
 
 <header class="site-header s-head" id="site-header">
   <div class="container bar">
-    <a class="brand" href="#top">
+    <a class="brand" href={onHome ? '#top' : '/'}>
       {t('header.brand.handle')}
     </a>
 
@@ -115,7 +121,7 @@ const navItems = (await getNavSections()).map((s) => ({ href: `#${s.id}`, label:
         <li>
           <a
             class="menu-link"
-            href={cv.href}
+            href={cv.available ? cv.href : `${base}${cv.href}`}
             data-menu-link
             {...(cv.available ? { download: '', 'aria-label': t('header.cv.aria') } : {})}
           >
