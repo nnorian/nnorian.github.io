@@ -7,6 +7,7 @@ import PassCard from './PassCard.astro';
 import TypingAccent from './TypingAccent.astro';
 import { getHero, getSite } from '../lib/content.ts';
 import { getCv } from '../lib/cv.ts';
+import { SITE_URL } from '../lib/env.ts';
 
 const { locale = 'en' } = Astro.props as { locale?: string };
 const hero = getHero(locale);
@@ -24,6 +25,13 @@ const { headline, subline } = hero.headlines[hero.selectedHeadline]!;
       <p class="role-tag">{hero.role}</p>
       <p class="headline t-lead">{headline}</p>
       <p class="subline">{subline}</p>
+      {/* print only: the CV header's contact line (on screen these live in the header bar) */}
+      <p class="print-only print-contact">
+        <a href={`mailto:${links.email}`}>{links.email}</a>
+        <a href={links.linkedin}>{links.linkedin.replace(/^https:\/\/(www\.)?/, '')}</a>
+        <a href={links.github}>{links.github.replace(/^https:\/\//, '')}</a>
+        <a href={SITE_URL}>{SITE_URL.replace(/^https:\/\//, '')}</a>
+      </p>
     </div>
 
     <div class="hero-card">
@@ -113,13 +121,22 @@ const { headline, subline } = hero.headlines[hero.selectedHeadline]!;
   }
 
   @media (min-width: 768px) {
+    /* md: the card is full size and one column tall, so the actions come first and stay above
+       the fold (polish fix 1); lg puts the card in its own column again */
     .hero-grid {
       gap: var(--sp-6);
+      grid-template-areas:
+        'copy'
+        'actions'
+        'typing'
+        'card';
     }
 
-    /* room for the halo above and below the card: sigils stay ≥ 16 px clear of text */
+    /* room for the halo above and below the card: sigils stay ≥ 16 px clear of text; at md the
+       start padding keeps the halo's side points inside the band instead of cut at the edge */
     .hero-card {
       padding-block: var(--sp-8);
+      padding-inline-start: calc((var(--halo-size) - var(--card-max)) / 2);
     }
 
     /* the verify link already clears the halo below the card */
@@ -153,6 +170,7 @@ const { headline, subline } = hero.headlines[hero.selectedHeadline]!;
       width: 100%;
       max-width: var(--card-max);
       padding-block: var(--sp-7);
+      padding-inline-start: 0;
     }
   }
 </style>

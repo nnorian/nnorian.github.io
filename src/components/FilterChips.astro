@@ -31,9 +31,10 @@ const all = [{ type: 'all', label: allLabel }, ...options];
 </fieldset>
 
 <style>
+  /* sm: equal-width grid, so the row never leaves one chip stranded (polish fix 9) */
   .chips {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--chip-cell), 100%), 1fr));
     gap: var(--sp-2);
     margin: 0 0 var(--sp-6);
     padding: 0;
@@ -44,6 +45,21 @@ const all = [{ type: 'all', label: allLabel }, ...options];
   .chip-input:checked + .chip--filter {
     background: var(--c-accent);
     color: var(--c-on-accent);
+  }
+
+  .chip-opt {
+    display: grid;
+  }
+
+  .chips .chip--filter {
+    justify-content: center;
+  }
+
+  @media (min-width: 768px) {
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+    }
   }
 
   .chip-input:focus-visible + .chip--filter {

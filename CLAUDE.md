@@ -36,6 +36,7 @@ security community. Static, €0, GitHub Pages at https://nnorian.github.io/.
 | `npm run format`                   | Prettier write                                                  |
 | `npm run check:contrast`           | WCAG ratios for every surface token pair in both themes         |
 | `npm run check:content`            | Content checks only                                             |
+| `npm run gen:assets`               | Regenerate favicon set + og.png (commit the output)             |
 | `SITE_LAUNCHED=true npm run build` | Launch build: fails on any `[METRIC?`/`[DATE?`/`[LINK?`/`[TBC`  |
 
 `SITE_LAUNCHED` defaults to false → every page is `noindex` and `robots.txt` disallows all.
@@ -47,20 +48,23 @@ content/                 the only folder Ecaterina normally edits
   locales.yaml
   en/                    site, ui (flat key map from 04), hero, achievements, about, experience,
                          projects, skills, education, contact, terminal (.yaml)
-  writeups/en/           MDX posts (M6)
+  writeups/en/           MDX posts; _template.mdx is never built
 docs/                    01–06 plan files, DEVIATIONS.md
-public/                  favicon.svg, fonts/ (cv/ PDF is generated, gitignored)
+public/                  favicon.svg + generated icons, og.png, site.webmanifest, fonts/
+                         (cv/ PDF is generated, gitignored)
 scripts/                 Node build/check scripts (never shipped) + build-fonts.py
 tests/e2e/               Playwright acceptance tests; *.fixtures.spec.ts run against the fixture build
-tests/fixtures/          fixture content (ACHIEVEMENTS_FILE) built into dist-fixtures/ by playwright
+tests/fixtures/          fixture content (ACHIEVEMENTS_FILE, WRITEUPS_DIR, CONTACT_FORM=true) built
+                         into dist-fixtures/ by playwright
 src/
-  content.config.ts      collections (achievements, experience, projects)
-  lib/                   schemas.ts, content.ts (loadYaml), i18n.ts (t), cv.ts, seo.ts, env.ts, nav.ts
-  layouts/BaseLayout.astro
+  content.config.ts      collections (achievements, experience, projects, writeups)
+  lib/                   schemas.ts, content.ts (loadYaml), i18n.ts (t), cv.ts, seo.ts, env.ts, nav.ts,
+                         flags.ts, log.ts, writeups.ts, experience.ts, projects.ts, dates.ts
+  layouts/               BaseLayout.astro, PostLayout.astro
   components/            Seo, SkipLink, SiteHeader, SiteFooter, Section, Icon, Sigil, …
-  views/HomeView.astro   section order lives here
-  pages/                 index.astro, robots.txt.ts
-  scripts/               header.ts, motion.ts (client, tiny, progressive)
+  views/                 HomeView.astro (section order lives here), WriteupsIndexView.astro
+  pages/                 index.astro, 404.astro, rss.xml.ts, robots.txt.ts, writeups/
+  scripts/               header.ts, motion.ts, contact-form.ts (client, tiny, progressive)
   styles/                tokens.css, fonts.css, base.css, print.css
   assets/                icons/ (Tabler, MIT), sigils.svg (sprite)
 .github/workflows/       deploy.yml
@@ -80,8 +84,8 @@ src/
   visible focus ring, targets ≥ 24 px (≥ 44 px for header icons, menu rows, chips on mobile), contrast
   checked by `npm run check:contrast`.
 - **Respect `prefers-reduced-motion`** and `html[data-motion="off"]`. Animate only transform,
-  stroke-dashoffset and colour; resting state = final state; nothing moves > 5 s; no scroll-triggered
-  reveals.
+  stroke-dashoffset and colour; each transition/animation ≤ 400 ms (DV-43); resting state = final
+  state; nothing moves > 5 s; no scroll-triggered reveals.
 - **Plain view first.** All content is static HTML at first paint; JS only enhances.
 - **No new dependencies without saying why** (and pin exact versions).
 - **After each change: run `npm run check`, `npm run lint`, `npm run build` and `npm run test:e2e`;

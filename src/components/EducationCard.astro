@@ -7,7 +7,7 @@ const { locale = 'en' } = Astro.props as { locale?: string };
 const edu = getEducation(locale);
 ---
 
-<div class="edu s-raised">
+<div class="edu s-page">
   <div class="edu-main">
     <p class="t-label edu-dates">
       <time datetime={edu.start}>{monthYearShort(edu.start, locale)}</time>

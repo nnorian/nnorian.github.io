@@ -5,7 +5,7 @@ import path from 'node:path';
 import { parse } from 'yaml';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { getProjects } from './projects.ts';
-import { getUi } from './content.ts';
+import { getHero, getUi } from './content.ts';
 import { isoMonth, monthYear } from './dates.ts';
 import { getPosts, postHref } from './writeups.ts';
 import { t } from './i18n.ts';
@@ -50,6 +50,7 @@ export interface LogTile {
   title: string;
   body: string;
   link: LogLink | null;
+  badge: string | null; // credential code on the pinned ticket's foot ("HTB CWES")
 }
 
 const isExternal = (href: string) => /^https?:\/\//.test(href);
@@ -102,6 +103,7 @@ function fileOrder(): Map<string, number> {
 
 export async function getLogTiles(locale = 'en'): Promise<LogTile[]> {
   const order = fileOrder();
+  const { badge } = getHero(locale);
   const entries = (await getCollection('achievements')).sort(
     (a, b) => (order.get(a.data.id) ?? 0) - (order.get(b.data.id) ?? 0),
   );
@@ -112,6 +114,7 @@ export async function getLogTiles(locale = 'en'): Promise<LogTile[]> {
     size: d.size,
     ...labelFor(d, locale),
     ...textFor(d, locale),
+    badge: d.id === badge.achievementId ? badge.code : null,
     link:
       d.link?.href != null
         ? {
@@ -137,6 +140,7 @@ export async function getLogTiles(locale = 'en'): Promise<LogTile[]> {
       kind: t('log.type.writeup', undefined, locale),
       detail: monthYear(ym, locale),
       datetime: ym,
+      badge: null,
       title: latest.data.title,
       body: latest.data.summary,
       link: {
@@ -158,6 +162,7 @@ export async function getLogTiles(locale = 'en'): Promise<LogTile[]> {
       kind: t('log.type.project', undefined, locale),
       detail: null,
       datetime: null,
+      badge: null,
       title: t('log.github.title', undefined, locale),
       body: t('log.github.body', undefined, locale),
       link: {

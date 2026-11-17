@@ -70,6 +70,7 @@ const hasProjects = (await getProjects()).length > 0;
   {hasProjects && (
     <Section
       id="projects"
+      surface="s-raised"
       tab={t('nav.projects')}
       headline={t('projects.headline')}
       sub={t('projects.sub')}
@@ -82,7 +83,7 @@ const hasProjects = (await getProjects()).length > 0;
     <SkillGroups locale={locale} />
   </Section>
 
-  <Section id="education" tab={education.headline} headline={education.headline}>
+  <Section id="education" surface="s-raised" tab={education.headline} headline={education.headline}>
     <EducationCard locale={locale} />
   </Section>
 

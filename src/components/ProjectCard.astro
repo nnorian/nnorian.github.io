@@ -21,7 +21,7 @@ const rows = [
 ];
 ---
 
-<li class="case s-raised">
+<li class="case s-page">
   <span class="hole hole--top" aria-hidden="true"></span>
   <span class="hole hole--bottom" aria-hidden="true"></span>
   <Sigil name="corner" class="case-corner" />
@@ -150,7 +150,8 @@ const rows = [
       height: var(--hole);
       border: var(--bw) solid var(--fg);
       border-radius: 50%;
-      background: var(--c-bg);
+      /* a hole shows the raised band behind the sheet */
+      background: var(--c-surface);
       transform: translateY(-50%);
     }
     .hole--top {

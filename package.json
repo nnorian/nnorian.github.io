@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "check:content": "node scripts/check-content.ts",
     "check:contrast": "node scripts/check-contrast.ts",
+    "gen:assets": "node scripts/gen-assets.ts",
     "check": "astro check",
     "build": "npm run check:content && astro build",
     "preview": "astro preview",

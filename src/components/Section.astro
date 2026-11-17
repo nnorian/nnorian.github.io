@@ -55,7 +55,8 @@ const headingId = `${id}-heading`;
     position: relative;
     border-top: var(--bw) solid var(--fg);
     padding-block: var(--sp-section);
-    scroll-margin-top: calc(var(--header-h) + var(--sp-4));
+    /* lands with the index tab fully visible, 16 px under the header (polish fix 5) */
+    scroll-margin-top: calc(var(--index-tab-h) + var(--sp-4));
   }
 
   /* A colour band already marks its own edge; a 2 px line on top of it reads as a seam. */
@@ -81,6 +82,20 @@ const headingId = `${id}-heading`;
     background: var(--bgc);
     color: var(--fg);
     z-index: var(--z-object);
+    transition:
+      background-color var(--dur-hover) var(--ease-out),
+      color var(--dur-hover) var(--ease-out);
+  }
+
+  /* enhancement E1: the tab of the section you jumped to fills in (colour only, no movement) */
+  .section:target .index-tab {
+    background: var(--c-accent);
+    color: var(--c-on-accent);
+  }
+
+  .section.s-band:target .index-tab {
+    background: var(--fg);
+    color: var(--bgc);
   }
 
   .section-head {

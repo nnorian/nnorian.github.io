@@ -337,11 +337,15 @@ const navItems = (await getNavSections()).map((s) => ({
       display: block;
       margin-right: auto;
     }
+    /* the recruiter path gets its own weight: divider, icons, full-strength text (fix 8) */
     .contact-links {
       gap: var(--sp-5);
+      padding-left: var(--sp-5);
+      border-left: var(--bw) solid var(--fg-muted);
     }
     .contact-link {
-      min-width: 0;
+      gap: var(--sp-2);
+      min-width: var(--tap);
       min-height: var(--tap);
     }
     .contact-link:hover {
@@ -350,14 +354,8 @@ const navItems = (await getNavSections()).map((s) => ({
       text-decoration-line: underline;
     }
     .contact-link :global(.contact-icon) {
-      display: none;
-    }
-    .contact-text {
-      display: inline;
-      color: var(--fg-muted);
-    }
-    .contact-link:hover .contact-text {
-      color: var(--fg);
+      width: var(--icon-btn);
+      height: var(--icon-btn);
     }
     .cv-text,
     .menu-btn,
@@ -366,6 +364,17 @@ const navItems = (await getNavSections()).map((s) => ({
     }
     .cv-btn {
       display: inline-flex;
+    }
+  }
+
+  /* contact labels only where the row has room; below 1280 px they are 44 px icon links with
+     their aria-labels (OP-1, DEVIATIONS DV-41) */
+  @media (min-width: 1280px) {
+    .contact-link {
+      min-width: 0;
+    }
+    .contact-text {
+      display: inline;
     }
   }
 </style>

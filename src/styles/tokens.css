@@ -56,6 +56,7 @@
   --fs-input: 1rem; /* 16: stops iOS zoom on focus */
   --fs-sm: 0.8125rem; /* 13: buttons, nav, meta */
   --fs-xs: 0.6875rem; /* 11: uppercase object labels only */
+  --fs-tile: 1.25rem; /* 20: regular ticket titles (polish fix 3) */
   --fs-brand: 0.875rem; /* 14: header brand (06 §5.3) */
 
   --fw-regular: 400;
@@ -92,6 +93,8 @@
   --measure: 68ch;
   --measure-sub: 56ch;
   --header-h: 56px;
+  /* index tab: 11 px label × 1.3 + 2 × 4 px padding + 2 px border (06 §5.4) */
+  --index-tab-h: calc(var(--fs-xs) * var(--lh-label) + 2 * var(--sp-1) + var(--bw));
 
   /* control sizes (06 §5.1, §5.3, §5.7) */
   --ctl-h: 52px;
@@ -121,8 +124,8 @@
   --dur-press: 120ms;
   --dur-sheet: 180ms;
   --dur-hover: 240ms;
-  --dur-drop: 620ms;
-  --dur-sigil: 900ms;
+  --dur-drop: 380ms; /* 06: 620 ms; every motion ≤ 400 ms (polish fix 10) */
+  --dur-sigil: 400ms; /* 06: 900 ms */
   --ease-out: cubic-bezier(0.2, 0.9, 0.2, 1);
   --ease-std: cubic-bezier(0.4, 0, 0.2, 1);
   --nudge: 4px;
@@ -172,6 +175,7 @@
   --notch: 12px;
   --chip-filter-h: 36px;
   --chip-filter-px: 14px;
+  --chip-cell: 140px; /* sm filter grid cell */
   --fill-hover: 8%;
 
   /* folder (06 §5.5), case file (06 §5.6), bullets */
@@ -298,4 +302,32 @@
   --sh-2: 4px 4px 0 var(--fg);
   background: var(--bgc);
   color: var(--fg);
+}
+
+/* Print (06 §6): a clean, black-on-white CV. Type in points, tighter spacing. */
+@media print {
+  :root {
+    --fs-name: 24pt;
+    --fs-display: 16pt;
+    --fs-h2: 13pt;
+    --fs-lede: 11pt;
+    --fs-h3: 11pt;
+    --fs-tile: 10.5pt;
+    --fs-lead: 11pt;
+    --fs-body: 9pt;
+    --fs-input: 9pt;
+    --fs-sm: 8pt;
+    --fs-xs: 7pt;
+    --lh-body: 1.45;
+    --sp-section: 5mm;
+    --print-gap: 3mm;
+    --print-pad: 3mm;
+    --print-margin: 14mm;
+    --c-accent: var(--c-print-paper);
+    --c-on-accent: var(--c-print-ink);
+    --c-rule: var(--c-print-ink);
+    --c-ink: var(--c-print-ink);
+    --c-bg: var(--c-print-paper);
+    --c-surface: var(--c-print-paper);
+  }
 }

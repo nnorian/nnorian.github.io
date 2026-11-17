@@ -55,6 +55,12 @@ const ext = t('link.external.aria.suffix');
       }
     </h3>
     <p class="tile-body">{tile.body}</p>
+    {tile.badge && (
+      <div class="tile-foot" aria-hidden="true">
+        <span class="chip chip--solid tile-code">{tile.badge}</span>
+        <span class="barcode tile-barcode"></span>
+      </div>
+    )}
     {tile.link && (
       <a
         class="tile-link"
@@ -110,7 +116,7 @@ const ext = t('link.external.aria.suffix');
   .tile-title {
     font-family: var(--ff-display);
     font-weight: var(--fw-medium);
-    font-size: var(--fs-h3);
+    font-size: var(--fs-tile);
     line-height: var(--lh-h3);
     overflow-wrap: break-word;
     hyphens: auto;
@@ -127,15 +133,39 @@ const ext = t('link.external.aria.suffix');
       font-size: var(--fs-h2);
       line-height: var(--lh-head);
     }
-    /* tall 2×2 ticket: label + title at the top, body at the foot */
+    /* wide pinned ticket: label, title and body read top-down; the credential foot sits at the
+       bottom edge (polish fix 2: no dead band between title and body) */
     .tile--big .tile-body {
-      margin-top: auto;
       font-size: var(--fs-input);
     }
   }
 
   .tile-body {
     max-width: var(--measure);
+  }
+
+  .tile-foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    margin-top: auto;
+    padding-top: var(--sp-4);
+    border-top: var(--bw) dashed var(--fg);
+  }
+
+  .tile-code {
+    font-size: var(--fs-sm);
+  }
+
+  .tile-barcode {
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    .tile-barcode {
+      display: block;
+    }
   }
 
   .tile-link {
@@ -155,7 +185,8 @@ const ext = t('link.external.aria.suffix');
     display: none;
   }
 
-  @media (min-width: 768px) {
+  /* stub + notches from lg: at md they cost ~60 px of a two-column measure (polish fix 3) */
+  @media (min-width: 1024px) {
     .ticket-stub {
       display: flex;
       flex-direction: column;
@@ -191,6 +222,26 @@ const ext = t('link.external.aria.suffix');
       clip-path: inset(0 0 50% 0);
     }
 
+    /* enhancement E3: on a linked ticket the stub gives a little along the perforation */
+    .ticket-stub {
+      transition: transform var(--dur-press) var(--ease-std);
+    }
+    .tile:has(.tile-link):hover .ticket-stub {
+      transform: translateX(var(--press-1));
+    }
+  }
+
+  @media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+    .tile:has(.tile-link):hover .ticket-stub {
+      transform: none;
+    }
+  }
+
+  :global(html[data-motion='off']) .tile:has(.tile-link):hover .ticket-stub {
+    transform: none;
+  }
+
+  @media (min-width: 768px) {
     /* linked tiles lift (hard shadow, no blur); shadows are dropped on sm (06 §6) */
     .tile:has(.tile-link):hover {
       transform: translate(calc(-1 * var(--press-1)), calc(-1 * var(--press-1)));

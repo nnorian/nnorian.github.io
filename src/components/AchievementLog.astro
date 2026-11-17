@@ -67,9 +67,8 @@ const filters = getLogFilters(tiles, locale);
       grid-auto-flow: dense;
     }
 
-    .log-grid :global(.tile--big) {
-      grid-row: span 2;
-    }
+    /* 2 columns × 1 row: spanning two rows left a ~300 px void, because the two neighbouring
+       tickets set the row heights (DEVIATIONS DV-40) */
   }
 
   /* filtering: hide tiles whose type is not the checked chip (one rule per known type) */

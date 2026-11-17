@@ -1,5 +1,14 @@
-/* Print (05-spec §5.3, 06-design §6): black on white, no bands, sigils, shadows or rotation. */
+/*
+ * Print (05-spec §5.3, 06-design §6): the page prints as a clean CV. Black on white, no bands,
+ * sigils, shadows or rotation; header, terminal, filters and decoration hidden; external link
+ * URLs printed after the link. Print widths (~718 px) fall under the `sm` queries, so the CV
+ * grid is set here. Sizes come from the print block in tokens.css.
+ */
 @media print {
+  @page {
+    margin: var(--print-margin);
+  }
+
   :root {
     color-scheme: light;
   }
@@ -20,28 +29,272 @@
     color: var(--c-print-ink);
   }
 
-  .site-header,
-  .skip-link,
-  .sigil,
-  .index-tab,
-  .no-print,
-  dialog {
-    display: none !important;
-  }
-
   * {
     box-shadow: none !important;
     animation: none !important;
     transition: none !important;
   }
 
-  a[href^='http']::after,
-  a[href^='mailto:']::after {
+  .print-only {
+    display: block;
+  }
+
+  /* ---------- removed ---------- */
+
+  .site-header,
+  .skip-link,
+  .notice,
+  .sigil,
+  .spine-joint,
+  .index-tab,
+  .no-print,
+  dialog,
+  .chips,
+  .cat-chips,
+  .log-empty,
+  .hero-card,
+  .hero-actions,
+  .hero-typing,
+  .ticket-stub,
+  .tile-foot,
+  .hole,
+  .writeups-links,
+  .contact-body,
+  .contact-side,
+  .footer-links,
+  .footer-note,
+  .footer-actions,
+  .footer-meta p:not(:last-child),
+  a[href^='#'],
+  .section:has(.slip-empty) {
+    display: none !important;
+  }
+
+  .tile::before,
+  .tile::after {
+    display: none !important;
+  }
+
+  /* ---------- links ---------- */
+
+  a {
+    text-decoration: none;
+  }
+
+  a[href^='http']::after {
     content: ' (' attr(href) ')';
+    font-weight: var(--fw-regular);
+    font-size: var(--fs-xs);
+    overflow-wrap: anywhere;
+  }
+
+  .print-contact a::after {
+    content: none;
+  }
+
+  /* ---------- hero = CV header ---------- */
+
+  .hero {
+    padding-block: 0 var(--print-gap);
+    overflow: visible;
+  }
+
+  .hero-grid {
+    display: block;
+  }
+
+  .hero-copy {
+    gap: var(--sp-2);
+  }
+
+  .print-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-1) var(--sp-4);
+    font-weight: var(--fw-semi);
     font-size: var(--fs-sm);
   }
 
-  section {
+  /* ---------- sections ---------- */
+
+  .section {
+    padding-block: var(--sp-section);
+    border-top: var(--bw-hair) solid var(--c-print-ink);
+  }
+
+  .section-head {
+    margin-bottom: var(--print-gap);
+  }
+
+  .section-head .sub {
+    display: none;
+  }
+
+  h2,
+  h3,
+  .section-head {
+    break-after: avoid;
+  }
+
+  /* short sections never split, so a heading is never stranded at a page foot */
+  #about,
+  #projects,
+  #education,
+  #contact {
     break-inside: avoid-page;
+  }
+
+  .tile,
+  .folder,
+  .case,
+  .group,
+  .edu,
+  .slip,
+  .stamp {
+    break-inside: avoid;
+  }
+
+  .stamp {
+    transform: none !important;
+    outline: 0;
+  }
+
+  /* about: lede beside the body, like the lg layout */
+  .section-inner--split {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    column-gap: var(--sp-5);
+  }
+
+  .about {
+    gap: var(--sp-2);
+  }
+
+  /* log: two columns, thin outlines */
+  .log-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: var(--print-gap) !important;
+  }
+
+  .tile {
+    border-width: var(--bw-hair);
+    grid-row: auto !important;
+  }
+
+  .tile--pinned,
+  .tile--wide {
+    grid-column: span 2;
+  }
+
+  .ticket-main {
+    gap: var(--sp-1);
+    padding: var(--print-pad);
+  }
+
+  .tile--pinned .tile-title {
+    font-size: var(--fs-h3) !important;
+  }
+
+  /* experience: tab becomes a plain line above a thin sheet */
+  .folders {
+    gap: var(--print-gap);
+  }
+
+  .folder-tab {
+    margin: 0 !important;
+    padding: 0 0 var(--sp-1) !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    min-height: 0 !important;
+    flex-direction: row !important;
+    gap: var(--sp-3);
+    background: none !important;
+  }
+
+  .sheet {
+    grid-template-columns: 1fr 3fr !important;
+    gap: var(--sp-4) !important;
+    padding: var(--print-pad) !important;
+    border-width: var(--bw-hair);
+  }
+
+  .bullets {
+    gap: var(--sp-1);
+  }
+
+  .bullets > li::before {
+    width: var(--sp-1);
+    height: var(--sp-1);
+    border-width: var(--bw-hair);
+    background: var(--c-print-ink);
+  }
+
+  /* projects, education, write-ups */
+  .case,
+  .edu {
+    padding: var(--print-pad) !important;
+    border-width: var(--bw-hair);
+  }
+
+  .slips {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  /* Chromium does not honour break-inside inside a grid track reliably: stack the case files */
+  .project-grid {
+    display: block !important;
+  }
+
+  .chip {
+    min-height: 0;
+    padding: 0 var(--sp-1);
+    border-width: var(--bw-hair);
+  }
+
+  /* skills: three columns of plain lists */
+  .skill-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: var(--print-gap) var(--sp-5) !important;
+  }
+
+  .group {
+    padding-top: var(--sp-1);
+    border-top-width: var(--bw-hair);
+  }
+
+  .group--wide {
+    grid-column: span 2;
+  }
+
+  .skills {
+    gap: var(--print-gap);
+  }
+
+  /* contact: headline + email only; footer: copyright only */
+  .contact-section .t-display {
+    font-size: var(--fs-h2);
+  }
+
+  .contact {
+    display: block;
+  }
+
+  .footer-meta p::before {
+    content: none !important;
+  }
+
+  .site-footer {
+    padding-block: var(--sp-2);
+    border-top: var(--bw-hair) solid var(--c-print-ink);
+  }
+
+  /* write-up pages: code on paper */
+  .prose pre {
+    --bgc: var(--c-print-paper);
+    --fg: var(--c-print-ink);
+    --fg-muted: var(--c-print-ink);
+    background: var(--c-print-paper);
+    color: var(--c-print-ink);
+    border-width: var(--bw-hair);
   }
 }

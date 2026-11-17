@@ -9,7 +9,9 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--header-h) + var(--sp-4));
+  /* the sticky header never covers a focused element (WCAG 2.4.11); sections add their own
+     scroll-margin for the index tab that sits above their top edge */
+  scroll-padding-top: var(--header-h);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -129,6 +131,10 @@ button {
   clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
+}
+
+.print-only {
+  display: none;
 }
 
 .sprite {
@@ -404,6 +410,17 @@ a.chip--filter {
   text-decoration: none;
 }
 
+/* enhancement E2: chips press like paper, the same 2 px as buttons */
+.chip--filter {
+  transition:
+    transform var(--dur-press) var(--ease-std),
+    background-color var(--dur-press) var(--ease-std);
+}
+
+.chip--filter:active {
+  transform: translate(var(--press-1), var(--press-1));
+}
+
 a.chip--filter[aria-current='page'] {
   background: var(--c-accent);
   color: var(--c-on-accent);
@@ -493,12 +510,14 @@ a.chip--filter[aria-current='page'] {
 
   .btn:hover,
   .btn:active,
+  .chip--filter:active,
   .arrow-link:hover svg {
     transform: none;
   }
 }
 
-html[data-motion='off'] .arrow-link:hover svg {
+html[data-motion='off'] .arrow-link:hover svg,
+html[data-motion='off'] .chip--filter:active {
   transform: none;
 }
 

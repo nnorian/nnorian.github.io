@@ -60,3 +60,24 @@ test('focused links are never hidden under the sticky header', async ({ page }) 
     if (box) expect(box.top + box.height, box.what).toBeGreaterThan(headerBottom);
   }
 });
+
+for (const width of [375, 1280]) {
+  test(`anchor jumps land with the index tab clear of the header at ${width}px`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' }); // no smooth scroll while measuring
+    await page.setViewportSize({ width, height: 800 });
+    for (const id of ['achievements', 'about', 'experience', 'writeups', 'projects', 'skills']) {
+      await page.goto(`/#${id}`);
+      const headerBottom = (await page.locator('#site-header').boundingBox())!.height;
+      const tab = (await page.locator(`#${id} .index-tab`).boundingBox())!;
+      expect(tab.y, id).toBeGreaterThanOrEqual(headerBottom);
+      expect(tab.y, id).toBeLessThanOrEqual(headerBottom + 32);
+      // enhancement E1: the targeted tab is filled
+      const bg = await page
+        .locator(`#${id} .index-tab`)
+        .evaluate((el) => getComputedStyle(el).backgroundColor);
+      expect(bg, id).toBe('rgb(255, 79, 26)'); // --c-accent, light theme
+    }
+  });
+}
