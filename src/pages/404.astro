@@ -96,11 +96,12 @@ const t = useT('en');
 
   /* ---------- access slip ---------- */
 
+  /* stacked (sm, md): room above and below the slip so the void keeps 16 px from the button */
   .nf-object {
     position: relative;
     display: grid;
     place-items: center;
-    padding-block: var(--sp-6);
+    padding-block: var(--sp-9);
   }
 
   .nf-object :global(.nf-void) {
@@ -112,6 +113,13 @@ const t = useT('en');
     transform: translate(-50%, -50%);
     stroke-dasharray: var(--sigil-dash);
     animation: void-draw var(--dur-sigil) var(--ease-std) var(--halo-delay) backwards;
+  }
+
+  @media (min-width: 1024px) {
+    .nf-object :global(.nf-void) {
+      width: var(--sigil-void-lg);
+      height: var(--sigil-void-lg);
+    }
   }
 
   .slip {

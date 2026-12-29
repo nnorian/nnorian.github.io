@@ -29,8 +29,10 @@ const hasProjects = (await getProjects()).length > 0;
   <Hero locale={locale} />
 
   <div class="spine-joint spine-joint--hero" aria-hidden="true">
-    <Sigil name="spine-b" class="spine spine--top" />
-    <Sigil name="spine-b" class="spine spine--bottom" />
+    <div class="container spine-track">
+      <Sigil name="spine-b" class="spine spine--top" />
+      <Sigil name="spine-b" class="spine spine--bottom" />
+    </div>
   </div>
 
   <Section
@@ -116,8 +118,10 @@ const hasProjects = (await getProjects()).length > 0;
   </Section>
 
   <div class="spine-joint spine-joint--contact" aria-hidden="true">
-    <Sigil name="spine-a" class="spine spine--top" />
-    <Sigil name="spine-a" class="spine spine--bottom" />
+    <div class="container spine-track">
+      <Sigil name="spine-a" class="spine spine--top" />
+      <Sigil name="spine-a" class="spine spine--bottom" />
+    </div>
   </div>
   <Section
     id="contact"
@@ -160,9 +164,16 @@ const hasProjects = (await getProjects()).length > 0;
     position: absolute;
     left: 50%;
     top: 0;
-    width: var(--sigil-spine-w);
-    height: var(--sigil-spine-h);
     transform: translate(-50%, -50%);
+  }
+
+  /* hero seam (DV-60): 80 × 272, a step inside the copy column's right edge (7fr 5fr, gap
+     --sp-8): its narrow tip passes the typing line, its shoulders stay clear of the halo's
+     lower-left blade and the log headline */
+  .spine-joint--hero :global(.spine) {
+    left: calc(var(--gutter) + (100% - 2 * var(--gutter) - var(--sp-8)) * 7 / 12 - var(--sp-6));
+    height: var(--sigil-spine-b-h);
+    aspect-ratio: var(--sigil-spine-b-ratio);
   }
 
   .spine-joint :global(.spine--top) {
@@ -175,13 +186,46 @@ const hasProjects = (await getProjects()).length > 0;
     clip-path: inset(50% 0 0 0);
   }
 
-  /* hero seam: the spine sits in the gap between copy and card (lg) or is hidden (sm, md),
-     where it would cut through the full-width card stack */
+  /* contact seam: the large spine (DV-59), centred over the CTA column (7/12 | 5/12, gap --sp-8)
+     from md, where it clears the headline. Its height is fluid so it keeps 16 px from the CTAs;
+     the education band gets enough foot room to keep 16 px clear of its card. */
+  .spine-track {
+    position: relative;
+    height: 0;
+  }
+
+  /* sm: spines are hidden (06 §6) */
+  .spine-joint--contact {
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    .spine-joint--contact {
+      display: block;
+    }
+
+    .spine-joint--contact :global(.spine) {
+      left: calc(
+        var(--gutter) + (100% - 2 * var(--gutter) - var(--sp-8)) * 7 / 12 + var(--sp-8) +
+          (100% - 2 * var(--gutter) - var(--sp-8)) * 5 / 24
+      );
+      width: auto;
+      height: var(--spine-a-h);
+      aspect-ratio: var(--spine-a-ratio);
+    }
+
+    :global(#education.section) {
+      padding-bottom: calc(var(--spine-a-h) / 2 + var(--sp-5));
+    }
+  }
+
+  /* hero seam: shown from 1280 px only. Below that the card stacks under the copy (sm, md) or
+     the log headline runs under the spine (1024–1279) */
   .spine-joint--hero {
     display: none;
   }
 
-  @media (min-width: 1024px) {
+  @media (min-width: 1280px) {
     .spine-joint--hero {
       display: block;
     }

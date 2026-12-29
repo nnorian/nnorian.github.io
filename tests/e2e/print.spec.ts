@@ -26,6 +26,8 @@ for (const colorScheme of ['light', 'dark'] as const) {
       () =>
         [...document.querySelectorAll('*')].filter((el) => {
           const t = getComputedStyle(el).transform;
+          // sprite definitions never render; their diagonal reflections are not rotations
+          if (el.closest('.sprite')) return false;
           if (t === 'none' || el.checkVisibility?.() === false) return false;
           const [a, b] = t.slice(7, -1).split(',').map(Number);
           const angle = Math.abs(Math.atan2(b!, a!));

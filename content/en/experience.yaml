@@ -1,13 +1,13 @@
 # Experience (04-content §3), newest first. end: null = present. No city field, ever.
 - id: orange-jce
-  role: Junior Cybersecurity Engineer
+  role: Cybersecurity Engineer
   org: Orange Systems
   start: '2026-04'
   end: null
   bullets:
-    - Run end-to-end web application and API penetration tests, from scoping and recon through exploitation, reporting and retesting, across [METRIC? M1] engagements.
-    - Test against OWASP WSTG, OWASP Top 10, OWASP API Security Top 10 and ASVS. Reported [METRIC? M2] findings, [METRIC? M3] rated high or critical.
-    - Retest remediated issues to confirm the fix holds, verifying [METRIC? M4] fixes to date.
+    - Run end-to-end web application and API penetration tests, from scoping and recon through exploitation, reporting and retesting.
+    - Work to OWASP WSTG, OWASP Top 10, OWASP API Security Top 10, ASVS, OWASP Top 10 for LLM Applications and Google SAIF.
+    - Retest remediated issues to confirm the fix holds.
   terminal: { summary: 'web & API pentests: scope → recon → exploit → report → retest' }
 
 - id: orange-intern
@@ -16,10 +16,10 @@
   start: '2025-11'
   end: '2026-03'
   bullets:
-    - 'Worked across end-to-end SOC operations: SIEM with Elastic Stack and Splunk, Windows Event Log analysis, threat hunting and network traffic analysis, handling [METRIC? M5] investigations.'
-    - Used IDS/IPS (Suricata, Snort, Zeek) and wrote [METRIC? M6] YARA and Sigma rules to detect Windows and Active Directory attacks.
-    - Analysed real-world malware and attack techniques in hands-on labs, including WannaCry and Meterpreter, covering [METRIC? M7] samples. # O15: reword pending
-  terminal: { summary: 'SOC ops, SIEM, threat hunting, YARA/Sigma, AD attack detection' }
+    - 'Trained hands-on in SOC operations: SIEM with Elastic Stack and Splunk, Windows Event Log analysis, threat hunting and network traffic analysis.'
+    - Used IDS/IPS (Suricata, Snort, Zeek) and wrote YARA and Sigma rules to detect Windows and Active Directory attacks.
+    - Analysed malware and attack techniques in hands-on labs, including WannaCry and Metasploit's Meterpreter payload.
+  terminal: { summary: 'SOC training: SIEM, threat hunting, YARA/Sigma, AD attack detection' }
 
 - id: codwer
   role: Security Engineer Intern
@@ -28,6 +28,6 @@
   end: '2025-09'
   bullets:
     - 'Deployed and operated a 7-machine virtualised lab: Active Directory, Wazuh SIEM, ELK Stack, Suricata and Zeek.'
-    - Built real-time log ingestion with MITRE ATT&CK-mapped alerting and IP threat-intelligence lookups, producing [METRIC? M9] detection rules.
-    - Ran offensive attack simulations and incident response against the lab, covering [METRIC? M8] attack scenarios and detecting them in [METRIC? M10] on average.
+    - Built real-time log ingestion with MITRE ATT&CK-mapped alerting and IP threat-intelligence lookups.
+    - Ran offensive attack simulations and incident response against the lab.
   terminal: { summary: '7-machine lab: AD, Wazuh, ELK, Suricata, Zeek' }

@@ -1,11 +1,9 @@
 ---
 // Contact block (05-spec §2.10, 06-design §5.8). Left: body + the email as selectable text.
-// Right: Email · LinkedIn · GitHub · CV in a 2 × 2 grid, 64 px tall, no hard shadow on the band.
-// While the PDF is missing the CV cell is a dashed note with cv.missing, not a dead link (DV-6).
+// Right: Email · LinkedIn · GitHub, 64 px tall, no hard shadow on the band.
 import ContactForm from './ContactForm.astro';
 import Icon from './Icon.astro';
 import { getContact, getSite } from '../lib/content.ts';
-import { getCv } from '../lib/cv.ts';
 import { contactFormEnabled } from '../lib/flags.ts';
 import { useT } from '../lib/i18n.ts';
 
@@ -13,14 +11,12 @@ const { locale = 'en' } = Astro.props as { locale?: string };
 const t = useT(locale);
 const contact = getContact(locale);
 const { links } = getSite(locale);
-const cv = getCv(locale);
 const ext = t('link.external.aria.suffix');
 
 const TARGET = {
   email: { href: `mailto:${links.email}`, icon: 'mail', external: false },
   linkedin: { href: links.linkedin, icon: 'brand-linkedin', external: true },
   github: { href: links.github, icon: 'brand-github', external: true },
-  cv: { href: cv.href, icon: 'download', external: false },
 } as const;
 ---
 
@@ -34,13 +30,6 @@ const TARGET = {
     <ul class="ctas" role="list">
       {contact.ctas.map((c) => {
         const target = TARGET[c.key];
-        if (c.key === 'cv' && !cv.available) {
-          return (
-            <li>
-              <p class="cta-note">{t('cv.missing')}</p>
-            </li>
-          );
-        }
         return (
           <li>
             <a
@@ -53,7 +42,6 @@ const TARGET = {
                     'aria-label': `${c.label} ${ext}`,
                   }
                 : {})}
-              {...(c.key === 'cv' ? { download: '' } : {})}
             >
               {c.label}
               <Icon name={target.icon} size="btn" />
@@ -145,17 +133,6 @@ const TARGET = {
       background: transparent;
       color: var(--fg);
     }
-  }
-
-  .cta-note {
-    display: flex;
-    align-items: center;
-    min-height: var(--cta-h);
-    height: 100%;
-    padding: var(--sp-3) var(--sp-4);
-    border: var(--bw) dashed var(--fg);
-    font-size: var(--fs-sm);
-    line-height: var(--lh-snug);
   }
 
   @media (min-width: 768px) {

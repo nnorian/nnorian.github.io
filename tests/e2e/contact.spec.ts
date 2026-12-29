@@ -1,12 +1,12 @@
 // M7 acceptance on the real build (05-spec §9): contact block, form flag off, 404.
 import { expect, test } from '@playwright/test';
 
-test('contact CTAs in order: Email, LinkedIn, GitHub, then the CV', async ({ page }) => {
+test('contact CTAs in order: Email, LinkedIn, GitHub', async ({ page }) => {
   await page.goto('/');
   const contact = page.locator('#contact');
   await expect(contact.getByRole('heading', { level: 2 })).toHaveText("Let's talk");
   const ctas = contact.locator('.ctas > li');
-  await expect(ctas).toHaveCount(4);
+  await expect(ctas).toHaveCount(3);
   await expect(ctas.nth(0).getByRole('link')).toHaveAttribute(
     'href',
     'mailto:kushnirenkoecaterina@gmail.com',
@@ -17,11 +17,15 @@ test('contact CTAs in order: Email, LinkedIn, GitHub, then the CV', async ({ pag
   await expect(ctas.nth(2).getByRole('link')).toHaveAccessibleName(
     'Browse my GitHub (opens in a new tab)',
   );
-  // no PDF yet: a note, not a dead link (DV-6)
-  await expect(ctas.nth(3)).toHaveText(
-    "The CV is being updated. Email me and I'll send it directly.",
-  );
   await expect(contact.locator('.contact-email')).toHaveText('kushnirenkoecaterina@gmail.com');
+});
+
+test('no CV download or CV note anywhere', async ({ page }) => {
+  for (const path of ['/', '/writeups/', '/nope/']) {
+    await page.goto(path);
+    await expect(page.locator('a[download], a[href$=".pdf"]')).toHaveCount(0);
+    expect(await page.locator('body').textContent()).not.toMatch(/\bCV\b/);
+  }
 });
 
 test('with the flag off there is no form and no form origin in the CSP', async ({ page }) => {

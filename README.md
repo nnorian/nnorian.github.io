@@ -1,7 +1,7 @@
 # nnorian.github.io
 
 Personal site of Ecaterina Kushnirenko — Web & API Security Engineer, HTB CWES.
-Static Astro site deployed to GitHub Pages. Plan and design: [`docs/`](docs/). Working rules: [`CLAUDE.md`](CLAUDE.md).
+Static Astro site deployed to GitHub Pages. Working rules: [`CLAUDE.md`](CLAUDE.md).
 
 ```sh
 nvm use          # Node 22

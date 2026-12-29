@@ -13,7 +13,6 @@ help: |2
     ls projects      selected GitHub work
     ls writeups      latest reports
     contact          email, LinkedIn, GitHub
-    cv               download the PDF CV
     clear            clear the screen
     exit             close the terminal, back to the page
   Not every command is listed. That's the point.
@@ -24,7 +23,6 @@ whoami:
   - HTB CWES · AI Red Teamer (HTB × Google)
   - I break web apps, APIs and LLMs, then write the report that gets them fixed.
 
-cvLine: Downloading Ecaterina-Kushnirenko-CV.pdf ...
 exitLine: Session closed. Back to plain view.
 
 eggs:

@@ -71,6 +71,13 @@ const degreeTail = paren > 0 ? edu.degree.slice(paren + 1) : '';
     }
   }
 
+  /* the 44 px corner sigil shows from 480 px; the first lines keep clear of it */
+  @media (min-width: 480px) {
+    .edu-main {
+      padding-right: calc(var(--sigil-corner) - var(--sp-2));
+    }
+  }
+
   .edu-dates {
     color: var(--fg-muted);
   }

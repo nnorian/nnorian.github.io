@@ -50,3 +50,20 @@ test('404 slip shows the requested path as text', async ({ page }) => {
   await expect(slip).toHaveText('/no/such/%3Cb%3Epath%3C/b%3E');
   expect(await slip.locator('b').count()).toBe(0);
 });
+
+test('every sigil is symmetric by construction (mirrored, quartered or diagonal)', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const bad = await page.evaluate(() =>
+    [...document.querySelectorAll('svg.sprite symbol')]
+      .filter((s) => {
+        const t = [...s.querySelectorAll(':scope > use')].map(
+          (u) => u.getAttribute('transform') ?? '',
+        );
+        return !t.some((x) => /scale\(-1 1\)|matrix\(0 1 1 0 0 0\)/.test(x));
+      })
+      .map((s) => s.id),
+  );
+  expect(bad).toEqual([]);
+});

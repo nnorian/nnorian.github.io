@@ -5,7 +5,8 @@ import { z } from 'astro/zod';
 /** "YYYY-MM" */
 export const ym = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'expected "YYYY-MM"');
 const yyyy = z.string().regex(/^\d{4}$/, 'expected "YYYY"');
-const url = z.url();
+/** Absolute https URL. Plain z.url() also accepts `javascript:` and `data:`. */
+export const url = z.url({ protocol: /^https$/, error: 'expected an https:// URL' });
 
 const link = z.object({ labelKey: z.string(), href: url.nullable() });
 
@@ -74,10 +75,6 @@ export const siteSchema = z.object({
     github: url,
     githubRepos: url,
   }),
-  cv: z.object({
-    fileName: z.string().regex(/\.pdf$/),
-    mode: z.enum(['generated', 'manual']),
-  }),
   seo: z.object({
     title: z.string().max(60),
     description: z.string().max(155),
@@ -95,34 +92,31 @@ export const siteSchema = z.object({
 
 export const uiSchema = z.record(z.string(), z.string());
 
-export const heroSchema = z
-  .object({
+export const heroSchema = z.object({
+  name: z.string(),
+  role: z.string(),
+  subline: z.string(),
+  badge: z.object({
+    code: z.string(),
     name: z.string(),
-    role: z.string(),
-    selectedHeadline: z.number().int().min(0),
-    headlines: z.array(z.object({ headline: z.string(), subline: z.string() })).min(1),
-    badge: z.object({
-      code: z.string(),
-      name: z.string(),
-      date: ym,
-      achievementId: z.string(),
-      verify: z.string(),
-      alt: z.string(),
-    }),
-    typing: z.object({ command: z.string(), output: z.string() }),
-    cta: z.object({ primary: z.string(), secondary: z.string() }),
-    terminalHint: z.string(),
-  })
-  .refine((h) => h.selectedHeadline < h.headlines.length, {
-    message: 'selectedHeadline is out of range',
-    path: ['selectedHeadline'],
-  });
+    date: ym,
+    achievementId: z.string(),
+    verify: z.string(),
+    alt: z.string(),
+  }),
+  typing: z.object({ command: z.string(), output: z.string() }),
+  cta: z.object({ primary: z.string() }),
+  terminalHint: z.string(),
+});
 
 export const aboutSchema = z.object({
   headline: z.string(),
   sub: z.string(),
   body: z.string().refine((b) => b.trim().split(/\s+/).length <= 160, 'body must be ≤ 160 words'),
-  cta: z.object({ label: z.string(), href: z.string() }),
+  cta: z.object({
+    label: z.string(),
+    href: z.string().regex(/^#[a-z][a-z0-9-]*$/, 'expected an on-page anchor (#section)'),
+  }),
 });
 
 // No numeric fields anywhere: skills never carry levels (05-spec §2.7).
@@ -155,16 +149,13 @@ export const educationSchema = z.object({
 export const contactSchema = z.object({
   headline: z.string(),
   body: z.string(),
-  ctas: z.array(
-    z.object({ key: z.enum(['email', 'linkedin', 'github', 'cv']), label: z.string() }),
-  ),
+  ctas: z.array(z.object({ key: z.enum(['email', 'linkedin', 'github']), label: z.string() })),
 });
 
 export const terminalSchema = z.object({
   chips: z.array(z.string()),
   help: z.string(),
   whoami: z.array(z.string()),
-  cvLine: z.string(),
   exitLine: z.string(),
   eggs: z.record(
     z.string(),

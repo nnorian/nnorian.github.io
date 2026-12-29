@@ -8,6 +8,7 @@ import path from 'node:path';
 import { parse } from 'yaml';
 import { z } from 'astro/zod';
 import * as S from '../src/lib/schemas.ts';
+import { hasBlockedNumber, hasBlockedText, hasNumberRules, hasTextRules } from './blocklist.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const CONTENT = path.join(ROOT, 'content');
@@ -23,21 +24,6 @@ const files = walk(CONTENT).filter((f) => /\.(ya?ml|mdx?|txt)$/.test(f));
 const rel = (f: string) => path.relative(ROOT, f);
 
 const PLACEHOLDER = /\[(METRIC\?|DATE\?|LINK\?|TBC)[^\]]*\]/g;
-// Private values (the phone number) must never be committed to this public repo, not even as a
-// check pattern. They come from CLEAN_BLOCKLIST (CI secret, comma-separated) or the gitignored
-// `.blocklist` file (one value per line). Digit-only matching ignores spaces, dots, dashes, brackets.
-const blocklistFile = path.join(ROOT, '.blocklist');
-const BLOCKLIST = [
-  ...(process.env.CLEAN_BLOCKLIST ?? '').split(','),
-  ...(fs.existsSync(blocklistFile) ? fs.readFileSync(blocklistFile, 'utf8').split('\n') : []),
-]
-  .map((v) => v.replace(/\D/g, ''))
-  .filter((v) => v.length >= 6);
-const hasBlocked = (line: string) => {
-  const digits = line.replace(/\D/g, '');
-  return BLOCKLIST.some((b) => digits.includes(b) || digits.includes(b.slice(-8)));
-};
-
 const EXCLUSIONS: [RegExp, string][] = [
   [/\+373/, 'phone country code'],
   [/relocat|salary|remote-only/i, 'location / salary wording'],
@@ -66,7 +52,8 @@ for (const file of files) {
     for (const m of line.matchAll(PLACEHOLDER)) placeholders.push(`${where}  ${m[0]}`);
     for (const [re, what] of EXCLUSIONS) if (re.test(line)) errors.push(`${where}  ${what}`);
     if (EMOJI.test(line)) errors.push(`${where}  emoji`);
-    if (hasBlocked(line)) errors.push(`${where}  blocklisted value (phone)`);
+    if (hasBlockedNumber(line)) errors.push(`${where}  blocklisted number (phone)`);
+    if (hasBlockedText(line)) errors.push(`${where}  blocklisted text (city)`);
     for (const [re, what] of STYLE) if (re.test(code)) warnings.push(`${where}  ${what}`);
   });
 }
@@ -100,8 +87,9 @@ for (const [file, schema] of Object.entries(schemas)) {
   }
 }
 
-if (BLOCKLIST.length === 0) {
-  warnings.push('phone check skipped: set CLEAN_BLOCKLIST or create .blocklist (gitignored)');
+const skipped = [!hasNumberRules && 'phone', !hasTextRules && 'city'].filter(Boolean).join(' and ');
+if (skipped) {
+  warnings.push(`${skipped} check skipped: set CLEAN_BLOCKLIST or fill .blocklist (gitignored)`);
 }
 
 const print = (title: string, list: string[]) => {

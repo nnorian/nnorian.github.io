@@ -19,8 +19,6 @@ header.linkedin: LinkedIn
 header.linkedin.aria: Ecaterina Kushnirenko on LinkedIn (opens in a new tab)
 header.github: GitHub
 header.github.aria: nnorian on GitHub (opens in a new tab)
-header.cv: Download CV (PDF, {size} KB)
-header.cv.aria: Download Ecaterina Kushnirenko's CV as a PDF
 header.terminal.open: Terminal
 header.terminal.open.aria: Open the interactive terminal
 header.terminal.close: Close terminal
@@ -109,7 +107,7 @@ project.did: What I did
 project.result: Result
 project.stack: Stack
 project.repo: View repo
-project.repo.aria: View {name} on GitHub (opens in a new tab)
+project.repo.aria: 'View repo: {name} on GitHub (opens in a new tab)'
 projects.more: All repositories on GitHub
 
 # --- 8. Interactive terminal (panel copy) ---
@@ -140,13 +138,13 @@ form.error.email: Enter an email address like name@example.com.
 form.error.network: That didn't send. Try again, or email me directly at kushnirenkoecaterina@gmail.com.
 form.error.limit: The form is over its monthly limit. Please email me directly.
 form.honeypot.label: Leave this field empty
-form.privacy: 'Sent through [TBC: Formspree / Web3Forms]. No tracking.'
+form.privacy: 'Sent through Web3Forms. No tracking.'
 
 # --- 9. Footer ---
 footer.line: Static HTML. No cookies, no trackers.
 footer.bug: Found a bug on this site? Good. Email me the report.
 footer.copyright: © {year} Ecaterina Kushnirenko
-footer.links: Email · LinkedIn · GitHub · CV (PDF) · RSS
+footer.links: Email · LinkedIn · GitHub · RSS
 footer.top: Back to top
 
 # --- 10. System states ---
@@ -154,7 +152,6 @@ footer.top: Back to top
 404.body: Directory brute-forcing won't find this one either.
 404.cta: Back to the homepage
 noscript: JavaScript is off. Everything is still here; only the terminal needs it.
-cv.missing: The CV is being updated. Email me and I'll send it directly.
 link.external.aria.suffix: (opens in a new tab)
 reduced.motion.toggle: Pause animations
 reduced.motion.toggle.on: Resume animations

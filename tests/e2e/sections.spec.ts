@@ -1,4 +1,5 @@
 // M5 acceptance (05-spec §9): about, experience, projects, skills, education.
+import { hasBlockedText, hasTextRules } from '../../scripts/blocklist.ts';
 import { expect, test } from '@playwright/test';
 
 test('timeline reads "April 2026 to present" to screen readers', async ({ page }) => {
@@ -7,9 +8,7 @@ test('timeline reads "April 2026 to present" to screen readers', async ({ page }
   await expect(first.locator('.visually-hidden')).toHaveText('April 2026 to present');
   // the visible short range is hidden from the accessibility tree, so it is not read twice
   await expect(first.locator('.tab-dates')).toHaveAttribute('aria-hidden', 'true');
-  await expect(first.getByRole('heading', { level: 3 })).toHaveText(
-    'Junior Cybersecurity Engineer',
-  );
+  await expect(first.getByRole('heading', { level: 3 })).toHaveText('Cybersecurity Engineer');
 });
 
 test('current role carries the Current stamp; past roles do not', async ({ page }) => {
@@ -21,21 +20,22 @@ test('current role carries the Current stamp; past roles do not', async ({ page 
   await expect(folders.nth(2).locator('.stamp')).toHaveCount(0);
 });
 
-test('unconfirmed projects are not in the DOM', async ({ page }) => {
+test('confirmed projects render, with a repo link only where repo is set', async ({ page }) => {
   await page.goto('/');
-  const html = await page.content();
-  for (const id of ['log-threat-detector', 'security-automation', 'security-monitoring-platform']) {
-    expect(html).not.toContain(`>${id}<`);
-  }
-  await expect(page.locator('#projects .case')).toHaveCount(1);
-  // no repo → no repo link (04 §5)
-  await expect(page.locator('#projects .case-repo')).toHaveCount(0);
+  await expect(page.locator('#projects .case')).toHaveCount(3);
+  // the CODWER lab was internship work and has no public repo (04 §5)
+  await expect(page.locator('#projects .case').first().locator('.case-repo')).toHaveCount(0);
+  const repos = page.locator('#projects .case-repo');
+  await expect(repos).toHaveCount(2);
+  await expect(repos.nth(0)).toHaveAttribute('href', /\/log-threat-detector$/);
+  await expect(repos.nth(1)).toHaveAttribute('href', /\/security-monitoring-platform$/);
 });
 
 test('no city string anywhere', async ({ page }) => {
+  test.skip(!hasTextRules, 'needs the city in .blocklist or CLEAN_BLOCKLIST');
   await page.goto('/');
   const text = (await page.locator('body').textContent()) ?? '';
-  expect(text).not.toMatch(/\bcity:/i);
+  expect(hasBlockedText(text ?? '')).toBe(false);
 });
 
 test('skills render as plain lists with no numeric data', async ({ page }) => {

@@ -122,8 +122,8 @@ h1{margin-top:40px;font:800 76px/.95 U;letter-spacing:-.015em;text-transform:upp
 .host{margin-top:auto;font:600 24px/1 P}
 .halo{position:absolute;left:600px;top:35px;width:560px;height:560px;color:#131312}
 .card{position:absolute;left:670px;top:150px;width:420px;background:#F6F6F3;border:2px solid #131312;border-radius:14px;
-  padding:20px 22px 18px;transform:rotate(-3deg);box-shadow:10px 12px 0 rgb(19 19 18 / .28)}
-.cn{position:absolute;top:4px;width:28px;height:28px;color:#131312}.cn--l{left:4px}.cn--r{right:4px;transform:scaleX(-1)}
+  padding:30px 22px 18px;transform:rotate(-3deg);box-shadow:10px 12px 0 rgb(19 19 18 / .28)}
+.cn{position:absolute;top:4px;width:32px;height:32px;color:#131312}.cn--l{left:4px}.cn--r{right:4px;transform:scaleX(-1)}
 .slot{width:64px;height:12px;margin:0 auto 12px;border:2px solid #131312;border-radius:8px;background:#FF4F1A}
 .title{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:10px;border-bottom:2px dashed #131312}
 .title b{font:800 18px/1 U;text-transform:uppercase}.title span{font:400 11px/1 P;letter-spacing:.06em;text-transform:uppercase}

@@ -11,9 +11,9 @@ const inViewport = async (page: Page, selector: string) => {
 test.describe('hero at 360×640', () => {
   test.use({ viewport: { width: 360, height: 640 } });
 
-  test('H1, role tag, headline and card stub are visible without scrolling', async ({ page }) => {
+  test('H1, role tag, subline and card stub are visible without scrolling', async ({ page }) => {
     await page.goto('/');
-    for (const sel of ['#hero h1', '#hero .role-tag', '#hero .headline', '.pass-card .stub']) {
+    for (const sel of ['#hero h1', '#hero .role-tag', '#hero .subline', '.pass-card .stub']) {
       expect(await inViewport(page, sel), sel).toBe(true);
     }
   });
@@ -73,6 +73,8 @@ test.describe('motion', () => {
     await page.goto('/');
     const rotated = await page.evaluate(() =>
       [...document.querySelectorAll('body *')]
+        // sprite definitions never render; their diagonal reflections are not rotations
+        .filter((el) => !el.closest('.sprite'))
         .filter((el) => {
           const tr = getComputedStyle(el).transform;
           if (!tr || tr === 'none') return false;
@@ -88,10 +90,14 @@ test.describe('motion', () => {
 });
 
 test.describe('content rules', () => {
-  test('verify link and stamp are absent while the CWES href is null (L1)', async ({ page }) => {
+  test('verify link to the HTB badge and the stamp appear (L1)', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('.verify')).toHaveCount(0);
-    await expect(page.locator('#hero .stamp')).toHaveCount(0);
+    await expect(page.locator('.verify')).toHaveCount(1);
+    await expect(page.locator('.verify')).toHaveAttribute(
+      'href',
+      /^https:\/\/academy\.hackthebox\.com\/achievement\/badge\//,
+    );
+    await expect(page.locator('#hero .stamp')).toHaveCount(1);
   });
 
   test('pass card exposes the badge, not the duplicated person rows', async ({ page }) => {

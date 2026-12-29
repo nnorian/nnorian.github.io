@@ -146,7 +146,7 @@
 
   /* pass card and stamp (06 §4.2, §4.5, §4.6) */
   --card-max: 440px;
-  --card-pad-top: 20px;
+  --card-pad-top: 30px; /* 06: 20 px; clears the 32 px corner sigils (DV-60) */
   --card-pad-x: 22px;
   --card-pad-bottom: 18px;
   --card-rot: -3deg;
@@ -189,7 +189,8 @@
   --measure-list: 66ch;
   --hole: 12px;
   --dl-label: 120px;
-  --sigil-corner: 28px;
+  --sigil-corner: 44px; /* case file, education card */
+  --sigil-corner-card: 32px; /* pass card: ends 18 px above the title row (pad-top 30 + slot 12 + 12) */
   --tooth: 8px; /* slip tear (06 §4.4) */
   --cta-min: 240px; /* contact CTAs (06 §5.8: 190px; DV-35) */
   --cta-h: 64px;
@@ -208,6 +209,7 @@
 
   /* halo (06 §3.3) */
   --halo-size: 520px;
+  --halo-size-lg: clamp(520px, 200px + 31.25vw, 600px); /* 520 at 1024, 600 from 1280 */
   --halo-echo-scale: 1.06;
   --halo-echo-blur: 6px;
   --halo-echo-opacity: 0.35;
@@ -216,14 +218,23 @@
 
   /* sigil sizes (06 §3.2; DV-51: one drawing per placement) */
   --sigil-dash: 100; /* every sprite path has pathLength="100" */
-  --sigil-crest-w: 192px;
-  --sigil-crest-h: 40px;
-  --sigil-spine-w: 40px;
-  --sigil-spine-h: 176px;
-  --sigil-seal: 32px;
-  --sigil-knot-w: 56px;
-  --sigil-knot-h: 16px;
+  /* DV-60: every sigil larger and denser */
+  --sigil-crest-w: clamp(
+    192px,
+    21px + 20.8vw,
+    288px
+  ); /* 288 × 64 drawing: 211 at 768, 288 from 1280 */
+  --sigil-crest-ratio: 288 / 64;
+  --sigil-spine-b-h: 272px; /* hero seam, 80 × 288 drawing */
+  --sigil-spine-b-ratio: 80 / 288;
+  /* contact spine, 96 × 352 drawing (DV-59): 176 px at 768, 320 at 1024, 352 from 1280 */
+  --spine-a-h: clamp(176px, -263px + 57vw, 320px);
+  --spine-a-ratio: 96 / 352;
+  --sigil-seal: 48px;
+  --sigil-knot-w: 96px;
+  --sigil-knot-h: 24px;
   --sigil-void: 440px;
+  --sigil-void-lg: 520px;
   --slip-max: 340px; /* 404 access slip (DV-57) */
   --nf-min-h: 460px;
   --dur-crest: 360ms; /* E1: crest draws once when its section scrolls in (DV-52) */
@@ -232,6 +243,7 @@
 @media (min-width: 1024px) {
   :root {
     --header-h: 64px;
+    --spine-a-h: clamp(320px, 192px + 12.5vw, 352px);
   }
 }
 

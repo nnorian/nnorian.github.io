@@ -22,9 +22,15 @@ const TYPES: Record<string, string> = {
 
 http
   .createServer((req, res) => {
-    const url = decodeURIComponent(new URL(req.url ?? '/', 'http://x').pathname);
+    let url: string;
+    try {
+      url = decodeURIComponent(new URL(req.url ?? '/', 'http://x').pathname);
+    } catch {
+      res.writeHead(400).end('bad request');
+      return;
+    }
     let file = path.join(root, url);
-    if (!file.startsWith(root)) {
+    if (url.includes('\0') || (file !== root && !file.startsWith(root + path.sep))) {
       res.writeHead(403).end();
       return;
     }
@@ -42,4 +48,6 @@ http
     res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] ?? 'application/octet-stream' });
     fs.createReadStream(file).pipe(res);
   })
-  .listen(Number(port), () => console.log(`serving ${root} on http://localhost:${port}/`));
+  .listen(Number(port), 'localhost', () =>
+    console.log(`serving ${root} on http://localhost:${port}/`),
+  );

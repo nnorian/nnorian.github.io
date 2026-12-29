@@ -1,20 +1,17 @@
 ---
 // Sticky header (05-spec §2.0, 06-design §5.3).
-// sm: brand · 3 icon links · Menu.  md: + CV text link.  lg: one row, anchors + text links + CV.
+// sm: brand · 3 icon links · Menu.  lg: one row, anchors + text links.
 import Icon from './Icon.astro';
 import { getSite } from '../lib/content.ts';
-import { getCv } from '../lib/cv.ts';
 import { useT } from '../lib/i18n.ts';
 import { getNavSections } from '../lib/nav.ts';
 
 const { locale = 'en' } = Astro.props as { locale?: string };
 const t = useT(locale);
 const { links } = getSite(locale);
-const cv = getCv(locale);
 // Off the home page, section anchors point back to it ("/#about").
 const onHome = Astro.url.pathname === '/';
 const base = onHome ? '' : '/';
-const cvLabel = cv.available ? t('header.cv', { size: cv.sizeKb ?? 0 }) : t('cv.missing');
 
 const contactLinks = [
   {
@@ -79,27 +76,6 @@ const navItems = (await getNavSections()).map((s) => ({
       ))}
     </ul>
 
-    {
-      /* While the PDF is missing, the bar shows no CV item (the sentence in cv.missing does not
-         fit a header row); the menu and footer carry it. See docs/DEVIATIONS.md DV-6. */
-      cv.available && (
-        <Fragment>
-          <a class="cv-text nav-link" href={cv.href} download aria-label={t('header.cv.aria')}>
-            {cvLabel}
-          </a>
-          <a
-            class="cv-btn btn btn--accent btn--sm"
-            href={cv.href}
-            download
-            aria-label={t('header.cv.aria')}
-          >
-            {cvLabel}
-            <Icon name="download" size="btn" />
-          </a>
-        </Fragment>
-      )
-    }
-
     <button class="menu-btn" type="button" popovertarget="site-menu" aria-controls="site-menu">
       <Icon name="menu-2" class="when-closed" />
       <Icon name="x" class="when-open" />
@@ -118,16 +94,6 @@ const navItems = (await getNavSections()).map((s) => ({
             </a>
           </li>
         ))}
-        <li>
-          <a
-            class="menu-link"
-            href={cv.available ? cv.href : `${base}${cv.href}`}
-            data-menu-link
-            {...(cv.available ? { download: '', 'aria-label': t('header.cv.aria') } : {})}
-          >
-            {cvLabel}
-          </a>
-        </li>
       </ul>
     </nav>
   </div>
@@ -161,9 +127,7 @@ const navItems = (await getNavSections()).map((s) => ({
     white-space: nowrap;
   }
 
-  .nav-row,
-  .cv-text,
-  .cv-btn {
+  .nav-row {
     display: none;
   }
 
@@ -322,13 +286,6 @@ const navItems = (await getNavSections()).map((s) => ({
     }
   }
 
-  @media (min-width: 768px) {
-    .cv-text {
-      display: inline;
-      margin-inline: var(--sp-2);
-    }
-  }
-
   @media (min-width: 1024px) {
     .bar {
       gap: var(--sp-5);
@@ -360,13 +317,9 @@ const navItems = (await getNavSections()).map((s) => ({
       width: var(--icon-btn);
       height: var(--icon-btn);
     }
-    .cv-text,
     .menu-btn,
     .menu {
       display: none;
-    }
-    .cv-btn {
-      display: inline-flex;
     }
   }
 

@@ -62,7 +62,6 @@
   .contact-body,
   .contact-side,
   .footer-links,
-  .footer-note,
   .footer-actions,
   .footer-meta p:not(:last-child),
   a[href^='#'],
@@ -144,9 +143,9 @@
     width: 100%;
   }
 
-  /* short sections never split, so a heading is never stranded at a page foot */
+  /* short sections never split, so a heading is never stranded at a page foot. Projects has several
+     case files: it may break between them, never inside one (.case below) */
   #about,
-  #projects,
   #education,
   #contact {
     break-inside: avoid-page;
@@ -251,6 +250,29 @@
   /* Chromium does not honour break-inside inside a grid track reliably: stack the case files */
   .project-grid {
     display: block !important;
+  }
+
+  /* compact case files: label beside the text, as on wide screens */
+  .case {
+    gap: var(--sp-2) !important;
+  }
+
+  .case + .case {
+    margin-top: var(--print-gap);
+  }
+
+  .case-title {
+    padding-bottom: var(--sp-1) !important;
+  }
+
+  .case-rows .row {
+    grid-template-columns: 1fr 5fr !important;
+    gap: var(--sp-3) !important;
+    padding-block: var(--sp-1) !important;
+  }
+
+  .case-rows .stack {
+    margin: 0 !important;
   }
 
   .chip {

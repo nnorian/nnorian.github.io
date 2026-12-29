@@ -49,9 +49,13 @@ test('a tile with date: null shows only its type', async ({ page }) => {
 
 test('links render only where href is set', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator(`${tiles} a`)).toHaveCount(1);
-  await expect(page.locator(`${tiles} a`)).toHaveText('See projects');
-  await expect(page.locator(`${tiles} a`)).toHaveAttribute('href', '#projects');
+  await expect(page.locator(`${tiles} a`)).toHaveCount(2);
+  await expect(page.locator(`${tiles} a`).first()).toHaveAttribute(
+    'href',
+    /^https:\/\/academy\.hackthebox\.com\/achievement\/badge\//,
+  );
+  await expect(page.locator(`${tiles} a`).last()).toHaveText('See projects');
+  await expect(page.locator(`${tiles} a`).last()).toHaveAttribute('href', '#projects');
 });
 
 test.describe('filter with JavaScript off', () => {

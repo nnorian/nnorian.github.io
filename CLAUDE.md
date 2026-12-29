@@ -4,12 +4,14 @@
 
 Personal CV site and permanent achievement log for Ecaterina Kushnirenko (handle `nnorian`), a Web & API
 Security Engineer holding the HTB CWES. Recruiters must get role, edge (web/API + LLM) and CWES within
-5 seconds on a phone, with email, LinkedIn, GitHub and the PDF CV one click away. A single long
+5 seconds on a phone, with email, LinkedIn and GitHub one click away. A single long
 "plain view" page holds 100% of the content; an opt-in terminal and easter eggs are extras for the
 security community. Static, €0, GitHub Pages at https://nnorian.github.io/.
 
 ## Source of truth
 
+- `docs/` is private planning material: gitignored, on the owner's machine only. Never commit it or
+  copy its notes into tracked files. Code comments cite it by number ("05-spec §2", "DV-12").
 - `docs/05-spec.md` (technical spec, build plan M0–M12) and `docs/06-design.md` (design system) are the
   source of truth. **Ask before deviating.** Record every agreed deviation in `docs/DEVIATIONS.md`.
 - `docs/04-content.md` is the copy; `docs/01–03` are background (facts, context, research).
@@ -36,6 +38,7 @@ security community. Static, €0, GitHub Pages at https://nnorian.github.io/.
 | `npm run format`                   | Prettier write                                                  |
 | `npm run check:contrast`           | WCAG ratios for every surface token pair in both themes         |
 | `npm run check:content`            | Content checks only                                             |
+| `npm run gen:security-txt`         | Write `public/.well-known/security.txt` (runs in every build)   |
 | `npm run gen:assets`               | Regenerate favicon set + og.png (commit the output)             |
 | `SITE_LAUNCHED=true npm run build` | Launch build: fails on any `[METRIC?`/`[DATE?`/`[LINK?`/`[TBC`  |
 
@@ -49,16 +52,15 @@ content/                 the only folder Ecaterina normally edits
   en/                    site, ui (flat key map from 04), hero, achievements, about, experience,
                          projects, skills, education, contact, terminal (.yaml)
   writeups/en/           MDX posts; _template.mdx is never built
-docs/                    01–06 plan files, DEVIATIONS.md
+docs/                    01–06 plan files, DEVIATIONS.md (gitignored, local only)
 public/                  favicon.svg + generated icons, og.png, site.webmanifest, fonts/
-                         (cv/ PDF is generated, gitignored)
 scripts/                 Node build/check scripts (never shipped) + build-fonts.py
 tests/e2e/               Playwright acceptance tests; *.fixtures.spec.ts run against the fixture build
 tests/fixtures/          fixture content (ACHIEVEMENTS_FILE, WRITEUPS_DIR, CONTACT_FORM=true) built
                          into dist-fixtures/ by playwright
 src/
   content.config.ts      collections (achievements, experience, projects, writeups)
-  lib/                   schemas.ts, content.ts (loadYaml), i18n.ts (t), cv.ts, seo.ts, env.ts, nav.ts,
+  lib/                   schemas.ts, content.ts (loadYaml), i18n.ts (t), seo.ts, env.ts, nav.ts,
                          flags.ts, log.ts, writeups.ts, experience.ts, projects.ts, dates.ts
   layouts/               BaseLayout.astro, PostLayout.astro
   components/            Seo, SkipLink, SiteHeader, SiteFooter, Section, Icon, Sigil, …

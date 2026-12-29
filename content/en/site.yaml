@@ -18,10 +18,6 @@ links:
   github: https://github.com/nnorian
   githubRepos: https://github.com/nnorian?tab=repositories
 
-cv:
-  fileName: Ecaterina-Kushnirenko-CV.pdf
-  mode: generated # generated (Typst, M8) | manual (content/cv/manual.pdf, O5)
-
 seo:
   title: Ecaterina Kushnirenko — Web & API Security Engineer
   description: Web & API Security Engineer, HTB CWES. I test web apps, APIs and LLM features to OWASP standards, then write the report that gets them fixed.

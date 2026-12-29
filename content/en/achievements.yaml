@@ -9,7 +9,9 @@
   size: lg
   title: HTB Certified Web Exploitation Specialist (CWES)
   body: 'A hands-on exam: find and exploit real vulnerabilities in a lab, then deliver a professional penetration test report. Covers SQLi, XSS, command injection, file upload and inclusion, SSRF and other server-side attacks, auth and session flaws, IDOR, XXE, and API/GraphQL attacks.'
-  link: { labelKey: log.link.verify, href: null } # L1: set the URL → verify link + ".verified" appear
+  link:
+    labelKey: log.link.verify
+    href: https://academy.hackthebox.com/achievement/badge/0b181999-8cde-11f1-82d1-bea50ffe6cb4
   terminal: { name: CWES }
 
 - id: ai-red-teamer
@@ -31,7 +33,7 @@
 - id: soc-analyst
   type: training
   date: null # D2
-  title: '[TBC: "Security Operations Center Analyst path" or "HTB CDSA"], Hack The Box'
+  title: Security Operations Center Analyst path, Hack The Box
   body: '15 modules, 165+ sections: incident handling, SIEM (Elastic, Splunk), network traffic analysis, IDS/IPS, malware analysis, forensics, YARA/Sigma, Active Directory attack detection.'
   link: { labelKey: log.link.certificate, href: null } # L3
   terminal: { name: SOC_Analyst }

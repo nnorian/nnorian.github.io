@@ -36,7 +36,8 @@ const { text, position, class: className } = Astro.props;
   }
 
   .callout--top {
-    right: var(--sp-6);
+    /* clear of the pass card's top-right corner sigil (DV-60) */
+    right: var(--sp-8);
     bottom: calc(100% + var(--callout-line));
   }
 

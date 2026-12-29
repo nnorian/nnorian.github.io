@@ -246,8 +246,8 @@ const personRows = [
     .full :global(.corner) {
       position: absolute;
       top: var(--sp-1);
-      width: var(--sigil-corner);
-      height: var(--sigil-corner);
+      width: var(--sigil-corner-card);
+      height: var(--sigil-corner-card);
       color: var(--fg);
     }
 
@@ -401,6 +401,12 @@ const personRows = [
   }
 
   @media (min-width: 1024px) {
+    /* lg: a larger halo (DV-60) */
+    .pass-halo {
+      width: var(--halo-size-lg);
+      height: var(--halo-size-lg);
+    }
+
     /* lg: the card has its own column; the strap runs off the top of the hero (hero clips it) */
     .strap {
       height: 100vh;
@@ -456,10 +462,16 @@ const personRows = [
     font-size: var(--fs-sm);
   }
 
-  /* md+: below the halo's lower points (and the ≥ 1280 px callout), ≥ 16 px clear (06 §3.3) */
+  /* md+: below the ≥ 1280 px callout. The halo reaches this far down, so the link is a solid label
+     like the callouts and no line crosses its text (DV-62) */
   @media (min-width: 768px) {
     .verify {
+      position: relative;
+      z-index: var(--z-object);
       margin-top: calc(var(--sp-9) + var(--sp-4));
+      padding: var(--sp-2) var(--sp-3);
+      border: var(--bw) solid var(--fg);
+      background: var(--bgc);
     }
   }
 
